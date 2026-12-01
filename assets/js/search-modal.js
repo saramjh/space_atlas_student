@@ -76,7 +76,7 @@ function initSearch() {
       return;
     }
 
-    const base = projectBase();
+    const base = document.body.dataset?.topicOrigin || projectBase();
     resultsContainer.innerHTML = matching.map((item, idx) => {
       // Topic paths are produced by our static build, not entered by visitors.
       const path = String(item.path || '');

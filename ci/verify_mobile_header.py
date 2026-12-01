@@ -52,6 +52,9 @@ class Header(HTMLParser):
 def check():
     pages = sorted(PUBLIC.rglob("index.html"))
     assert len(pages) == 31, f"Expected all 31 public pages; got {len(pages)}"
+    commerce = __import__("os").environ.get("COMMERCE_PREVIEW") == "1"
+    learning = "https://spaceatlasedu.org" if commerce else ""
+    kits = "/teaching-resources/" if commerce else "https://shop.spaceatlasedu.org/teaching-resources/"
     for page in pages:
         html = page.read_text(encoding="utf-8")
         header = html.split("</header>", 1)[0]
@@ -66,21 +69,20 @@ def check():
         assert "Search space topics" == button["label"], f"{page}: accessible search label"
         assert not doc.mobile_tab_buttons, f"{page}: buttons must not interrupt the topic-only horizontal nav"
         links = [url for url, _ in doc.mobile_tab_links]
-        assert links[:2] == ["/", "/#atlas-directory"], (
-            f"{page}: home/atlas directory must lead mobile subject links"
+        assert links[:3] == [learning + "/", kits, learning + "/#atlas-directory"], (
+            f"{page}: Home, Teaching kits and All topics must have consistent order and hosts"
         )
-        assert len(links) == 6 and len(set(links)) == 6, f"{page}: duplicated/missing mobile topic shortcuts"
-        assert links[2:] == [
-            "/#topics-solar-system",
-            "/#topics-earth-moon",
-            "/#topics-deep-space",
-            "/#topics-guides",
-        ], f"{page}: mobile sections must match desktop and the homepage directory"
+        assert len(links) == 7 and len(set(links)) == 7, f"{page}: duplicated/missing mobile shortcuts"
+        assert links[3:] == [learning + path for path in (
+            "/#topics-solar-system", "/#topics-earth-moon", "/#topics-deep-space", "/#topics-guides"
+        )], f"{page}: mobile sections must match desktop and the homepage directory"
         assert "🔍" not in header, f"{page}: emoji search icon disallowed"
         assert '<svg viewBox="0 0 24 24"' in header, f"{page}: expected monochrome vector icon"
 
     # Verify source CSS ownership: initial state hidden on desktop, visible action at
     # mobile breakpoint, no legacy <620 override that hides the top-row utility.
+    for token in ("--ui-header-height", "--ui-header-mobile-height", "--ui-touch-size", "--ui-brand-size", "--ui-space-3", "--ui-space-4", "--ui-space-5", "--ui-space-6", "--ui-space-7", "--ui-radius"):
+        assert token + ":" in CSS, f"Header token must be declared: {token}"
     assert ".search-trigger-mobile{display:none" in CSS
     assert ".search-trigger-mobile{display:inline-flex}" in CSS
     assert ".header-row{grid-template-columns:minmax(0,1fr) auto" in CSS
