@@ -427,6 +427,7 @@ def render_page(layout, nav, footer, meta, content, ad_slot, topic_count, css_ve
         "{{BASE}}": SITE_BASE,
         "{{TOPIC_COUNT}}": str(topic_count),
         "{{CSS_VERSION}}": css_version,
+        "{{SEARCH_JS_VERSION}}": hashlib.sha256((ROOT / "assets/js/search-modal.js").read_bytes()).hexdigest()[:12],
         "{{STRUCTURED_DATA}}": build_structured_data(meta),
         "{{ANALYTICS_HEAD}}": analytics_head(),
         "{{THREE_MODULE_IMPORT}}": (

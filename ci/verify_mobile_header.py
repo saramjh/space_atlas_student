@@ -57,6 +57,8 @@ def check():
     kits = "/teaching-resources/" if commerce else "https://shop.spaceatlasedu.org/teaching-resources/"
     for page in pages:
         html = page.read_text(encoding="utf-8")
+        search_version = __import__("hashlib").sha256((ROOT / "assets/js/search-modal.js").read_bytes()).hexdigest()[:12]
+        assert f"/assets/js/search-modal.js?v={search_version}" in html, f"{page}: stale search script fingerprint"
         header = html.split("</header>", 1)[0]
         doc = Header()
         doc.feed(header)
