@@ -599,6 +599,9 @@ def main():
         (PUBLIC / ".nojekyll").write_text("", encoding="utf-8")
     if (ROOT / "robots.txt").is_file():
         shutil.copy(ROOT / "robots.txt", PUBLIC / "robots.txt")
+    # AdSense seller authorization must be reachable at the domain root.
+    if (ROOT / "ads.txt").is_file() and not CLASSROOM_PREVIEW:
+        shutil.copy(ROOT / "ads.txt", PUBLIC / "ads.txt")
 
     write_sitemap(pages)
     write_search_index(pages)

@@ -72,6 +72,16 @@ monetized = any(
     "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" in page.read_text(encoding="utf-8")
     for page in pages
 )
+# Prevent ads.txt silently disappearing from GitHub Pages after rebuilding.
+if monetized:
+    source_ads = Path("ads.txt")
+    published_ads = PUBLIC / "ads.txt"
+    if not source_ads.is_file() or not published_ads.is_file():
+        errors.append("monetized build must publish ads.txt at domain root")
+    elif published_ads.read_bytes() != source_ads.read_bytes():
+        errors.append("published ads.txt differs from authorized source")
+    elif "google.com, pub-4410729598083068, DIRECT, f08c47fec0942fa0" not in published_ads.read_text(encoding="utf-8"):
+        errors.append("published ads.txt missing configured AdSense publisher")
 
 teacher_experiment_pages = {
     "earth/seasons/index.html",
