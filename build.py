@@ -57,6 +57,9 @@ def load_pages():
         page_dir = meta_path.parent
         meta = json.loads(read(meta_path))
         content = read(page_dir / "content.html")
+        if CLASSROOM_PREVIEW and meta.get("path") == "/privacy/":
+            content = read(TEMPLATES / "classroom-privacy.html")
+
         pages.append((meta, content))
     return pages
 

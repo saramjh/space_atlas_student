@@ -35,6 +35,12 @@ with tempfile.TemporaryDirectory(prefix='space-atlas-classroom-test-') as parent
   assert '<meta name="robots" content="noindex,nofollow,noarchive"' in s,path
  assert (dest/'moon/eclipses/index.html').is_file()
 
+ privacy=(dest/'privacy/index.html').read_text()
+ assert 'This local teacher-supervised preview disables Google Analytics 4 and Google AdSense' in privacy
+ assert 'The site loads <strong>Google Analytics 4' not in privacy
+ assert 'Most educational pages can load' not in privacy
+ assert 'Scope:' in privacy and 'institutional approval' in privacy
+ assert 'href="/teacher-guide.html"' in privacy
  teacher=dest/'teacher-guide.html'
  assert teacher.is_file(), 'Printable teacher guide must be bundled in isolated preview'
  guide=teacher.read_text()
