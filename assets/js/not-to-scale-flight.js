@@ -1,7 +1,7 @@
 import {cinematicEase,cinematicVelocity} from './cinematic-motion.js';
 // User-initiated cinematic *scale lens*: every orbit uses linear AU radius,
 // while familiar selectable markers or physically tiny projected disk sizes
-// demonstrate why solar-system diagrams cannot show both on a screen.
+// demonstrate why true-scale planet disks become hard to see in a compact overview.
 import {AU_KM,PLANET_ORBITS,radiusAUAtProgress,progressAtRadiusAU,focusRadiusAUAtProgress,focusProgressAtRadiusAU,pixelThresholdRadiusAU,physicalPlanetDiameterPx,SUN_DIAMETER_KM} from './not-to-scale-flight-math.js';
 const experience=document.querySelector('#trueScaleFlight');
 if(experience){

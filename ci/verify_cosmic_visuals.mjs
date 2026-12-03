@@ -58,6 +58,16 @@ assert.match(scaleJS,/button.setAttribute\('aria-pressed', String\(i === index\)
 assert.match(scaleJS,/button.disabled = false/);
 assert.match(light,/id="lyDistanceRuler"/);
 assert.equal((light.match(/data-ly-point=/g)||[]).length,8);
+const moonLy=Number(light.match(/data-ly="([^"]+)"[^>]*>The Moon<\/button>/)[1]);
+near(moonLy * LIGHT_YEAR_METRES,384400000,50000);
+const moonPoint=light.match(/data-ly-point="4\.063e-8" cx="([\d.]+)"/);
+assert.ok(moonPoint,'static Moon ruler point matches reference distance');
+near(Number(moonPoint[1]),36+828*logPosition(moonLy,-8,7),.001);
+const ladder=light.match(/<ul class="ly-ladder">([\s\S]*?)<\/ul>/)[1];
+assert.equal((ladder.match(/<li>/g)||[]).length,8);
+assert.match(ladder,/8\.6 light-years/);
+assert.match(ladder,/433 light-years/);
+
 assert.match(light,/id="lyPhotonSlider" type="range" min="0" max="100"/);
 assert.match(light,/id="lyPhotonDiagram"/);
 assert.match(light,/not a distance scale between different objects/i);
