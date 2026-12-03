@@ -326,15 +326,15 @@ const QUIZ_BANK = [
     wrong: 'One full cycle (a synodic month) takes about 29.5 days, not that long.',
   },
   {
-    q: 'Why do we always see the same side of the Moon?',
+    q: 'Why do we see nearly the same side of the Moon?',
     options: [
       { label: 'The Moon does not rotate at all', correct: false },
       { label: "The Moon's rotation and orbit periods match (tidal locking)", correct: true },
       { label: 'The Moon is too far away to see the far side', correct: false },
       { label: 'Earth blocks the far side from view', correct: false },
     ],
-    right: 'The Moon does rotate — once per orbit. That match is called tidal locking, and it means the same hemisphere always faces Earth.',
-    wrong: "The Moon rotates, just once per orbit — that exact match (tidal locking) is why the same side always faces Earth.",
+    right: 'The Moon does rotate — once per orbit. That match is called tidal locking, and it keeps nearly the same hemisphere facing Earth. Libration reveals small additional regions over time.',
+    wrong: "The Moon rotates, just once per orbit — that exact match (tidal locking) is why nearly the same side faces Earth.",
   },
 ];
 initQuiz(QUIZ_BANK);
