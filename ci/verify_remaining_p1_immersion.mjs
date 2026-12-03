@@ -56,5 +56,14 @@ assert.equal(ORBIT_MODEL.circularSpeed,2.6);
 assert.equal(traceLaunch(1).outcome,'collision');
 assert.equal(traceLaunch(2.6).outcome,'bounded-preview');
 assert.equal(traceLaunch(4.1).outcome,'escape');
+// All exposed 0.5–6.0 slider values: independent initial-energy calculation.
+for(let i=5;i<=60;i++){
+ const speed=i/10,result=traceLaunch(speed);
+ const energy=speed**2/2-2.6**2;
+ if(result.outcome==='escape')assert.ok(energy>=0,'false escape at '+speed);
+ if(result.outcome==='bound-outside-preview')assert.ok(energy<0,'false bound at '+speed);
+}
+for(const speed of [3.3,3.4,3.5,3.6])assert.equal(traceLaunch(speed).outcome,'bound-outside-preview');
+assert.equal(traceLaunch(4.1,{steps:traceLaunch(4.1).points.length-1}).outcome,'escape');
 for(const speed of [1,2.6,4.1]){const x=traceLaunch(speed);assert.ok(x.points.length<=901);assert.ok(x.points.every(p=>p.every(Number.isFinite)));}
 console.log('SEASON_SHADOWS_LUNAR_ORBIT_TRUE_DIAMETER_LENS_NEWTON_TRIO_SCIENCE_PASS');

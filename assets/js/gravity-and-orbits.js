@@ -1,4 +1,4 @@
-import {traceLaunch} from './orbit-trio-math.js';
+import {traceLaunch,drawingBoundaryOutcome} from './orbit-trio-math.js';
 // Newton's cannonball sandbox — plain 2D canvas physics, no Three.js needed
 // for a single-plane gravity simulation.
 import { initQuiz } from './quiz-widget.js';
@@ -34,6 +34,12 @@ let sceneInitialized=false;
 function resize() {
   const width=viewport.clientWidth,height=viewport.clientHeight;
   if(!width||!height||(canvas.width===width&&canvas.height===height))return;
+  const shiftX=(width-canvas.width)/2,shiftY=(height-canvas.height)/2;
+  // Preserve physical coordinates relative to the central body on resize.
+  if(sceneInitialized){
+   if(ball){ball.x+=shiftX;ball.y+=shiftY;}
+   for(const point of trail){point.x+=shiftX;point.y+=shiftY;}
+  }
   canvas.width=width;
   canvas.height=height;
   if(sceneInitialized)render();
@@ -51,6 +57,7 @@ let ball = null;
 let trail = [];
 let raf = null;
 let modelSteps = 0;
+let launchedSpeed = 2.6;
 const trioButton=document.querySelector('#orbitCompareThree');
 const trioReadout=document.querySelector('#orbitTrioReadout');
 const sceneLegend=document.querySelector('#orbitSceneLegend');
@@ -107,6 +114,7 @@ function launch(speed) {
   ball = { x: c.x + LAUNCH_RADIUS, y: c.y, vx: 0, vy: -speed };
   trail = [];
   modelSteps = 0;
+  launchedSpeed = speed;
   statusEl.textContent = 'Path in progress (model)';
   if (raf) cancelAnimationFrame(raf);
   step();
@@ -125,12 +133,16 @@ function step() {
   const r = Math.sqrt(dx * dx + dy * dy);
 
   if (r < PLANET_RADIUS) {
-    statusEl.textContent = 'Crashed — too slow';
+    raf=null;
+    statusEl.textContent = 'Impact — path intersects the central body';
     render();
     return;
   }
   if (r > LAUNCH_RADIUS * ESCAPE_RADIUS_FACTOR) {
-    statusEl.textContent = 'Escaped — too fast';
+    raf=null;
+    statusEl.textContent = drawingBoundaryOutcome(launchedSpeed)==='escape'
+      ? 'Unbound path — outside drawing range'
+      : 'Bound ellipse — outside drawing range, not escape';
     render();
     return;
   }
@@ -242,7 +254,7 @@ initQuiz([
       { label: 'It stops in mid-air' },
       { label: 'Nothing changes' },
     ],
-    right: "Too slow, and gravity pulls the object in faster than it can move sideways — it spirals into the planet instead of missing it.",
+    right: "Too slow, and gravity pulls the object in faster than it can move sideways — its trajectory intersects the planet instead of missing it.",
     wrong: "Too slow means gravity wins — the object gets pulled in before it can move sideways fast enough to miss the planet.",
   },
 ], {});
