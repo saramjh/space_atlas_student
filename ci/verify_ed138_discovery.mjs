@@ -35,7 +35,7 @@ assert.match(html,/"@type": "LearningResource"/);
 assert.match(html,/"@type": "BreadcrumbList"/);
 assert.match(html,/https:\/\/arxiv\.org\/abs\/2610\.38693/);
 assert.match(html,/https:\/\/rubinobservatory\.org\/news\/rubin-first-dwarf-planet-candidate/);
-assert.match(html,/https:\/\/iauarchive\.eso\.org\/public\/themes\/naming\//);
+assert.match(html,/https:\/\/science\.nasa\.gov\/dwarf-planets\//);
 assert.match(html,/rel="canonical"/);
 assert.match(html,/CC BY 4\.0/);
 assert.match(html,/src="\/assets\/images\/ed138-rubin-observation\.jpg"/);

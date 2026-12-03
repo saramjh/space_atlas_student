@@ -38,7 +38,7 @@ export const SCALE_DATA = [
 export const QUIZ_BANK = [
   {q:'If Earth were placed exactly <strong>1 meter</strong> from the Sun in a classroom model, how far away would <strong>Neptune</strong> be?',
    options:[{label:'About 3 meters'},{label:'About 10 meters'},{label:'About 30 meters (end of hallway)',correct:true},{label:'Over 100 meters'}],
-   right:'At 1 AU = 1 meter, Neptune (30.05 AU) is about <strong>30 meters away</strong> — the entire length of a school hallway! This illustrates why planet sizes must be exaggerated in solar system models.',
+   right:'At 1 AU = 1 meter, Neptune (30.05 AU) is about <strong>30 meters away</strong> — the entire length of a school hallway! On a compact overview, true-scale planets may be too small to see clearly unless you zoom in.',
    wrong:'Neptune is 30 times farther from the Sun than Earth is (30.05 AU). If Earth is at 1 meter, Neptune is <strong>30 meters away</strong>!'},
   {q:'About how many Earths could fit inside <strong>Jupiter</strong> by volume?',
    options:[{label:'About 11'},{label:'About 100'},{label:'About 1,300',correct:true},{label:'About 10,000'}],

@@ -76,7 +76,7 @@ initQuiz([
       { label: 'Venus is actually closer to the Sun' },
       { label: 'Venus spins faster' },
     ],
-    right: "Venus's atmosphere — about 96% CO₂ and roughly 90× thicker than Earth's — creates a runaway greenhouse effect. Mercury has almost no atmosphere to trap any heat at all.",
+    right: "Venus's carbon-dioxide-rich atmosphere creates a strong greenhouse effect, with surface pressure roughly 90 times Earth's sea-level pressure. Mercury lacks a substantial heat-trapping atmosphere.",
     wrong: "It's the atmosphere: Venus's thick CO₂ blanket traps heat in a runaway greenhouse effect, while airless Mercury can't hold onto any heat despite being closer to the Sun.",
   },
 ], {});
