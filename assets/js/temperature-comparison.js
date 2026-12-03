@@ -77,6 +77,6 @@ initQuiz([
       { label: 'Venus spins faster' },
     ],
     right: "Venus's carbon-dioxide-rich atmosphere creates a strong greenhouse effect, with surface pressure roughly 90 times Earth's sea-level pressure. Mercury lacks a substantial heat-trapping atmosphere.",
-    wrong: "It's the atmosphere: Venus's thick CO₂ blanket traps heat in a runaway greenhouse effect, while airless Mercury can't hold onto any heat despite being closer to the Sun.",
+    wrong: "Venus’s dense CO₂ atmosphere strongly reduces heat loss to space. Mercury has almost no substantial atmosphere to create a comparable greenhouse effect, even though its sunlit surface becomes very hot.",
   },
 ], {});

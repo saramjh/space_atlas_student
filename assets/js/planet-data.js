@@ -44,8 +44,8 @@ export const QUIZ_BANK = [
    options:[{label:'About 11'},{label:'About 100'},{label:'About 1,300',correct:true},{label:'About 10,000'}],
    right:'Jupiter is about 11.2 Earth equatorial diameters across, and its NASA mean-radius-derived volume is roughly <strong>1,321 Earth volumes</strong>. A volume equivalent is not literal sphere packing.',
    wrong:'Jupiter contains about <strong>1,321 Earth volumes</strong> using its mean radius. Cubing 11.2 equatorial diameters is not the same calculation because gas giants are flattened at the poles.'},
-  {q:'Which is closer to the truth: in real life, are the planets in solar system diagrams usually drawn...',
+  {q:'In this site’s compact illustrative solar-system overview, how are planet sizes and orbital distances represented?',
    options:[{label:'Actual size, actual spacing'},{label:'Oversized, actual spacing'},{label:'Oversized, compressed spacing',correct:true},{label:'Actual size, compressed spacing'}],
-   right:'Nearly every classroom or app diagram <strong>oversizes the planets and compresses the distances</strong> — otherwise the planets would be invisible dots kilometers apart on the page.',
-   wrong:'Real diagrams almost always <strong>oversize the planets and compress the distances</strong> between them, or the planets would shrink to invisible dots.'}
+   right:'This overview <strong>enlarges planet markers and compresses orbital distances</strong> for readability. A model with one exact shared scale is also possible, especially with zoom or a large physical display.',
+   wrong:'This overview enlarges planets and compresses distances; the separate true-scale model preserves their proportions.'}
 ];

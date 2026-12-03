@@ -3,18 +3,18 @@ import { initQuiz } from './quiz-widget.js';
 
 initQuiz([
   {
-    q: 'Why do interactive solar system models compress the distance between planets?',
+    q: 'Why do some compact interactive solar system models compress orbital distances?',
     options: [
       { label: 'The real distances are not known precisely' },
-      { label: 'True-to-scale distances would make inner planets unreadable dots', correct: true },
+      { label: 'Compression can make crowded markers easier to distinguish', correct: true },
       { label: 'Compression makes the simulation run faster' },
       { label: 'It has no real reason, it is just a design choice' },
     ],
-    right: 'On a true linear scale, Mercury through Mars would land within the first few percent of the screen — indistinguishable and unclickable. Compressing distance keeps every planet individually visible and interactive.',
-    wrong: "It's about readability: at a true scale, the four inner planets would overlap into an unclickable blur. Compressing distance is what keeps them individually visible.",
+    right: 'On a compact linear ruler extending to Neptune, Mercury through Mars occupy the inner 5% of the distance range. Compression can separate markers; zoomable models can instead preserve real distance ratios.',
+    wrong: "Compression helps separate markers on a compact overview. A true linear scale remains possible, especially with zoom or a long physical model.",
   },
   {
-    q: "A model that compresses distance but keeps planet order and relative spacing consistent is still useful for learning which of these?",
+    q: "A model that compresses distance but preserves the planets’ orbital order is still useful for learning which of these?",
     options: [
       { label: 'The exact number of kilometers between planets' },
       { label: 'Which planets are closer to the Sun than others', correct: true },

@@ -195,8 +195,8 @@ initQuiz([
       { label: 'How far the star is from Earth' },
       { label: 'The color of the star' },
     ],
-    right: "Initial mass is the deciding factor. Stars around the Sun's mass end gently as white dwarfs; stars roughly 8× the Sun's mass or more end in a supernova.",
-    wrong: "It comes down to mass: Sun-like stars fade into white dwarfs, while stars several times more massive end catastrophically in a supernova.",
+    right: "Initial mass is a major factor. Sun-like isolated stars usually leave white dwarfs. Stars initially above roughly eight solar masses may undergo core collapse, with or without a bright supernova; mass loss and binary evolution can change the outcome.",
+    wrong: "Initial mass strongly influences stellar evolution, but the final core and its history also matter. Core collapse does not always produce a bright supernova.",
   },
   {
     q: 'Roughly how long does a Sun-like star spend in the "main sequence" stage, fusing hydrogen?',

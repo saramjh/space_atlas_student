@@ -166,7 +166,7 @@ initQuiz([
       { label: 'False — weight depends on local gravity, mass stays the same', correct: true },
     ],
     right: "Mass (how much matter you're made of) doesn't change. Weight is a force that depends on local gravity — so the same person weighs different amounts on different planets.",
-    wrong: "Weight depends on gravity, which is different on every planet. Your mass stays constant, but your weight changes — that's why astronauts float in microgravity without losing any mass.",
+    wrong: "Gravitational force depends on local gravity while mass stays constant. Astronauts appear weightless because they and their spacecraft are in free fall, not because gravity disappears.",
   },
   {
     q: 'Jupiter has about 318× Earth\'s mass. Is its surface gravity 318× Earth\'s?',
@@ -174,7 +174,7 @@ initQuiz([
       { label: 'Yes, mass and gravity scale together exactly' },
       { label: 'No — it\'s about 2.5×, because Jupiter is also much bigger, spreading that mass out', correct: true },
     ],
-    right: "Surface gravity depends on mass AND how spread out (how large) the planet is. Jupiter has huge mass but an even huger radius, so its idealized non-rotating gravity is about 2.53× Earth's, while NASA's effective equatorial acceleration is about 2.36×.",
+    right: "Surface gravity depends on mass AND how spread out (how large) the planet is. Jupiter has much more mass but also a larger radius, whose square enters the denominator, so its idealized non-rotating gravity is about 2.53× Earth's, while NASA's effective equatorial acceleration is about 2.36×.",
     wrong: "Gravity depends on both mass and size. Jupiter's radius is so much bigger than Earth's that its non-rotating g = GM/R² model works out to about 2.53× Earth's; effective equatorial gravity including rotation is closer to 2.36×, not hundreds of times more.",
   },
 ], {});

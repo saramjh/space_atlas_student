@@ -124,18 +124,18 @@ if (scrollEl.scrollWidth <= scrollEl.clientWidth + 2) {
 
 initQuiz([
   {
-    q: "Why can the Earth-Moon system be shown accurately for both size and distance, when the full solar system can't?",
+    q: "Why is a shared size-and-distance scale easier to read for the Earth-Moon system than for the whole solar system?",
     options: [
       { label: 'The Moon is not actually that far from Earth' },
       { label: "The size difference and distance are both small enough to fit on one readable diagram", correct: true },
       { label: 'It actually can\'t — this page also compresses something' },
       { label: 'Because the Moon has no size at all' },
     ],
-    right: "The Earth-Moon gap (about 30 Earth-diameters) is small enough, and the size difference moderate enough, that both fit on one scrollable strip — unlike the solar system, where Neptune is 30 AU away and Jupiter is 11x Earth's diameter, at scales that don't fit together at all.",
-    wrong: "It comes down to the numbers being small enough: about 30 Earth-diameters of distance and a 27% size ratio both fit on one diagram, unlike the solar system's far larger range of scales.",
+    right: "The mean center-to-center distance is about 30 Earth diameters, and the Moon is about 27% of Earth's diameter. Both are readable on one scrollable strip. The whole solar system can also use one scale, but a compact overview makes planet disks much harder to see.",
+    wrong: "The Earth-Moon distance and diameter ratio are easier to display on a compact diagram. A true-scale solar system is possible too, but typically needs much more space or zoom.",
   },
   {
-    q: 'Roughly how many Earth-diameters could fit between Earth and the Moon?',
+    q: 'Roughly how many Earth diameters equal the mean center-to-center Earth-Moon distance?',
     options: [
       { label: 'About 3' },
       { label: 'About 30', correct: true },

@@ -311,7 +311,7 @@ const QUIZ_BANK = [
       { label: 'The Moon changes color', correct: false },
       { label: "The Moon's distance from Earth", correct: false },
     ],
-    right: "Exactly half the Moon is always lit by the Sun. Phases happen because Earth sees a changing slice of that lit half as the Moon orbits — it's a viewing-angle effect, not a shadow.",
+    right: "Outside lunar eclipses, roughly half the Moon is illuminated by the Sun. Ordinary phases happen because we see different fractions of that illuminated hemisphere as the Moon orbits Earth.",
     wrong: "Earth's shadow only matters during a lunar eclipse, which is rare. Ordinary phases come from the Moon's changing angle relative to the Sun and Earth.",
   },
   {
