@@ -24,4 +24,8 @@ for path in PUB.rglob('index.html'):
 sitemap=(PUB/'sitemap.xml').read_text(encoding='utf8')
 assert 'https://spaceatlasedu.org/privacy/' in sitemap
 assert 'certified COPPA compliant' not in html.lower()
-print('PASS: 1 truthful privacy page, global link, sitemap and ad-free notice')
+for phrase in ('Google Signals disabled','two-month event-data retention','14-month user-data retention','resets on new activity','not all aggregated reports','Consent behavior and other data processing still require separate verification','teacher preview setup and safeguards'):
+ assert phrase in html, f'missing verified setting or qualification: {phrase}'
+assert 'https://support.google.com/analytics/answer/7667196' in html
+assert 'docs/CLASSROOM_FACILITATOR_WORKSHEET_20261029.md' in html
+print('PASS: privacy notice, verified retention disclosure, teacher alternative and ad-free notice')
