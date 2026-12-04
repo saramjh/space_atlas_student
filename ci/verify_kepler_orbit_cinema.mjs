@@ -32,6 +32,7 @@ assert.match(engine,/engine\?\.selectPlanet\(name\);updateTime\(Number\(timeSlid
 assert.match(engine,/orbitAngleAtYears\(o\.au,years\)/);
 assert.match(engine,/Math\.min\(window\.devicePixelRatio\|\|1,coarse\|\|width<=700\?1\.25:1\.75\)/);
 assert.match(engine,/reduced\.matches/);
+assert.match(engine,/if\(playing&&\(reduced\.matches\|\|document\.hidden\)\)stop\(\);/);
 assert.match(engine,/pointercancel/);
 assert.match(engine,/lastPinch/);
 assert.match(css,/\.kepler-orbit-stage canvas\{display:block;width:100%;height:100%;cursor:grab;touch-action:none/);

@@ -147,6 +147,8 @@ function createEngine(canvas,shell,onSelect,onTime){
   if(following){ctx.textAlign='left';ctx.fillStyle='#ffdaa1';ctx.fillText(`FOLLOW CAMERA · ${selected}`,12,39);}
  }
  function frame(now){raf=null;let dt=last?Math.min(.06,Math.max(0,(now-last)/1000)):0;last=now;
+  // Do not depend solely on asynchronous media-query change delivery.
+  if(playing&&(reduced.matches||document.hidden))stop();
   if(playing){years=Math.min(span,years+dt*span/12);onTime(years);if(years>=span){playing=false;onTime(span);}}
   const smoothing=reduced.matches?1:1-Math.exp(-12*(dt||.016));
   zoom+=(targetZoom-zoom)*smoothing;orbitDrag+=(targetDrag-orbitDrag)*smoothing;
