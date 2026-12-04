@@ -67,6 +67,20 @@
         </div>
       </div>
       <p class="cosmic-visual-note">Equal horizontal gaps on this ruler represent equal <strong>multipliers of ten</strong>, not equal kilometres. The eight marks are positioned by actual approximate values. The measures differ (height, diameter, orbit span, distance): check the description when comparing them.</p>
+      <div class="cosmic-reference">
+        <label for="cosmicReference">Compare selected length with</label>
+        <select id="cosmicReference" aria-controls="cosmicJump" disabled>
+          <option value="previous">Previous step (default)</option>
+          <option value="0">Human height</option>
+          <option value="1">Earth diameter</option>
+          <option value="2">Earth–Moon separation</option>
+          <option value="3">Solar-system orbital span</option>
+          <option value="4">Distance to Proxima Centauri</option>
+          <option value="5">Milky Way disk diameter</option>
+          <option value="6">Local Group extent</option>
+          <option value="7">Observable-universe diameter</option>
+        </select>
+      </div>
       <div class="cosmic-jump" id="cosmicJump" role="status" aria-live="polite" aria-atomic="true"><strong>Starting scale: one human height</strong><p>This point represents roughly 1.7 metres. Select Earth to see how many tenfold jumps separate these lengths.</p></div>
     </div>
     <div class="zoom-nav">

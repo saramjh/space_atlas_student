@@ -399,6 +399,10 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .cosmic-stop:disabled{cursor:wait;opacity:.65}
 .cosmic-stop:focus-visible{outline:3px solid #0a5962;outline-offset:4px;z-index:2}
 .cosmic-visual-note{font-size:11px;line-height:1.6;color:#626565;margin:10px 0 0}
+.cosmic-reference{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2);margin-top:var(--ui-space-4)}
+.cosmic-reference label{font:600 12px/1.4 var(--font-data)}
+.cosmic-reference select{max-width:100%;min-height:44px;padding:8px 10px;font:600 13px/1.4 var(--font-reading);color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+.cosmic-reference select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cosmic-jump{padding:18px 0 0;min-height:110px}
 .cosmic-jump>strong{font:600 14px/1.5 var(--font-data)}
 .cosmic-jump>p{font-size:12px;line-height:1.6;color:var(--muted);margin:9px 0 0;max-width:800px}

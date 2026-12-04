@@ -86,6 +86,7 @@ const nextBtn = document.querySelector('#zoomNext');
 const ruler = document.querySelector('#cosmicRuler');
 const chosenLine = document.querySelector('#cosmicRulerSelection');
 const jumpPanel = document.querySelector('#cosmicJump');
+const referenceSelect = document.querySelector('#cosmicReference');
 const stopButtons = [...document.querySelectorAll('[data-cosmic-step]')];
 const plotViewport = document.querySelector('.cosmic-ruler-viewport');
 const cinemaSceneNumber=document.querySelector('#zoomCinemaSceneNumber');
@@ -119,6 +120,16 @@ const SCENE_META=[
 
 
 function jumpRepresentation(step) {
+  if (referenceSelect.value !== 'previous') {
+    const reference = Number(referenceSelect.value);
+    const ratio = COSMIC_METRES[step] / COSMIC_METRES[reference];
+    const amount = ratio >= 1 ? ratio : 1 / ratio;
+    const label = amount >= 1e9 ? amount.toExponential(2).replace('e+', ' × 10^') : Number(amount.toPrecision(3)).toLocaleString('en-US', {maximumSignificantDigits:3});
+    const longer = ratio >= 1 ? step : reference;
+    const shorter = ratio >= 1 ? reference : step;
+    const direction = ratio === 1 ? 'The same reference length.' : `${STEPS[longer].title}: about ${label} times the length of ${STEPS[shorter].title}.`;
+    return `<strong>${direction}</strong><p>${STEPS[step].size} compared with ${STEPS[reference].size}. This ratio uses the listed length measures, not volume, travel time, or objects nested to scale.</p>`;
+  }
   if (step === 0) return '<strong>Starting scale: one human height</strong><p>1.7 metres is the reference. Select Earth to see how many tenfold increases fit in the next step.</p>';
   const ratio = cosmicJump(step);
   const decades = Math.floor(Math.log10(ratio));
@@ -183,6 +194,8 @@ prevBtn.onclick = () => selectStep(index - 1);
 nextBtn.onclick = () => selectStep(index + 1);
 render();
 stopButtons.forEach((button) => { button.disabled = false; });
+referenceSelect.disabled = false;
+referenceSelect.addEventListener('change', () => { stopTour(); jumpPanel.innerHTML = jumpRepresentation(index); });
 document.querySelector('#zoomInitNote').hidden = true;
 
 initQuiz([
