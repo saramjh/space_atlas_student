@@ -1,10 +1,10 @@
 {
   "path": "/moon/earth-moon-scale/",
   "title": "Earth and the Moon, Drawn to True Scale | Space Atlas",
-  "description": "Unlike the full solar system, the Earth-Moon system is small enough to show size and distance accurately at once. See the real gap.",
+  "description": "Compare Earth and the Moon on one true size-and-distance scale. Explore their average center-to-center distance and the gap between their surfaces.",
   "canonical": "https://spaceatlasedu.org/moon/earth-moon-scale/",
   "ogTitle": "Earth and the Moon, Drawn to True Scale",
-  "ogDescription": "Both size and distance, accurate at the same time — every other planet in the solar system would fit in the gap between Earth and the Moon.",
+  "ogDescription": "Explore the Earth–Moon system at true scale. The seven other planets’ mean diameters total about the average center-to-center distance, not the surface-to-surface gap.",
   "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
   "jsonldName": "Earth and the Moon, Drawn to True Scale",
   "jsonldDescription": "A true-to-scale diagram of the Earth-Moon system showing both relative size and relative distance accurately at the same time.",

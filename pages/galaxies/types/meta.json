@@ -1,13 +1,13 @@
 {
   "path": "/galaxies/types/",
   "title": "Types of Galaxies Explained | Space Atlas",
-  "description": "The Milky Way is a spiral galaxy — but most galaxies aren't. Compare the three main shapes astronomers use to classify galaxies, with real examples.",
+  "description": "Compare spiral, elliptical and irregular galaxies using real examples and viewing angles. Learn how lenticular galaxies fit into the broader classification.",
   "canonical": "https://spaceatlasedu.org/galaxies/types/",
-  "ogTitle": "Types of Galaxies: Spiral, Elliptical, and Irregular",
-  "ogDescription": "The three main galaxy shapes, what causes each one, and real named examples of each.",
+  "ogTitle": "Types of Galaxies: Spiral, Elliptical, Irregular and Lenticular",
+  "ogDescription": "Explore three representative galaxy shapes with real examples, plus an explanation of lenticular galaxies and mixed features.",
   "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
   "jsonldName": "Types of Galaxies",
-  "jsonldDescription": "A comparison of spiral, elliptical, and irregular galaxy classifications with real examples of each type.",
+  "jsonldDescription": "An interactive comparison of spiral, elliptical and irregular galaxies, with real examples and a discussion of lenticular galaxies and classification limits.",
   "script": "/assets/js/galaxy-types.js",
   "learningResourceType": "Reference",
   "interactivityType": "mixed"

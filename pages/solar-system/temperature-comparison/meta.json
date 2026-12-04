@@ -1,13 +1,13 @@
 {
   "path": "/solar-system/temperature-comparison/",
   "title": "Why Is Venus Hotter Than Mercury? | Space Atlas",
-  "description": "Mercury is closest to the Sun, but Venus is hotter. Compare average planet temperatures and see why atmosphere matters more than distance.",
+  "description": "Mercury is closest to the Sun, but Venus is hotter. Compare representative planetary temperatures and the greenhouse effect of Venus’s dense atmosphere.",
   "canonical": "https://spaceatlasedu.org/solar-system/temperature-comparison/",
   "ogTitle": "Why Is Venus Hotter Than Mercury?",
-  "ogDescription": "Mercury is closest to the Sun. Venus is hotter. A temperature comparison across all eight planets, and the atmosphere-not-distance explanation.",
+  "ogDescription": "Explore why Venus is hotter than Mercury, and compare average planetary temperatures at their stated surface or atmospheric reference levels.",
   "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
   "jsonldName": "Planet Temperature Comparison",
-  "jsonldDescription": "A comparison of average planetary temperatures across the solar system, explaining why atmospheric greenhouse effect outweighs distance from the Sun.",
+  "jsonldDescription": "A comparison of representative planetary temperatures, including the atmospheric greenhouse effect that makes Venus hotter than Mercury.",
   "script": "/assets/js/temperature-comparison.js",
   "learningResourceType": "Interactive Comparison",
   "interactivityType": "mixed"
