@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="kicker">Galaxies · Question</div>
     <h1>Where are we in the Milky Way?</h1>
-    <p class="lead">Earth and the Sun are in the Orion Spur of the Milky Way, approximately 26,000 light-years from the galactic center. Explore our galactic address one step at a time.</p>
+    <p class="lead">Earth and the Sun are in the Orion Spur, between the Sagittarius and Perseus spiral arms, approximately 26,000 light-years from the galactic center.</p>
   </div>
 </section>
 
@@ -11,12 +11,38 @@
  <div class="wrap">
   <div class="section-head"><div class="section-id">Visual model</div><div><h2>Our galactic address.</h2></div></div>
   <div class="scale-compare">
-    <div class="zoom-stage" id="mwStage"></div>
-    <div class="zoom-nav">
-      <button id="mwPrev">← Zoom in</button>
-      <div class="zoom-dots" id="mwDots"></div>
-      <button id="mwNext">Zoom out →</button>
+    <div class="zoom-stage" id="mwStage">
+      <div class="zoom-step-no">Step 1 of 4</div>
+      <div class="zoom-title">The Solar System</div>
+      <div class="zoom-size">~9 billion km across</div>
+      <p class="zoom-desc">Home base: the Sun and everything orbiting it.</p>
     </div>
+    <div class="zoom-nav">
+      <button id="mwPrev" disabled>← Zoom in</button>
+      <div class="zoom-dots" id="mwDots"></div>
+      <button id="mwNext" disabled>Zoom out →</button>
+    </div>
+    <figure class="mw-neighborhood" aria-labelledby="mwNeighborhoodCaption">
+      <svg viewBox="0 0 320 152" role="img" aria-labelledby="mwNeighborhoodTitle mwNeighborhoodDesc">
+        <title id="mwNeighborhoodTitle">Our local spiral-arm neighborhood</title>
+        <desc id="mwNeighborhoodDesc">Conceptual local view: Sagittarius Arm lies toward the galactic center, the Sun is in the Orion Spur, and the Perseus Arm is farther outward. This shows relative order only, not actual distances or arm shapes.</desc>
+        <g class="mw-neighborhood-arms" fill="none" stroke-width="12" stroke-linecap="round">
+          <path d="M59 47 Q37 80 59 111"/>
+          <path class="mw-local-spur" d="M157 57 Q137 80 157 104"/>
+          <path d="M257 47 Q235 80 257 111"/>
+        </g>
+        <g class="mw-neighborhood-labels" text-anchor="middle" font-size="14">
+          <text x="53" y="19">Sagittarius</text><text x="53" y="40">Arm</text>
+          <text x="151" y="40">Orion Spur</text>
+          <text x="251" y="19">Perseus</text><text x="251" y="40">Arm</text>
+          <text x="169" y="84" text-anchor="start" font-weight="700">Sun</text>
+          <text x="16" y="140" text-anchor="start">← Toward center</text>
+          <text x="304" y="140" text-anchor="end">Outward →</text>
+        </g>
+        <circle class="mw-neighborhood-sun" cx="147" cy="80" r="5"/>
+      </svg>
+      <figcaption id="mwNeighborhoodCaption" class="scale-caption">Local neighborhood, not to scale. Arm shapes and spacing are illustrative. <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noreferrer">NASA Solar System Facts</a>.</figcaption>
+    </figure>
     <div class="mw-spatial-experience" id="mwSpatialExperience">
       <div class="mw-spatial-heading"><div><h3>Explore the Milky Way from the outside.</h3><p>A spatial artist's reconstruction of a barred spiral galaxy. Locate the Sun's radial position, then move your viewpoint into its neighborhood.</p></div>
         <button type="button" id="mw3DActivate" aria-controls="mwSpatialCanvas" aria-pressed="false" disabled>Enter the 3D galaxy</button></div>

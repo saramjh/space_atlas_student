@@ -2,7 +2,7 @@ import { initQuiz } from './quiz-widget.js';
 
 const STEPS = [
   { title: 'The Solar System', size: '~9 billion km across', desc: 'Home base: the Sun and everything orbiting it.' },
-  { title: 'The Orion Arm', size: 'A minor spiral arm', desc: "We're in a smaller, shorter spiral arm — sometimes called the Orion Spur — between two of the Milky Way's major arms." },
+  { title: 'The Orion Arm', size: 'A minor spiral arm', desc: "We're in a smaller, shorter spiral arm — sometimes called the Orion Spur — between the Sagittarius and Perseus arms." },
   { title: '~26,000 light-years from the center', size: 'About half a nominal ~50,000-light-year disk radius', desc: "We're roughly 26,000 light-years from the galactic center. The galaxy's disk has no sharp edge, and its spiral arms are still being mapped." },
   { title: 'The Milky Way', size: '~100,000 light-years across, ~100-400 billion stars', desc: 'Our entire galaxy — a barred spiral galaxy that takes the Sun about 230 million years to orbit once.' },
 ];

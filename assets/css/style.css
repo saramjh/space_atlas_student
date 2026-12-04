@@ -840,6 +840,15 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 @media(prefers-reduced-motion:reduce){.compare-planet .ball{transition:none}}
 
 /* Evidence-led galaxy learning: measured radial ruler and geometric projection. */
+/* Relative spiral-arm neighborhood; not a quantitative map. */
+.mw-neighborhood{max-width:480px;margin:var(--ui-space-6) auto 0;text-align:center}
+.mw-neighborhood svg{display:block;width:100%;height:auto}
+.mw-neighborhood-arms{stroke:var(--rule)}
+.mw-neighborhood-arms .mw-local-spur{stroke:var(--blue)}
+.mw-neighborhood-labels{fill:var(--ink);font-family:var(--font-reading)}
+@media(max-width:480px){.mw-neighborhood-labels{font-size:16px}}
+.mw-neighborhood-sun{fill:var(--accent);stroke:var(--paper);stroke-width:1.5}
+.mw-neighborhood .scale-caption{margin:var(--ui-space-2) 0 0}
 .mw-address-lab,.galaxy-view-lab{margin-top:30px;padding-top:25px;border-top:1px solid var(--rule);text-align:left}
 .mw-address-heading h3,.galaxy-view-intro h3{font:600 clamp(23px,2.8vw,30px)/1.18 var(--font-display);margin:0 0 9px}
 .mw-address-heading p,.galaxy-view-intro p{font-size:13px;color:var(--muted);line-height:1.6;max-width:800px;margin:0 0 18px}
