@@ -329,6 +329,21 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .au-dot{position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
 .au-dot-label{position:absolute;bottom:16px;transform:translateX(-50%);font:500 9px var(--font-data);color:#53585c;white-space:nowrap;text-align:center}
 .au-dot-label b{display:block;color:var(--ink);font-size:10px}
+@media(max-width:620px){
+ .au-track{height:116px}
+ .au-dot-label{--lift:0px;bottom:calc(16px + var(--lift));font-size:10px}
+ .au-dot-label b{font-size:11px}
+ .au-dot-label:nth-child(4),.au-dot-label:nth-child(12){--lift:32px}
+ .au-dot-label:nth-child(6),.au-dot-label:nth-child(14){--lift:64px}
+ .au-dot-label:first-of-type{transform:none;text-align:left}
+ .au-dot-label:nth-child(2){transform:none;text-align:left}
+ .au-dot-label:last-child{transform:translateX(-100%);text-align:right}
+ .au-dot-label[style]:after{content:'';position:absolute;top:100%;left:50%;height:var(--lift);border-left:1px solid var(--rule);pointer-events:none}
+ .au-dot-label:nth-child(2):after{left:0}
+ .au-dot-label:last-child:after{left:100%}
+}
+#auScaleStatus:empty{margin:0;display:none}
+
 
 /* Distance Scale page — stacked real-vs-compressed comparison */
 .dist-compare-label{font:600 10px var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 6px}

@@ -7,7 +7,7 @@ export function distanceAtModelScale(au,oneAuCm){
  if(!Number.isFinite(au)||au<0||!Number.isFinite(oneAuCm)||oneAuCm<=0)throw new RangeError('positive length and non-negative AU required');
  return au*oneAuCm/100;
 }
-export function createAUExpedition({canvas,slider,play,reset,select,label,amount,note,scaleInput}){
+export function createAUExpedition({canvas,slider,play,reset,select,label,amount,note,scaleInput,getScaleCm=()=>Number(scaleInput.value)||75}){
  if(!canvas)return null;
  const ctx=canvas.getContext('2d');if(!ctx)return null;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +44,7 @@ export function createAUExpedition({canvas,slider,play,reset,select,label,amount
   ctx.fillStyle='#f4d7a8';ctx.font='600 11px ui-monospace,monospace';ctx.fillText('YOU ARE HERE',13,42);
   const next=stops.find(s=>s.au>pos+.009);if(next){ctx.textAlign='right';ctx.fillText(`NEXT ${next.name.toUpperCase()}`,w-12,42);ctx.textAlign='left';}
  }
- function render(){slider.value=String(Math.round(pos*100));label.textContent=`${pos.toFixed(2)} AU`;amount.querySelector('strong').textContent=`${pos.toFixed(2)} AU`;amount.querySelector('span').textContent=`${distanceAtModelScale(pos,Number(scaleInput.value)||75).toFixed(2)} m from the Sun at your chosen scale`;const stop=[...stops].reverse().find(s=>s.au<=pos+.02)||stops[0];note.textContent=`Passed ${stop.name} · ${pos.toFixed(2)} AU from the Sun. On this linear model: ${distanceAtModelScale(pos,Number(scaleInput.value)||75).toFixed(2)} m. Planet markers are not body-size accurate.`;draw();}
+ function render(){slider.value=String(Math.round(pos*100));label.textContent=`${pos.toFixed(2)} AU`;amount.querySelector('strong').textContent=`${pos.toFixed(2)} AU`;amount.querySelector('span').textContent=`${distanceAtModelScale(pos,getScaleCm()).toFixed(2)} m from the Sun at your chosen scale`;const stop=[...stops].reverse().find(s=>s.au<=pos+.02)||stops[0];note.textContent=`Passed ${stop.name} · ${pos.toFixed(2)} AU from the Sun. On this linear model: ${distanceAtModelScale(pos,getScaleCm()).toFixed(2)} m. Planet markers are not body-size accurate.`;draw();}
  function stop(){playing=false;if(frame!==null)cancelAnimationFrame(frame);frame=null;started=null;play.setAttribute('aria-pressed','false');play.textContent='Begin the 12-second journey';}
  function set(x){stop();pos=clamp(Number(x)||0);render();}
  function tick(now){frame=null;if(!playing||document.hidden||motion.matches)return stop();if(started===null)started=now;const t=Math.min(1,(now-started)/12000);pos=from+(AU_END-from)*cinematicEase(t);render();if(t>=1)stop();else frame=requestAnimationFrame(tick);}

@@ -20,22 +20,32 @@ function render(stepCm) {
   });
 }
 
+const status = document.querySelector('#auScaleStatus');
+let acceptedCm = Number(customInput.value);
+function updateScale() {
+  const cm = customInput.valueAsNumber;
+  if (!customInput.validity.valid || !Number.isInteger(cm) || cm < 1 || cm > 100000) {
+    customInput.setAttribute('aria-invalid', 'true');
+    status.textContent = `Enter a whole number from 1 to 100,000 cm. Distances still use ${acceptedCm} cm.`;
+    return;
+  }
+  acceptedCm = cm;
+  customInput.removeAttribute('aria-invalid');
+  status.textContent = '';
+  picker.querySelectorAll('button').forEach((btn) => {
+    const selected = Number(btn.dataset.cm) === cm;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
+  render(acceptedCm);
+}
 picker.querySelectorAll('button').forEach((btn) => {
   btn.onclick = () => {
-    picker.querySelectorAll('button').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
-    const cm = Number(btn.dataset.cm);
-    customInput.value = cm;
-    render(cm);
+    customInput.value = btn.dataset.cm;
+    customInput.dispatchEvent(new Event('input', {bubbles:true}));
   };
 });
+customInput.addEventListener('input', updateScale);
+updateScale();
 
-customInput.addEventListener('input', () => {
-  picker.querySelectorAll('button').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-  render(Number(customInput.value) || 0);
-});
-
-render(Number(customInput.value));
-
-createAUExpedition({canvas:document.querySelector('#auExpeditionCanvas'),slider:document.querySelector('#auExpeditionProgress'),play:document.querySelector('#auExpeditionPlay'),reset:document.querySelector('#auExpeditionReset'),select:document.querySelector('#auExpeditionStop'),label:document.querySelector('#auExpeditionPosition'),amount:document.querySelector('#auExpeditionDistance'),note:document.querySelector('#auExpeditionNote'),scaleInput:customInput});
+createAUExpedition({canvas:document.querySelector('#auExpeditionCanvas'),slider:document.querySelector('#auExpeditionProgress'),play:document.querySelector('#auExpeditionPlay'),reset:document.querySelector('#auExpeditionReset'),select:document.querySelector('#auExpeditionStop'),label:document.querySelector('#auExpeditionPosition'),amount:document.querySelector('#auExpeditionDistance'),note:document.querySelector('#auExpeditionNote'),scaleInput:customInput,getScaleCm:()=>acceptedCm});

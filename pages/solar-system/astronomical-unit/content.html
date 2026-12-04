@@ -20,9 +20,10 @@
     </div>
     <div class="au-custom">
       <label for="auCustomInput">Or set 1 AU = </label>
-      <input type="number" id="auCustomInput" value="75" min="1" max="100000" />
+      <input type="number" id="auCustomInput" value="75" min="1" max="100000" step="1" aria-describedby="auScaleStatus" />
       <span>cm</span>
     </div>
+    <p class="scale-caption" id="auScaleStatus" role="status"></p>
     <div class="au-track" id="auTrack">
       <div class="au-dot" style="left:0%"></div><div class="au-dot-label" style="left:0%"><b>Mercury</b><span id="d0">29 cm</span></div>
       <div class="au-dot" style="left:14.1%"></div><div class="au-dot-label" style="left:14.1%"><b>Venus</b><span id="d1">54 cm</span></div>
