@@ -9,14 +9,15 @@
 // The illustrative orbit radii keep the oversized Jupiter and Saturn rings
 // from colliding with neighboring tracks; they are not real AU spacing.
 // tempC: average temperature in Celsius (NASA "by the numbers" pages)
-// periodDays: orbital period in Earth days
+// periodDays: approximate sidereal orbital period in Earth days, rounded for teaching.
+// JPL Solar System Dynamics: https://ssd.jpl.nasa.gov/planets/phys_par.html
 export const PLANETS = [
   {name:'Mercury',diameter:'4,879 km',distance:'58 million km',au:'0.39 AU',r:0.52,orbit:7.5,color:0x8c8780,speed:.011,desc:'The smallest planet and the closest to the Sun.',gravity:0.38,tempC:167,periodDays:88},
   {name:'Venus',diameter:'12,104 km',distance:'108 million km',au:'0.72 AU',r:0.9,orbit:10.7,color:0xc8a476,speed:.008,desc:'Nearly Earth-sized, with a thick carbon-dioxide atmosphere.',gravity:0.91,tempC:464,periodDays:225},
   {name:'Earth',diameter:'12,756 km',distance:'149.7 million km',au:'1.00 AU',r:0.95,orbit:14,color:0x477e9d,speed:.0065,desc:'Our reference point for comparing the other planets.',gravity:1.00,tempC:15,periodDays:365.25},
   {name:'Mars',diameter:'6,792 km',distance:'227.9 million km',au:'1.52 AU',r:0.67,orbit:17.5,color:0xa6533d,speed:.0052,desc:'A cold rocky world with a thin atmosphere and two small moons.',gravity:0.38,tempC:-65,periodDays:687},
   {name:'Jupiter',diameter:'142,984 km',distance:'778 million km',au:'5.20 AU',r:3.65,orbit:24,color:0xc9a681,speed:.0028,desc:'The largest planet, a gas giant more than 11 Earth diameters wide.',gravity:2.36,tempC:-110,periodDays:4333},
-  {name:'Saturn',diameter:'120,536 km',distance:'1.4 billion km',au:'9.58 AU',r:3.1,orbit:35,color:0xc9b88d,speed:.0021,desc:'A gas giant surrounded by a broad system of icy rings.',gravity:0.92,tempC:-140,periodDays:10759},
+  {name:'Saturn',diameter:'120,536 km',distance:'1.4 billion km',au:'9.58 AU',r:3.1,orbit:35,color:0xc9b88d,speed:.0021,desc:'A gas giant surrounded by a broad system of icy rings.',gravity:0.92,tempC:-140,periodDays:10756},
   {name:'Uranus',diameter:'51,118 km',distance:'2.9 billion km',au:'19.2 AU',r:1.8,orbit:44,color:0x74b8bd,speed:.0015,desc:'An ice giant that rotates on its side relative to most planets.',gravity:0.89,tempC:-195,periodDays:30687},
   {name:'Neptune',diameter:'49,528 km',distance:'4.5 billion km',au:'30.05 AU',r:1.72,orbit:50,color:0x4b72b9,speed:.0012,desc:'The most distant major planet, an ice giant with extremely fast winds.',gravity:1.12,tempC:-200,periodDays:60190}
 ];

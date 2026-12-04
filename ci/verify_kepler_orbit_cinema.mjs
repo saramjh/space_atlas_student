@@ -45,3 +45,8 @@ console.log('KEPLER_SELECTABLE_ORBITS_LINKED_GRAPH_RELATIVE_TIME_REGRESSION_PASS
 assert.match(page,/id="keplerOrbitPlay" class="motion-only-control"/);
 assert.match(css,/\.motion-only-control\{display:none!important\}/);
 assert.match(engine,/if\(!engine\.start\(\)\)return/);
+
+// JPL sidereal year values, converted with a Julian year; classroom periods round to within one Earth day.
+const {PLANETS}=await import("../assets/js/planet-data.js");
+const jplYears=[.2408467,.61519726,1.0000174,1.8808476,11.862615,29.447498,84.016846,164.79132];
+for(let i=0;i<8;i++)assert.ok(Math.abs(PLANETS[i].periodDays-jplYears[i]*365.25)<1,PLANETS[i].name);
