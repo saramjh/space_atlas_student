@@ -5,12 +5,12 @@ import { COSMIC_METRES, COSMIC_DOMAIN, logPosition, cosmicJump } from './scale-v
 const STEPS = [
   { title: 'You', size: '~1.7 m tall', desc: 'Everything else on this ladder is measured relative to something you already understand: your own height.' },
   { title: 'Earth', size: '12,742 km diameter', desc: "Earth is about 7.5 million times your height. You'd need to line up 7.5 million people to span it.", factor: '≈ 7,500,000×' },
-  { title: 'Earth–Moon distance', size: '384,400 km', desc: 'About 30 Earths could fit side by side in the gap between Earth and the Moon.', factor: '≈ 30×' },
+  { title: 'Earth–Moon distance', size: '384,400 km', desc: 'The mean center-to-center separation is about 30 Earth diameters.', factor: '≈ 30×' },
   { title: 'The solar system', size: '~9 billion km across (to Neptune\'s orbit)', desc: "Neptune's orbit is roughly 23,000 times wider than the Earth-Moon distance.", factor: '≈ 23,000×' },
   { title: 'To the nearest star', size: '4.25 light-years (Proxima Centauri)', desc: 'Even the nearest star is about 4,500 times farther than the width of our entire solar system.', factor: '≈ 4,500×' },
   { title: 'The Milky Way galaxy', size: '~100,000 light-years across', desc: 'Our galaxy holds 100–400 billion stars — the gap to even the nearest one barely registers at this scale.', factor: '≈ 23,500×' },
   { title: 'The Local Group', size: '~10 million light-years across', desc: 'A cluster of dozens of galaxies, including the Milky Way and Andromeda, bound together by gravity.', factor: '≈ 100×' },
-  { title: 'The observable universe', size: '~93 billion light-years across', desc: 'The part of the universe whose light has had time to reach us since the Big Bang. It may be far larger — possibly infinite.', factor: '≈ 9,300×' },
+  { title: 'The observable universe', size: '~93 billion light-years across', desc: 'The region from which signals could have reached us since the Big Bang. The whole universe may be much larger, possibly infinite.', factor: '≈ 9,300×' },
 ];
 
 let index = 0;
