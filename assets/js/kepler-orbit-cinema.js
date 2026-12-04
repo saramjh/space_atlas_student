@@ -51,7 +51,7 @@ const updateTime=(years)=>{
  const rev=completedOrbitalRevolutions(au,clamped);
  const message=`After ${clamped.toFixed(spanYears===1?2:1)} simulated Earth-years, ${p.name} has completed ${rev.toFixed(rev<.1?3:2)} idealized orbits. Orbit sizes are log-compressed; the chart uses physical AU and years.`;
  frameStatus.textContent=message;
- if(clamped>=spanYears-.001){play.setAttribute('aria-pressed','false');play.textContent='Replay one Earth year';frameStatus.setAttribute('aria-live','polite');}
+ if(clamped>=spanYears){play.setAttribute('aria-pressed','false');play.textContent=`Replay ${spanYears} Earth year${spanYears===1?'':'s'}`;frameStatus.setAttribute('aria-live','polite');}
 };
 function stop(){engine?.stop();play.setAttribute('aria-pressed','false');play.textContent=`Play ${spanYears} Earth year${spanYears===1?'':'s'}`;frameStatus.setAttribute('aria-live','polite');}
 function setTime(v){stop();engine?.setTime(v);updateTime(v);}
@@ -73,7 +73,7 @@ play.addEventListener('click',()=>{
  if(!engine||reduced.matches||document.hidden)return;
  if(engine.isPlaying()){stop();return;}
  if(Number(timeSlider.value)>=999){engine.setTime(0);updateTime(0);}
- engine.start();play.textContent='Pause orbit animation';play.setAttribute('aria-pressed','true');frameStatus.setAttribute('aria-live','off');
+ if(!engine.start())return;play.textContent='Pause orbit animation';play.setAttribute('aria-pressed','true');frameStatus.setAttribute('aria-live','off');
 });
 activate.disabled=false;
 activate.addEventListener('click',()=>{
@@ -87,7 +87,7 @@ activate.addEventListener('click',()=>{
   canvas.hidden=false;fallback.hidden=true;controls.hidden=false;
   engine.resize();engine.selectPlanet(select.value);engine.setSpan(spanYears);
   activate.setAttribute('aria-pressed','true');activate.textContent='Return to static orbits';
-  play.disabled=reduced.matches;
+  // CSS controls availability directly from the media query; the playback guard checks it too.
  }catch(error){
   canvas.hidden=true;fallback.hidden=false;controls.hidden=true;
   activate.setAttribute('aria-pressed','false');activate.textContent='Retry orbit view';
@@ -95,7 +95,7 @@ activate.addEventListener('click',()=>{
   console.warn('Kepler Canvas2D renderer unavailable',error);
  }finally{activate.disabled=false;}
 });
-reduced.addEventListener?.('change',()=>{play.disabled=reduced.matches;if(reduced.matches)stop();});
+reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 updateSelected(select.value||'Earth');updateTime(0);
 function createEngine(canvas,shell,onSelect,onTime){

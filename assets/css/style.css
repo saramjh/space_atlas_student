@@ -1283,7 +1283,7 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 
 /* A motion preference is an intentional accessibility state, not a broken button. */
 .motion-preference-note{display:none;font:500 14px/1.55 var(--font-reading);color:#544735;max-width:68ch;margin:4px 0}
-@media (prefers-reduced-motion: reduce) {.motion-preference-note{display:block}}
+@media (prefers-reduced-motion: reduce) {.motion-preference-note{display:block}.motion-only-control{display:none!important}}
 .bh-transport .motion-preference-note{flex:1 1 100%;font-size:14px}
 .eclipse-play-row .motion-preference-note,.transit-play-controls .motion-preference-note,.ly-motion-controls .motion-preference-note,.galaxy-3d-actions .motion-preference-note{flex:1 1 100%}
 

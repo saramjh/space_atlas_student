@@ -40,13 +40,11 @@ if (mechanism) {
   const immersiveStatus=get('#gravity3DStatus');
   const probePlay=get('#gravityProbePlay');
   let immersiveEngine=null,immersiveLoading=false;
-  function onProbeStatus(message){
+  function onProbeStatus(message,state){
     immersiveStatus.textContent=message;
-    if(message.startsWith('Both comparison probes reached')){
-      probePlay.textContent='Release probe again';
-      probePlay.setAttribute('aria-pressed','false');
-      immersiveStatus.setAttribute('aria-live','polite');
-    }
+    probePlay.textContent=state.playing?'Pause probe':state.complete?'Release probe again':state.started?'Continue probe':'Release both probes';
+    probePlay.setAttribute('aria-pressed',String(state.playing));
+    immersiveStatus.setAttribute('aria-live',state.playing?'off':'polite');
   }
   if(immersiveActivate){
     immersiveActivate.disabled=false;

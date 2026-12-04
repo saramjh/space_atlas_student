@@ -74,9 +74,9 @@ export async function createGravityImmersive(canvas,shell,onStatus=()=>{}){
  scene.add(new THREE.Points(starsGeo,starsMat));
  function status(){
   const g=relativeSurfaceGravity(mass,radius),p=probeRadialAcceleration(mass,radius,Math.max(0,fall.radialDistance-radius));
-  const label=fall.landed&&earthFall.landed?'Both comparison probes reached the reference surfaces':playing?'Paired probes falling':fall.landed?'Model probe reached its reference surface; Earth reference probe still in motion':'Paired test probes ready';
+  const label=fall.landed&&earthFall.landed?'Both comparison probes reached the reference surfaces':playing?'Paired probes falling':(fall.inwardSpeed>0||earthFall.inwardSpeed>0)?'Paired probes paused':'Paired test probes ready';
   const message=`${label}. Model surface g = ${g.toFixed(g<.1?3:2)}× Earth; current model-probe acceleration ≈ ${p.toFixed(p<.1?3:2)}× Earth. Cyan Earth baseline probe: ${earthFall.landed?'reached reference surface':'moving or ready'} at gₑ=1×. Both start 0.65 Earth radii above their reference radii; illustrative compressed time, not real falling times.`;
-  if(message!==lastStatus){lastStatus=message;onStatus(message);}return message;
+  if(message!==lastStatus){lastStatus=message;onStatus(message,{playing,complete:fall.landed&&earthFall.landed,started:fall.inwardSpeed>0||earthFall.inwardSpeed>0});}return message;
  }
  function draw(){
   if(disposed||canvas.hidden||shell.hidden)return;
@@ -110,6 +110,7 @@ export async function createGravityImmersive(canvas,shell,onStatus=()=>{}){
  function schedule(){if(raf===null&&!disposed&&!document.hidden)raf=requestAnimationFrame(frame);}
  function frame(now){
   raf=null;const dt=last?Math.min(.04,Math.max(0,(now-last)/1000)):0;last=now;
+  if(playing&&(reduced.matches||document.hidden))stop();
   if(playing){
     // Wall-clock playback is a deliberately compressed illustration. Fixed
     // substeps preserve Newtonian dimensionless trajectory shape.

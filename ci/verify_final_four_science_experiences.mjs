@@ -14,7 +14,8 @@ assert.match(gravity,/earthProbe\.position\.set\(ref\.position\.x\+earthFall\.ra
 assert.match(gravity,/integrateProbeFall\(earthFall,1,1,step\)/);
 assert.match(gravity,/fall\.landed&&earthFall\.landed/);
 assert.match(gravity,/earthFall=initialProbeState\(1\)/);
-assert.match(controller,/Both comparison probes reached/);
+assert.match(gravity,/Both comparison probes reached/);
+assert.match(controller,/state\.complete\?'Release probe again'/);
 assert.match(src('public/solar-system/gravity-comparison/index.html'),/Release both probes/);
 assert.equal(relativeSurfaceGravity(4,1),4);assert.equal(relativeSurfaceGravity(1,2),.25);
 function landingTime(m,r){let s=initialProbeState(r),n=0;while(!s.landed&&n<10000){s=integrateProbeFall(s,m,r,.002);n++;}return n;}

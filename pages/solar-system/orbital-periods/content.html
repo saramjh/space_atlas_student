@@ -73,7 +73,8 @@
         <label for="keplerOrbitSpan">Time window <select id="keplerOrbitSpan" aria-label="Elapsed Earth-years during one illustrated orbit animation"><option value="1">1 Earth year / 12 seconds</option><option value="10">10 Earth years / 12 seconds</option><option value="100">100 Earth years / 12 seconds</option></select></label>
         <label for="keplerOrbitTime">Elapsed simulated Earth time <output id="keplerOrbitTimeValue" for="keplerOrbitTime">0.00 Earth yr</output><input id="keplerOrbitTime" type="range" min="0" max="1000" value="0" step="1"/></label>
         <div class="kepler-orbit-buttons" role="group" aria-label="Kepler orbit playback and camera controls">
-          <button id="keplerOrbitPlay" type="button" aria-pressed="false">Play 1 Earth year</button>
+          <button id="keplerOrbitPlay" class="motion-only-control" type="button" aria-pressed="false">Play 1 Earth year</button>
+          <span class="motion-preference-note">Animation is off. Use the time slider to explore the orbits.</span>
           <button id="keplerOrbitReset" type="button">Reset epoch</button>
           <button id="keplerOrbitZoomIn" type="button">Zoom in +</button>
           <button id="keplerOrbitZoomOut" type="button">Zoom out −</button>

@@ -46,3 +46,6 @@ assert.match(built,/type="application\/ld\+json"/);
 assert.match(src('assets/css/style.css'),/\.gravity-mechanism\{overflow-x:clip\}/);
 assert.match(page,/class="gravity-experiment-layout"/);
 console.log('GRAVITY_IMMERSIVE_RELATIVE_RADIUS_NBODY_PROBE_REGRESSION_PASS');
+
+assert.match(scene,/if\(playing&&\(reduced\.matches\|\|document\.hidden\)\)stop\(\);/);
+assert.match(controller,/state\.playing\?'Pause probe'/);

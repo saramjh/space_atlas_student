@@ -41,3 +41,7 @@ assert.match(built,/not actual astronomical speed/);
 assert.match(built,/rel="canonical"/);
 assert.match(built,/type="application\/ld\+json"/);
 console.log('KEPLER_SELECTABLE_ORBITS_LINKED_GRAPH_RELATIVE_TIME_REGRESSION_PASS');
+
+assert.match(page,/id="keplerOrbitPlay" class="motion-only-control"/);
+assert.match(css,/\.motion-only-control\{display:none!important\}/);
+assert.match(engine,/if\(!engine\.start\(\)\)return/);
