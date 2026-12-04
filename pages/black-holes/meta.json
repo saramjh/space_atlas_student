@@ -1,10 +1,10 @@
 {
   "path": "/black-holes/",
   "title": "Black Hole Diagram: Event Horizon, Disk & Shadow | Space Atlas",
-  "description": "Explore a labeled black hole diagram showing the event horizon, black-hole shadow, photon ring, accretion disk, and singularity, with each feature explained.",
+  "description": "Explore a labeled black hole diagram of the event horizon, shadow, photon ring and accretion disk, and learn why the singularity cannot be observed.",
   "canonical": "https://spaceatlasedu.org/black-holes/",
   "ogTitle": "Black Hole Diagram — Event Horizon, Disk & Shadow",
-  "ogDescription": "A labeled student diagram of a black hole, including the event horizon, shadow, photon-ring light paths, accretion disk, and singularity.",
+  "ogDescription": "A labeled student diagram of the event horizon, shadow, photon-ring guide and accretion disk; the singularity is explained, not shown.",
   "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
   "jsonldName": "Black Hole Diagram: Event Horizon, Disk and Shadow",
   "jsonldDescription": "A labeled educational black-hole diagram explaining the event horizon, black-hole shadow, photon ring, accretion disk, and the theoretical central singularity.",
