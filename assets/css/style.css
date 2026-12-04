@@ -926,6 +926,11 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .temp-facts-table{border-collapse:collapse;min-width:450px;width:100%;font-size:12px}
 .temp-facts-table th,.temp-facts-table td{text-align:left;padding:8px 12px;border-top:1px solid var(--rule)}
 .temp-facts-table tbody th{font-weight:600}
+/* Shared linear diameter scale within the existing planet data table. */
+.planet-diameter-table .planet-diameter-bar{display:block;width:96px;max-width:100%;height:var(--ui-space-2);margin-top:var(--ui-space-1)}
+@media(min-width:800px){.planet-diameter-table .planet-diameter-bar{width:160px}}
+.planet-diameter-table .planet-diameter-track{fill:var(--rule)}
+.planet-diameter-table .planet-diameter-value{fill:var(--blue)}
 .temp-facts-source a,.tide-model-source a,.distance-focus-source a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .tide-equilibrium-lab,.distance-focus-lab{margin-top:25px;padding-top:22px;border-top:1px solid var(--rule)}
 .tide-equilibrium-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1.15fr);align-items:center;gap:22px;margin-top:16px}
@@ -1819,7 +1824,7 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .lock-motion-controls span{font:12px/1.55 var(--font-reading);color:#556470;flex:1 1 260px}
 
 /* One exact diameter ratio with an optional camera pullback. */
-.diameter-lens{margin-top:30px;padding-top:23px;border-top:1px solid #a7adaa;display:grid;gap:12px}
+.diameter-lens{margin-top:30px;padding-top:23px;border-top:1px solid #a7adaa;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .diameter-lens-head{max-width:70ch}.diameter-lens-head h3{font:600 clamp(21px,3vw,29px)/1.2 var(--font-display);margin:4px 0 9px}.diameter-lens-head p{font:14px/1.55 var(--font-reading);margin:0}
 #diameterLensCanvas{display:block;width:100%;height:clamp(210px,26vw,320px);border:1px solid #35515b;background:#0e2532}
 .diameter-lens-label{display:flex;justify-content:space-between;gap:8px;font:600 12px/1.4 var(--font-mono)}
