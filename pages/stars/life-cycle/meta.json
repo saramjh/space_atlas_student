@@ -5,7 +5,7 @@
   "canonical": "https://spaceatlasedu.org/stars/life-cycle/",
   "ogTitle": "Star Life Cycle: How Mass Shapes a Star’s Fate",
   "ogDescription": "Compare representative Sun-like and massive star pathways, from formation to possible white dwarf, neutron star or black hole remnants.",
-  "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
+  "ogImage": "https://spaceatlasedu.org/assets/images/space-atlas-share-v1.png",
   "jsonldName": "Star Life Cycle",
   "jsonldDescription": "An interactive, evidence-based comparison of representative Sun-like and massive stellar evolution stages, fuel use, lifetimes, and possible final remnants.",
   "script": "/assets/js/star-life-cycle.js",

@@ -5,7 +5,7 @@
   "canonical": "https://spaceatlasedu.org/moon/earth-moon-scale/",
   "ogTitle": "Earth and the Moon, Drawn to True Scale",
   "ogDescription": "Explore the Earth–Moon system at true scale. The seven other planets’ mean diameters total about the average center-to-center distance, not the surface-to-surface gap.",
-  "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
+  "ogImage": "https://spaceatlasedu.org/assets/images/space-atlas-share-v1.png",
   "jsonldName": "Earth and the Moon, Drawn to True Scale",
   "jsonldDescription": "A true-to-scale diagram of the Earth-Moon system showing both relative size and relative distance accurately at the same time.",
   "script": "/assets/js/earth-moon-scale.js",

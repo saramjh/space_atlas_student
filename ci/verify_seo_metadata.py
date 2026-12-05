@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+import struct
 import xml.etree.ElementTree as ET
 
 PREFIX = "https://spaceatlasedu.org/"
@@ -78,6 +79,15 @@ for path in source_pages:
         ("og:image", "ogImage"),
     ):
         assert parsed.metas[og_name][0] == meta[source_key], f"{rel}: {og_name} mismatch"
+    assert parsed.metas["twitter:image"][0] == meta["ogImage"], f"{rel}: Twitter image mismatch"
+    image = urlsplit(meta["ogImage"])
+    assert (image.scheme, image.netloc) == ("https", "spaceatlasedu.org"), f"{rel}: unreviewed external share image"
+    image_file = PUBLIC / image.path.lstrip("/")
+    assert image_file.is_file(), f"{rel}: missing built share image {image_file}"
+    if image_file.name == "space-atlas-share-v1.png":
+        png = image_file.read_bytes()
+        assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630), "Invalid share image geometry"
+        assert len(png) < 200_000, "Share image exceeds budget"
     assert "noindex" not in (parsed.metas.get("robots", ("",))[0] or ""), f"{rel}: noindex"
     data = json.loads(parsed.jsonld)
     assert data["@context"] == "https://schema.org"
@@ -91,6 +101,8 @@ for path in source_pages:
     resource = resources[0]
     assert resource["url"] == canonical and resource["name"] == meta["jsonldName"], f"{rel}: JSON-LD identity mismatch"
     assert resource["description"] == meta["jsonldDescription"], f"{rel}: JSON-LD explanation mismatch"
+    if typ == "LearningResource" or "image" in resource:
+        assert resource["image"] == meta["ogImage"], f"{rel}: JSON-LD image mismatch"
     assert canonical.startswith(PREFIX), f"{rel}: wrong canonical host/prefix"
     assert canonical not in canonical_urls, f"Duplicate canonical {canonical}"
     canonical_urls.add(canonical)

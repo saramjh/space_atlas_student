@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101419"/>
+  <path d="M72 72H1128M72 558H1128" stroke="#3b4650" stroke-width="2"/>
+  <g transform="translate(790 144) scale(10)">
+    <ellipse cx="16" cy="16" rx="12.2" ry="6.4" fill="none" stroke="#e5b35d" stroke-width="1.8" transform="rotate(-28 16 16)"/>
+    <circle cx="16" cy="16" r="5.2" fill="#e5b35d"/>
+    <circle cx="25.1" cy="9.4" r="2.5" fill="#8ec4d7"/>
+  </g>
+  <g font-family="Georgia, serif" fill="#f4f1e9">
+    <text x="84" y="276" font-size="92" font-weight="bold">Space Atlas</text>
+    <text x="88" y="344" font-size="40">Student reference</text>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#aebcc8" font-size="28">
+    <text x="88" y="432">Explore models. Compare scales. Trace evidence.</text>
+    <text x="88" y="516" font-size="24">spaceatlasedu.org</text>
+  </g>
+</svg>

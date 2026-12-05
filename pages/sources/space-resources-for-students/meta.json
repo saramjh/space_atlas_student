@@ -5,7 +5,7 @@
   "canonical": "https://spaceatlasedu.org/sources/space-resources-for-students/",
   "ogTitle": "NASA & ESA Space Resources for Students",
   "ogDescription": "NASA Space Place, JPL Education, NASA's Eyes, NASA Science, ESA — matched to the question you actually have.",
-  "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
+  "ogImage": "https://spaceatlasedu.org/assets/images/space-atlas-share-v1.png",
   "jsonldName": "NASA & ESA Space Resources for Students",
   "jsonldDescription": "A decision guide to authoritative space-science resources for students in grades 4-8, organized by the kind of question they answer rather than ranked as a single best site.",
   "script": "/assets/js/resource-picker.js",

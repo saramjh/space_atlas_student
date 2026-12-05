@@ -5,7 +5,7 @@
   "canonical": "https://spaceatlasedu.org/solar-system/pluto-dwarf-planet/",
   "ogTitle": "Why Isn't Pluto a Planet Anymore?",
   "ogDescription": "The exact three-part IAU rule that reclassified Pluto in 2006 — and why it's about clearing an orbit, not about size.",
-  "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
+  "ogImage": "https://spaceatlasedu.org/assets/images/space-atlas-share-v1.png",
   "jsonldName": "Why Isn't Pluto a Planet Anymore?",
   "jsonldDescription": "An explanation of the 2006 IAU planet definition and why Pluto is classified as a dwarf planet rather than a planet.",
   "script": "/assets/js/pluto-dwarf-planet.js",

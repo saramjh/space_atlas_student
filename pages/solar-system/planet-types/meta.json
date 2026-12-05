@@ -5,7 +5,7 @@
   "canonical": "https://spaceatlasedu.org/solar-system/planet-types/",
   "ogTitle": "Rocky Planets vs. Gas Giants vs. Ice Giants",
   "ogDescription": "Compare representative internal structures of rocky, gas giant and ice giant planets with labeled, simplified cross-sections.",
-  "ogImage": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&h=630&q=80",
+  "ogImage": "https://spaceatlasedu.org/assets/images/space-atlas-share-v1.png",
   "jsonldName": "Rocky Planets vs. Gas Giants vs. Ice Giants",
   "jsonldDescription": "A comparison of the three main planetary structure types in the solar system with labeled internal cross-sections.",
   "script": "/assets/js/planet-types.js",
