@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "spaceatlasedu.org",
+  "authoritativeOwnerCorrectionDate": "2026-12-05",
+  "controls": {
+    "gsc_child_directed_site_designation": {
+      "status": "completed",
+      "completedOn": "2026-11-03",
+      "verifiedPreviously": true,
+      "requiresOwnerReconfiguration": false,
+      "evidence": "Prior authenticated Google site-owner workflow, 2026-11-02 to 2026-11-03",
+      "effect": "Site-wide child-directed ad treatment through Google Search Console"
+    },
+    "ga4_google_signals": {
+      "status": "disabled",
+      "verifiedPreviously": true,
+      "requiresOwnerReconfiguration": false,
+      "evidence": "Prior authenticated GA4 property settings review, rechecked by 2026-12-04"
+    }
+  },
+  "separateQuizService": {
+    "provider": "Cloudflare Workers/D1",
+    "collectionStatus": "disabled",
+    "notBlockedByIncompleteGscDesignation": true,
+    "requiresSeparatePublicCollectionDecision": true,
+    "privacyScope": "new first-party quiz event data processing and retention, not reopening Google site-wide age treatment"
+  },
+  "caveats": {
+    "recordType": "historical owner-verified completion, not a fresh authenticated account login on this date",
+    "siteTagIsIndividualParentalConsent": false,
+    "missingPerRequestTFATProvesGscIncomplete": false,
+    "missingInPageConsentModeProvesAccountConsentIncomplete": false
+  },
+  "documentation": {
+    "searchConsole": "https://support.google.com/webmasters/answer/3221080?hl=en",
+    "adsense": "https://support.google.com/adsense/answer/3248194",
+    "projectGate": "docs/QUIZ_CHILD_PRIVACY_LAUNCH_GATE_20261205.md"
+  }
+}

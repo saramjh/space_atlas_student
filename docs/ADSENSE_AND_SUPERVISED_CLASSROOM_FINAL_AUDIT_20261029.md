@@ -116,8 +116,13 @@ Deliverables:
 
 No verified school authorization, parent consent, real pupil outcomes,
 educator sign-off or statistical estimates are present. The site
-targets grades4–8 including children under13; Google TFAT age treatment
-and FTC COPPA rules need owner/legal review before external child use.
+targets grades4–8 including children under13. **Historical note, superseded
+as to Google age-treatment configuration:** GSC site-wide child-directed
+treatment was completed on 2–3 November 2026 and GA4 Google Signals was
+subsequently verified disabled. Do not treat the 29 October TFAT review item
+as an open Google setup task; refer to `data/completed-google-controls.json`.
+Separate actual parental/institutional consent and new Cloudflare processing
+remain distinct from the completed Google tag.
 Google documents current TFAT age-treatment settings, but applying
 them alone does not certify COPPA compliance. References:
 https://support.google.com/adsense/answer/9007197
