@@ -73,3 +73,19 @@ assert.ok(moonRelease.commits.includes('7b9e17c'));
 assert.ok(moonRelease.links.some(link=>link.path==='/moon/phases/'));
 assert.match(read('public/updates/index.html'),/7b9e17c/,'Public release history must link the audited implementation commit');
 console.log('MOON_LEARNER_GEOMETRY_GATE_PASS');
+
+// No CDN or WebGL prerequisite for the phase model and knowledge check.
+assert.doesNotMatch(source,/^import[^\n]*from ['"](?:three|\.\/three-base\.js|\.\/textures\.js)['"]/m);
+assert.match(source,/async function initMoonSpatialModel\(\)/);
+assert.match(source,/import\('three'\)/);
+assert.ok(source.indexOf('initQuiz(QUIZ_BANK)') < source.lastIndexOf('void initMoonSpatialModel()'));
+assert.match(source,/webglcontextlost/);
+assert.match(source,/updateSystemFallback\(model\)/);
+assert.match(source,/150 \+ model\.position\.z/);
+assert.match(source,/z = local\.y - 150/);
+assert.match(html,/<canvas id="moonCanvas" hidden>/);
+assert.match(html,/<svg id="moonSystemFallback"[^>]*>/);
+assert.match(html,/<svg id="moonEarthStatic"[^>]*>/);
+assert.match(html,/<canvas id="moonEarthView"[^>]*hidden>/);
+assert.match(read('assets/css/style.css'),/#moonSystemFallback\[hidden\]/);
+console.log('MOON_PROGRESSIVE_FALLBACK_GATE_PASS');

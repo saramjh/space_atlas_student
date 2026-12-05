@@ -81,16 +81,29 @@
       <div class="phase-view-system" id="moonSceneShell" aria-label="Top-down Sun-Earth-Moon system model, idealized and not to scale">
         <div class="phase-view-label">System view — above Earth's north pole</div>
         <div class="phase-sunlight-guide" aria-hidden="true"><span>Sun (far left, off-screen)</span><strong>Sunlight →</strong></div>
-        <canvas id="moonCanvas"></canvas>
-        <p class="phase-system-key">Tap or drag a point on the orbit · dashed line: Earth to Moon · not to scale</p>
+        <canvas id="moonCanvas" hidden></canvas>
+        <svg id="moonSystemFallback" class="phase-system-fallback" viewBox="0 0 320 300" role="img" aria-label="Idealized top-down Sun–Earth–Moon orbit, sunlight comes from the left; Earth at center and Moon position moves with the controls.">
+          <circle cx="160" cy="150" r="92" fill="none" stroke="#667786" stroke-width="1.5"/>
+          <line id="moonFallbackSightline" x1="160" y1="150" x2="252" y2="150" stroke="#91b4d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="160" cy="150" r="23" fill="#244054" stroke="#91b4d6" stroke-width="1"/>
+          <path d="M160 127 A23 23 0 0 0 160 173 Z" fill="#76aac2"/>
+          <text x="160" y="186" text-anchor="middle" fill="#dbe7ef" font-size="12">Earth</text>
+          <g id="moonFallbackMoon" transform="translate(252 150)">
+            <circle r="10" fill="#252d36" stroke="#a9b8c6" stroke-width="1"/>
+            <path d="M0 -10 A10 10 0 0 0 0 10 Z" fill="#efe8d4"/>
+            <text x="0" y="26" text-anchor="middle" fill="#dbe7ef" font-size="12">Moon</text>
+          </g>
+        </svg>
+        <p class="phase-system-key" id="moonSystemKey">Tap or drag a point on the 2D orbit · dashed line: Earth to Moon · not to scale</p>
       </div>
       <div class="phase-view-earth">
         <div class="phase-view-label">What you see from Earth</div>
-        <canvas id="moonEarthView" width="220" height="220" aria-label="Sunlit lunar sphere as seen from Earth, not Earth’s shadow"></canvas>
+        <svg id="moonEarthStatic" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Full Moon, the visible disk is fully illuminated."><rect width="220" height="220" rx="110" fill="#101419"/><circle cx="110" cy="110" r="106" fill="#efe8d4"/></svg>
+        <canvas id="moonEarthView" width="220" height="220" aria-label="Sunlit lunar sphere as seen from Earth, not Earth’s shadow" hidden></canvas>
         <div class="phase-name" id="phaseName">Full Moon</div>
         <p class="moon-observe-prompt">Move the Moon. What happens to the bright part we see from Earth?</p>
         <div class="moon-earth-controls">
-          <div class="phase-stage-actions"><button type="button" id="moonPlay" aria-pressed="false" aria-controls="moonCanvas">Play phase cycle</button></div>
+          <div class="phase-stage-actions"><button type="button" id="moonPlay" aria-pressed="false" aria-controls="phaseLab">Play phase cycle</button></div>
       <input type="range" id="moonAngle" min="0" max="360" value="180" step="1" aria-label="Move the Moon around Earth through one idealized phase cycle, 0 to 360 degrees" />
       <p class="phase-transport-note" id="moonMotionNote">Start or pause one idealized phase cycle. The model stays still while paused.</p>
       <div class="query-preset-row" role="group" aria-label="Jump to a Moon phase">

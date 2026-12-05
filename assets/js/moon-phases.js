@@ -2,10 +2,7 @@ import {phaseSkyClock,formatLocalSolarHour} from './moon-visibility-math.js';
 // Moon Phases page (/moon/phases/). Two synchronized views driven by one
 // angle: a top-down Sun-Earth-Moon system model (Three.js) and a 2D canvas
 // showing the Moon's illuminated fraction as seen from Earth.
-import * as THREE from 'three';
-import { createSceneBase, orbitRing } from './three-base.js';
 import { moonModelAtDegrees, phaseLabelAtDegrees, angleForOrbitPosition } from './moon-geometry.js';
-import { getPlanetTexture } from './textures.js';
 import { initQuiz } from './quiz-widget.js';
 import { initTeacherDistribution } from './teacher-distribution.js';
 import { initMoonCerActivity } from './moon-cer.js';
@@ -13,70 +10,43 @@ import { initMoonMissions } from './moon-missions.js';
 
 const MOON_ORBIT_RADIUS = 9;
 
-const { scene, camera, renderer, controls, canvas } = createSceneBase({
-  canvasSelector: '#moonCanvas',
-  shellSelector: '#moonSceneShell',
-  // y must clear the full orbit vertically regardless of container aspect:
-  // at fov 44 the vertical half-angle is 22°, so a camera this high sees a
-  // vertical half-extent of y*tan(22°) ≈ 11 world units at the orbit's
-  // plane — comfortably more than MOON_ORBIT_RADIUS (9). A lower camera
-  // clipped the Moon out of view entirely at some orbital angles.
-  cameraPos: new THREE.Vector3(0, 27, 5),
-  minDistance: 10,
-  maxDistance: 30,
-  background: 0x0b1016,
-  enableKeyboard: false, // Slider supplies keyboard access; the canvas is visual.
-});
-canvas.setAttribute('aria-hidden', 'true');
-// This is a fixed pedagogical diagram, not a free-roam scene — lock the camera.
-controls.enableRotate = false;
-controls.enableZoom = false;
-controls.enablePan = false;
-
-// Low ambient on purpose: the whole point of this page is to make the
-// lit/dark hemisphere split visible, unlike the home page's solar-system
-// scene where a strong ambient avoids far planets going black.
-scene.add(new THREE.AmbientLight(0xaab4c2, 0.12));
-
-const sunLight = new THREE.DirectionalLight(0xfff3d6, 2.2);
-sunLight.position.set(-40, 4, 0);
-sunLight.target.position.set(0, 0, 0);
-scene.add(sunLight, sunLight.target);
-
-// The actual Sun lies far off-frame to the left of this compressed orbit.
-scene.add(orbitRing(MOON_ORBIT_RADIUS, 0x667786, 0.75));
-// Dashed Earth-to-Moon line links the overhead geometry to what Earth sees.
-const earthSightline = new THREE.Line(
-  new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-  new THREE.LineDashedMaterial({color:0x91b4d6, dashSize:0.4, gapSize:0.27, opacity:0.85, transparent:true})
-);
-scene.add(earthSightline);
-
-const earth = new THREE.Mesh(
-  new THREE.SphereGeometry(2.1, 40, 28),
-  new THREE.MeshStandardMaterial({ map: getPlanetTexture('Earth'), roughness: 0.85, metalness: 0 })
-);
-scene.add(earth);
-
-const moon = new THREE.Mesh(
-  new THREE.SphereGeometry(0.62, 32, 22),
-  new THREE.MeshStandardMaterial({ map: getPlanetTexture('Moon'), roughness: 0.95, metalness: 0 })
-);
-scene.add(moon);
-
-const starGeo = new THREE.BufferGeometry();
-const stars = [];
-for (let i = 0; i < 500; i++) {
-  const r = 40 + Math.random() * 40, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
-  stars.push(r * Math.sin(p) * Math.cos(t), Math.abs(r * Math.cos(p)) * 0.3 + 2, r * Math.sin(p) * Math.sin(t));
+// The science model, 2D views and quiz must not depend on an external
+// module or GPU. Start with the inline SVG; progressively enhance only
+// when the existing Three.js renderer is available.
+const systemFallback = document.querySelector('#moonSystemFallback');
+const systemCanvas = document.querySelector('#moonCanvas');
+const systemKey = document.querySelector('#moonSystemKey');
+const fallbackMoon = document.querySelector('#moonFallbackMoon');
+const fallbackSightline = document.querySelector('#moonFallbackSightline');
+const fallbackOrbitRadius = 92;
+let spatialModel = null;
+function updateSystemFallback(model) {
+  const x = 160 + model.position.x / MOON_ORBIT_RADIUS * fallbackOrbitRadius;
+  const y = 150 + model.position.z / MOON_ORBIT_RADIUS * fallbackOrbitRadius;
+  fallbackMoon.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+  fallbackSightline.setAttribute('x2', x);
+  fallbackSightline.setAttribute('y2', y);
 }
-starGeo.setAttribute('position', new THREE.Float32BufferAttribute(stars, 3));
-scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xdde6ef, size: 0.12, transparent: true, opacity: 0.6 })));
-
-
+function showSystemFallback() {
+  spatialModel = null;
+  systemCanvas.hidden = true;
+  systemFallback.removeAttribute('hidden');
+  systemKey.textContent = 'Tap or drag a point on the 2D orbit · dashed line: Earth to Moon · not to scale';
+}
+function updateSystem(model) {
+  updateSystemFallback(model);
+  if (spatialModel) {
+    try { spatialModel.update(model); }
+    catch { showSystemFallback(); }
+  }
+}
 
 const earthViewCanvas = document.querySelector('#moonEarthView');
 const earthViewCtx = earthViewCanvas.getContext('2d');
+if (earthViewCtx) {
+  earthViewCanvas.hidden = false;
+  document.querySelector('#moonEarthStatic').setAttribute('hidden', '');
+}
 const phaseNameEl = document.querySelector('#phaseName');
 const phaseMetricsEl = document.querySelector('#phaseMetrics');
 
@@ -89,6 +59,7 @@ function drawEarthView(thetaRad) {
   return drawMoonCanvas(thetaRad, earthViewCanvas, earthViewCtx);
 }
 function drawMoonCanvas(thetaRad, targetCanvas, earthViewCtx = targetCanvas.getContext('2d')) {
+  if (!earthViewCtx) return;
   const size = targetCanvas.width;
   const r = size / 2 - 4;
   const cx = size / 2, cy = size / 2;
@@ -136,14 +107,7 @@ function applyAngle(deg) {
     button.setAttribute('aria-pressed', String(selected));
   });
   const model = moonModelAtDegrees(deg);
-  moon.position.set(model.position.x, 0, model.position.z);
-  // Keep the near-side texture aimed at Earth instead of sliding around.
-  moon.rotation.y = model.moonRotationY;
-  earthSightline.geometry.setFromPoints([
-    new THREE.Vector3(0, 0.02, 0),
-    new THREE.Vector3(model.position.x, 0.02, model.position.z),
-  ]);
-  earthSightline.computeLineDistances();
+  updateSystem(model);
   drawEarthView(deg * Math.PI / 180);
   moonMissions?.sync(deg);
   phaseNameEl.textContent = phaseLabelAtDegrees(deg);
@@ -163,7 +127,6 @@ function applyAngle(deg) {
   document.querySelector('#moonSkyMark').style.left=`${(sky.transit/24*100).toFixed(2)}%`;
   const phase=phaseLabelAtDegrees(deg);
   document.querySelector('#moonSkyExplanation').textContent=`${phase}: rise near ${formatLocalSolarHour(sky.rise)}, highest near ${formatLocalSolarHour(sky.transit)}, set near ${formatLocalSolarHour(sky.set)} in idealized local solar time. A phase is not a local-date sky forecast.`;
-  renderer.render(scene, camera);
 }
 
 // No decorative perpetual loop. Motion starts only after a user presses Play.
@@ -240,53 +203,179 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) setPlayState(false);
 });
 reducedMotion.addEventListener?.('change', () => setPlayState(false));
-// Shared renderer resizes internally; refresh a single idle scene frame after.
-new ResizeObserver(() => {
-  requestAnimationFrame(() => renderer.render(scene, camera));
-}).observe(document.querySelector('#moonSceneShell'));
-// Direct orbit interaction complements the native keyboard/touch-friendly
-// range slider. Only capture on the orbit annulus, so swiping outside it
-// still scrolls normally on touch devices.
-const orbitRay = new THREE.Raycaster();
-const orbitPlane = new THREE.Plane(new THREE.Vector3(0,1,0),0);
-const orbitPoint = new THREE.Vector3();
-let activePointer = null;
-function pointerOrbitAngle(event) {
-  const rect = canvas.getBoundingClientRect();
-  const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-  const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-  orbitRay.setFromCamera(new THREE.Vector2(x,y),camera);
-  if (!orbitRay.ray.intersectPlane(orbitPlane,orbitPoint)) return null;
-  const distance = Math.hypot(orbitPoint.x,orbitPoint.z);
-  // Reject attempts on the central planet and unrelated empty background.
-  if (distance < MOON_ORBIT_RADIUS - 2.5 || distance > MOON_ORBIT_RADIUS + 2.5) return null;
-  return angleForOrbitPosition(orbitPoint.x,orbitPoint.z);
+async function initMoonSpatialModel() {
+  try {
+    const [THREE, {createSceneBase, orbitRing}, {getPlanetTexture}] = await Promise.all([
+      import('three'), import('./three-base.js'), import('./textures.js')
+    ]);
+    const { scene, camera, renderer, controls, canvas } = createSceneBase({
+      canvasSelector: '#moonCanvas',
+      shellSelector: '#moonSceneShell',
+      // y must clear the full orbit vertically regardless of container aspect:
+      // at fov 44 the vertical half-angle is 22°, so a camera this high sees a
+      // vertical half-extent of y*tan(22°) ≈ 11 world units at the orbit's
+      // plane — comfortably more than MOON_ORBIT_RADIUS (9). A lower camera
+      // clipped the Moon out of view entirely at some orbital angles.
+      cameraPos: new THREE.Vector3(0, 27, 5),
+      minDistance: 10,
+      maxDistance: 30,
+      background: 0x0b1016,
+      enableKeyboard: false, // Slider supplies keyboard access; the canvas is visual.
+    });
+    canvas.setAttribute('aria-hidden', 'true');
+    // This is a fixed pedagogical diagram, not a free-roam scene — lock the camera.
+    controls.enableRotate = false;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+
+    // Low ambient on purpose: the whole point of this page is to make the
+    // lit/dark hemisphere split visible, unlike the home page's solar-system
+    // scene where a strong ambient avoids far planets going black.
+    scene.add(new THREE.AmbientLight(0xaab4c2, 0.12));
+
+    const sunLight = new THREE.DirectionalLight(0xfff3d6, 2.2);
+    sunLight.position.set(-40, 4, 0);
+    sunLight.target.position.set(0, 0, 0);
+    scene.add(sunLight, sunLight.target);
+
+    // The actual Sun lies far off-frame to the left of this compressed orbit.
+    scene.add(orbitRing(MOON_ORBIT_RADIUS, 0x667786, 0.75));
+    // Dashed Earth-to-Moon line links the overhead geometry to what Earth sees.
+    const earthSightline = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+      new THREE.LineDashedMaterial({color:0x91b4d6, dashSize:0.4, gapSize:0.27, opacity:0.85, transparent:true})
+    );
+    scene.add(earthSightline);
+
+    const earth = new THREE.Mesh(
+      new THREE.SphereGeometry(2.1, 40, 28),
+      new THREE.MeshStandardMaterial({ map: getPlanetTexture('Earth'), roughness: 0.85, metalness: 0 })
+    );
+    scene.add(earth);
+
+    const moon = new THREE.Mesh(
+      new THREE.SphereGeometry(0.62, 32, 22),
+      new THREE.MeshStandardMaterial({ map: getPlanetTexture('Moon'), roughness: 0.95, metalness: 0 })
+    );
+    scene.add(moon);
+
+    const starGeo = new THREE.BufferGeometry();
+    const stars = [];
+    for (let i = 0; i < 500; i++) {
+      const r = 40 + Math.random() * 40, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+      stars.push(r * Math.sin(p) * Math.cos(t), Math.abs(r * Math.cos(p)) * 0.3 + 2, r * Math.sin(p) * Math.sin(t));
+    }
+    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(stars, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xdde6ef, size: 0.12, transparent: true, opacity: 0.6 })));
+    function update(model) {
+      moon.position.set(model.position.x, 0, model.position.z);
+      // Keep the near-side texture aimed at Earth instead of sliding around.
+      moon.rotation.y = model.moonRotationY;
+      earthSightline.geometry.setFromPoints([
+        new THREE.Vector3(0, 0.02, 0),
+        new THREE.Vector3(model.position.x, 0.02, model.position.z),
+      ]);
+      earthSightline.computeLineDistances();
+      renderer.render(scene, camera);
+    }
+    // Shared renderer resizes internally; refresh a single idle scene frame after.
+    new ResizeObserver(() => {
+      requestAnimationFrame(() => {
+        if (!spatialModel) return;
+        try { renderer.render(scene, camera); } catch { showSystemFallback(); }
+      });
+    }).observe(document.querySelector('#moonSceneShell'));
+    // Direct orbit interaction complements the native keyboard/touch-friendly
+    // range slider. Only capture on the orbit annulus, so swiping outside it
+    // still scrolls normally on touch devices.
+    const orbitRay = new THREE.Raycaster();
+    const orbitPlane = new THREE.Plane(new THREE.Vector3(0,1,0),0);
+    const orbitPoint = new THREE.Vector3();
+    let activePointer = null;
+    function pointerOrbitAngle(event) {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      orbitRay.setFromCamera(new THREE.Vector2(x,y),camera);
+      if (!orbitRay.ray.intersectPlane(orbitPlane,orbitPoint)) return null;
+      const distance = Math.hypot(orbitPoint.x,orbitPoint.z);
+      // Reject attempts on the central planet and unrelated empty background.
+      if (distance < MOON_ORBIT_RADIUS - 2.5 || distance > MOON_ORBIT_RADIUS + 2.5) return null;
+      return angleForOrbitPosition(orbitPoint.x,orbitPoint.z);
+    }
+    function applyOrbitPointer(event) {
+      const angle = pointerOrbitAngle(event);
+      if (angle === null) return false;
+      setPlayState(false);
+      continuousAngle = Math.round(angle);
+      slider.value = String(continuousAngle);
+      applyAngle(continuousAngle);
+      return true;
+    }
+    canvas.addEventListener('pointerdown', (event) => {
+      if (!applyOrbitPointer(event)) return;
+      activePointer = event.pointerId;
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (activePointer === event.pointerId) applyOrbitPointer(event);
+    });
+    function stopDragging(event) {
+      if (activePointer !== event.pointerId) return;
+      activePointer = null;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    }
+    canvas.addEventListener('pointerup', stopDragging);
+    canvas.addEventListener('pointercancel', stopDragging);
+    canvas.addEventListener('lostpointercapture', () => { activePointer = null; });
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      showSystemFallback();
+    }, {once:true});
+    update(moonModelAtDegrees(Number(slider.value)));
+    spatialModel = {update};
+    systemCanvas.hidden = false;
+    systemFallback.setAttribute('hidden', '');
+    systemKey.textContent = 'Tap or drag a point on the orbit · dashed line: Earth to Moon · not to scale';
+  } catch {
+    showSystemFallback();
+  }
 }
-function applyOrbitPointer(event) {
-  const angle = pointerOrbitAngle(event);
-  if (angle === null) return false;
+
+// The 2D system view accepts the same orbit gesture as the spatial view.
+// Map the SVG point back to the existing physical angle; native controls
+// remain available for keyboard and touch.
+let fallbackPointer = null;
+function moveFallbackPointer(event) {
+  const matrix = systemFallback.getScreenCTM();
+  if (!matrix) return false;
+  const point = systemFallback.createSVGPoint();
+  point.x = event.clientX; point.y = event.clientY;
+  const local = point.matrixTransform(matrix.inverse());
+  const x = local.x - 160, z = local.y - 150;
+  if (Math.abs(Math.hypot(x,z) - fallbackOrbitRadius) > 25) return false;
   setPlayState(false);
-  continuousAngle = Math.round(angle);
+  continuousAngle = Math.round(angleForOrbitPosition(x,z));
   slider.value = String(continuousAngle);
   applyAngle(continuousAngle);
   return true;
 }
-canvas.addEventListener('pointerdown', (event) => {
-  if (!applyOrbitPointer(event)) return;
-  activePointer = event.pointerId;
-  canvas.setPointerCapture(event.pointerId);
+systemFallback.addEventListener('pointerdown', event => {
+  if (!moveFallbackPointer(event)) return;
+  fallbackPointer = event.pointerId;
+  systemFallback.setPointerCapture(event.pointerId);
 });
-canvas.addEventListener('pointermove', (event) => {
-  if (activePointer === event.pointerId) applyOrbitPointer(event);
+systemFallback.addEventListener('pointermove', event => {
+  if (fallbackPointer === event.pointerId) moveFallbackPointer(event);
 });
-function stopDragging(event) {
-  if (activePointer !== event.pointerId) return;
-  activePointer = null;
-  if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+function stopFallbackPointer(event) {
+  if (fallbackPointer !== event.pointerId) return;
+  fallbackPointer = null;
+  if (systemFallback.hasPointerCapture(event.pointerId)) systemFallback.releasePointerCapture(event.pointerId);
 }
-canvas.addEventListener('pointerup', stopDragging);
-canvas.addEventListener('pointercancel', stopDragging);
-canvas.addEventListener('lostpointercapture', () => { activePointer = null; });
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  systemFallback.addEventListener(type, stopFallbackPointer);
+}
 
 moonMissions = initMoonMissions({
   drawMoon: drawMoonCanvas,
@@ -339,3 +428,4 @@ const QUIZ_BANK = [
 ];
 initQuiz(QUIZ_BANK);
 initTeacherDistribution('moon_phases');
+void initMoonSpatialModel();

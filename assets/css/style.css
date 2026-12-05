@@ -258,6 +258,9 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .phase-views{display:grid;grid-template-columns:1.3fr 1fr}
 .phase-view-system{position:relative;background:var(--space);min-height:380px;overflow:hidden;color:#f4f6f8;border-right:1px solid var(--rule)}
 .phase-view-system canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.phase-view-system .phase-system-fallback{position:absolute;inset:54px 0 48px;width:100%;height:calc(100% - 102px);display:block;cursor:crosshair;touch-action:pan-y}
+.phase-view-system #moonCanvas[hidden],.phase-view-system #moonSystemFallback[hidden],#moonEarthView[hidden],#moonEarthStatic[hidden]{display:none}
+#moonEarthStatic{border-radius:50%;box-shadow:0 0 0 1px var(--rule)}
 .phase-sunlight-guide{position:absolute;left:16px;top:52px;z-index:2;pointer-events:none;color:#ffd38a;display:flex;align-items:flex-start;flex-direction:column;gap:4px;text-shadow:0 1px 3px #080c11}
 .phase-sunlight-guide span{font:500 12px/1.35 var(--font-reading)}
 .phase-sunlight-guide strong{font:650 16px/1.1 var(--font-data);letter-spacing:.02em}
@@ -2719,7 +2722,7 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
  .moon-observation .phase-view-system{min-height:330px}
  .moon-observation .phase-view-earth{padding:13px}
  .moon-observation .phase-view-earth .phase-view-label{margin-bottom:8px}
- .moon-observation .phase-view-earth #moonEarthView{width:150px;height:150px}
+ .moon-observation .phase-view-earth #moonEarthView,.moon-observation .phase-view-earth #moonEarthStatic{width:150px;height:150px}
  .moon-observation .phase-name{font-size:18px;margin-top:8px}
  .moon-observe-prompt{font-size:13px;margin:6px 0 8px}
  .moon-earth-controls .phase-stage-actions{padding:0 0 4px}
