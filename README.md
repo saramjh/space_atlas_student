@@ -84,6 +84,15 @@ schools sharing an IP can exceed the cap. HMAC pseudonyms also remain personal
 data for privacy purposes. Public per-question option distributions require
 at least 100 first-response events and small-cell suppression.
 
+**Already completed Google controls:** the GSC child-directed site designation
+for `spaceatlasedu.org` was verified in November 2026 and GA4 Google Signals
+is disabled. Per Google documentation, site-level GSC designation already
+covers pages under that domain; the lack of an individual ad-unit TFAT field
+is **not evidence that the GSC site setting is missing**. These completed
+settings must not be repeatedly requested as new blockers. The independent
+[Cloudflare collection gate](docs/QUIZ_CHILD_PRIVACY_LAUNCH_GATE_20261205.md)
+is about a separate first-party quiz-data processor.
+
 **Collection activation is pending** the US/UK child-privacy assessment,
 existing GA4/AdSense treatment, Cloudflare data-handling and real remote
 retention verification, classroom fairness/abuse safeguards, and an expressly
