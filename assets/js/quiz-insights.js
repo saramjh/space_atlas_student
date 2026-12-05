@@ -117,15 +117,16 @@ export function pageQuizInsights(bank) {
       })).then(r => r?.ok ? r.json() : null).then(stats => {
         if (!stats) return;
         if (stats.available !== true) {
-          node.textContent = 'Community comparison will appear after at least 10 completed quiz runs. This is not a unique-learner count.';
+          node.textContent = 'Community comparison requires at least 10 completed runs from at least 10 network-day observations. Networks are not unique learners.';
           return;
         }
         if (!['10–29','30–99','100+'].includes(stats.sampleBand) ||
             !Number.isInteger(stats.roundedMeanFirstAccuracy) ||
             stats.roundedMeanFirstAccuracy < 0 || stats.roundedMeanFirstAccuracy > 100 ||
-            stats.roundedMeanFirstAccuracy % 10 !== 0 || !stats.experimental) return;
+            stats.roundedMeanFirstAccuracy % 10 !== 0 || !stats.experimental ||
+            stats.networkEvidence !== 'at_least_10_network_days_not_unique_people') return;
         const yourPct = Math.round(100 * personalFirstCorrect / questionCount);
-        node.textContent = `Your first-choice accuracy: ${yourPct}%. Recorded completed quiz runs (${stats.sampleBand} events, not unique people, possibly including this attempt): around ${stats.roundedMeanFirstAccuracy}% on average. ${stats.sampleBand === '10–29' ? 'Very small, provisional sample; comparisons can change substantially. ' : ''}This is not a learning-gain or percentile ranking.`;
+        node.textContent = `Your first-choice accuracy: ${yourPct}%. Recorded completed quiz runs (${stats.sampleBand} events, not unique people, possibly including this attempt): around ${stats.roundedMeanFirstAccuracy}% on average. ${stats.sampleBand === '10–29' ? 'Very small, provisional sample; comparisons can change substantially. ' : ''}At least 10 network-day observations were recorded; these do not represent verified distinct students. This is not a learning-gain or percentile ranking.`;
       }).catch(() => {});
     },
   };

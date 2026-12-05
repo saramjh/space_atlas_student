@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 import catalog from './question-catalog.json' with { type:'json' };
+import {networkToken, NETWORK_DAILY_CAP} from './network-guard.mjs';
 
 const ORIGIN='https://spaceatlasedu.org';
 const URL='https://insights.spaceatlasedu.org';
@@ -10,21 +11,39 @@ const question=Object.keys(catalog.questions[path])[0];
 class MemoryD1 {
   rows=new Map();
   pageRows=new Map();
+  networkRows=new Map();
+  networkDays=new Map();
   async batch(statements) {
     const items=new Map(this.rows), pages=new Map(this.pageRows);
+    const tokens=new Map(this.networkRows),days=new Map(this.networkDays);
     try {const results=[];for(const statement of statements)results.push(await statement.run());return results;}
-    catch(e){this.rows=items;this.pageRows=pages;throw e;}
+    catch(e){this.rows=items;this.pageRows=pages;this.networkRows=tokens;this.networkDays=days;throw e;}
   }
   prepare(sql) {
     return {bind: (...args) => ({
       run: async () => {
-        if(sql.includes('DELETE FROM quiz_counts') || sql.includes('DELETE FROM quiz_page_counts')){
+        if(sql.includes('DELETE FROM quiz_counts') || sql.includes('DELETE FROM quiz_page_counts') ||
+           sql.includes('DELETE FROM quiz_network_daily') || sql.includes('DELETE FROM quiz_network_day_totals')){
           const cutoff=args[0];let deleted=0;
-          const map=sql.includes('quiz_page_counts')?this.pageRows:this.rows;
+          const map=sql.includes('quiz_network_day_totals')?this.networkDays:
+            sql.includes('quiz_network_daily')?this.networkRows:
+            sql.includes('quiz_page_counts')?this.pageRows:this.rows;
           for(const key of map.keys()){
             if(JSON.parse(key)[0]<cutoff){map.delete(key);deleted++;}
           }
           return {success:true,meta:{rows_written:deleted}};
+        }
+        if(sql.includes('INSERT INTO quiz_network_daily')) {
+          const [day,path,version,token]=args;
+          const key=JSON.stringify(args);
+          const count=(this.networkRows.get(key)||0)+1;
+          if(count>NETWORK_DAILY_CAP)throw new Error('CHECK constraint failed: network_daily_cap');
+          this.networkRows.set(key,count);
+          if(count===1){
+            const tally=JSON.stringify([day,path,version]);
+            this.networkDays.set(tally,(this.networkDays.get(tally)||0)+1);
+          }
+          return {success:true};
         }
         assert.match(sql,/INSERT INTO quiz_(page_)?counts/);
         const map=sql.includes('quiz_page_counts')?this.pageRows:this.rows;
@@ -38,6 +57,15 @@ class MemoryD1 {
         return {success:true};
       },
       first: async () => {
+        if(sql.includes('FROM quiz_network_day_totals')){
+          const [path,version,since]=args;
+          let networkDays=0;
+          for(const [key,count] of this.networkDays){
+            const [day,page,bank]=JSON.parse(key);
+            if(day>=since && page===path && bank===version)networkDays+=count;
+          }
+          return {networkDays};
+        }
         assert.match(sql,/FROM quiz_page_counts/);
         const [path,version,since]=args;
         let runs=0,total_correct=0;
@@ -61,7 +89,7 @@ class MemoryD1 {
     })};
   }
 }
-const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true',LEGACY_EVENTS_ENABLED:'true',EVENT_RATE_LIMIT:{limit:async()=>({success:true})}};
+const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true',LEGACY_EVENTS_ENABLED:'true',IP_HMAC_SECRET:'test-fixture-quiz-ip-hmac-key-64-characters-minimum',EVENT_RATE_LIMIT:{limit:async()=>({success:true})}};
 function req(endpoint, {method='GET',json,origin=ORIGIN,headers={}}={}) {
   const h=new Headers(headers);if(origin)h.set('Origin',origin);if(!h.has('CF-Connecting-IP'))h.set('CF-Connecting-IP','203.0.113.9');
   let body;
@@ -187,6 +215,9 @@ test('page-run counts are aggregate-only, version checked and private below ten'
 });
 
 test('ten run events unlock only rounded provisional overall mean without cell disclosure',async()=>{
+  // Legacy historical counter fixtures lack network tokens. The read tests
+  // explicitly seed a *nonidentifying aggregate network-day total*.
+  env.QUIZ_DB.networkDays.set(JSON.stringify([new Date().toISOString().slice(0,10),path,version]),10);
   assert.equal((await post(pageComplete(1))).status,202);
   let d=await (await pageSummary()).json();
   assert.equal(d.available,true);
@@ -194,7 +225,8 @@ test('ten run events unlock only rounded provisional overall mean without cell d
   assert.equal(d.roundedMeanFirstAccuracy,10);
   assert.equal(d.unit,'completed_quiz_run_events_not_unique_people');
   assert.equal(d.experimental,true);
-  assert.deepEqual(Object.keys(d).sort(),['available','experimental','roundedMeanFirstAccuracy','sampleBand','unit','windowDays']);
+  assert.deepEqual(Object.keys(d).sort(),['available','experimental','networkEvidence','roundedMeanFirstAccuracy','sampleBand','unit','windowDays']);
+  assert.equal(d.networkEvidence,'at_least_10_network_days_not_unique_people');
   // Distinguish 30–99 and 100+ sample-size bands without exposing exact counts.
   for(let i=10;i<30;i++)await post(pageComplete(1));
   d=await (await pageSummary()).json();assert.equal(d.sampleBand,'30–99');
@@ -278,6 +310,8 @@ test('atomic-batch rejects malformed/inconsistent first choices, forged page sco
 test('D1 batch failure never reports success and does not persist half-run counters',async()=>{
   const beforeRows=new Map(env.QUIZ_DB.rows);
   const beforePages=new Map(env.QUIZ_DB.pageRows);
+  const beforeNetwork=new Map(env.QUIZ_DB.networkRows);
+  const beforeNetworkDays=new Map(env.QUIZ_DB.networkDays);
   const originalBatch=env.QUIZ_DB.batch.bind(env.QUIZ_DB);
   const failDb={...env.QUIZ_DB, batch:async statements=>{
     const poisoned=[...statements];
@@ -290,6 +324,8 @@ test('D1 batch failure never reports success and does not persist half-run count
   assert.equal(r.status,503);
   assert.deepEqual(env.QUIZ_DB.rows,beforeRows);
   assert.deepEqual(env.QUIZ_DB.pageRows,beforePages);
+  assert.deepEqual(env.QUIZ_DB.networkRows,beforeNetwork);
+  assert.deepEqual(env.QUIZ_DB.networkDays,beforeNetworkDays);
 });
 
 test('collection off suppresses BOTH question and page summaries, plus rate limit fail closed',async()=>{
@@ -301,4 +337,79 @@ test('collection off suppresses BOTH question and page summaries, plus rate limi
     ...env,LEGACY_EVENTS_ENABLED:'false',EVENT_RATE_LIMIT:{limit:async()=>({success:false})}})).status,429);
   assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody()}),{
     ...env,LEGACY_EVENTS_ENABLED:'false',QUIZ_DB:{prepare:env.QUIZ_DB.prepare.bind(env.QUIZ_DB)}})).status,503);
+});
+
+
+test('daily keyed tokens rotate across days/pages and do not reveal an IP',async()=>{
+  const secret='a-dedicated-fixture-secret-never-used-in-production';
+  const a=await networkToken(secret,'203.0.113.9','2026-12-05',path,version);
+  const again=await networkToken(secret,'203.0.113.9','2026-12-05',path,version);
+  const tomorrow=await networkToken(secret,'203.0.113.9','2026-12-06',path,version);
+  const anotherPage=await networkToken(secret,'203.0.113.9','2026-12-05','/black-holes/',version);
+  const anotherNetwork=await networkToken(secret,'203.0.113.10','2026-12-05',path,version);
+  assert.match(a,/^[0-9a-f]{32}$/);
+  assert.equal(a,again);
+  for(const value of [tomorrow,anotherPage,anotherNetwork])assert.notEqual(value,a);
+  assert.ok(!a.includes('203.0.113.9'));
+  await assert.rejects(()=>networkToken('weak','203.0.113.9','2026-12-05',path,version));
+});
+
+test('same public IP is capped at eight runs/day, but classmates can share network',async()=>{
+  const db=new MemoryD1();const e={...env,QUIZ_DB:db,LEGACY_EVENTS_ENABLED:'false'};
+  const quiz=runBody('/black-holes/');
+  const post=async(ip)=>worker.fetch(req('/v1/quiz/event',{method:'POST',json:quiz,headers:{'CF-Connecting-IP':ip}}),e);
+  for(let i=0;i<NETWORK_DAILY_CAP;i++)assert.equal((await post('198.51.100.10')).status,202,i);
+  let r=await post('198.51.100.10');assert.equal(r.status,429);
+  assert.equal((await r.json()).error,'network_daily_limit');
+  assert.equal(db.pageRows.size,1);assert.equal([...db.pageRows.values()][0],NETWORK_DAILY_CAP);
+  assert.equal(db.networkRows.size,1);assert.equal(db.networkDays.size,1);
+  assert.equal([...db.networkDays.values()][0],1);
+  // Ten run events but only 2 independent network-days must not publish mean.
+  assert.equal((await post('198.51.100.11')).status,202);
+  assert.equal((await post('198.51.100.11')).status,202);
+  const qs=`/v1/quiz/page-summary?path=${encodeURIComponent(quiz.path)}&version=${quiz.version}`;
+  assert.deepEqual(await (await worker.fetch(req(qs),e)).json(),{available:false,minimum:10});
+});
+
+test('ten distinct daily network tokens unlock a coarse mean, not unique students',async()=>{
+  const db=new MemoryD1();const e={...env,QUIZ_DB:db,LEGACY_EVENTS_ENABLED:'false'};
+  const quiz=runBody('/solar-system/astronomical-unit/');
+  for(let i=0;i<10;i++){
+    const ip=`198.51.100.${i+1}`;
+    const r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:quiz,headers:{'CF-Connecting-IP':ip}}),e);
+    assert.equal(r.status,202,i);
+  }
+  assert.equal(db.networkRows.size,10);
+  assert.equal([...db.networkDays.values()][0],10);
+  const summary=`/v1/quiz/page-summary?path=${encodeURIComponent(quiz.path)}&version=${quiz.version}`;
+  const data=await (await worker.fetch(req(summary),e)).json();
+  assert.equal(data.available,true);
+  assert.equal(data.sampleBand,'10–29');
+  assert.equal(data.networkEvidence,'at_least_10_network_days_not_unique_people');
+  assert.equal(data.roundedMeanFirstAccuracy,100);
+  assert.ok(!JSON.stringify(data).includes('198.51.100'));
+});
+
+test('missing HMAC key or address rejects run before any D1 write',async()=>{
+  const db=new MemoryD1();
+  const e={...env,QUIZ_DB:db,LEGACY_EVENTS_ENABLED:'false',IP_HMAC_SECRET:undefined};
+  const r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody()}),e);
+  assert.equal(r.status,503);assert.equal((await r.json()).error,'network_guard_unavailable');
+  assert.equal(db.rows.size,0);assert.equal(db.networkRows.size,0);
+  const missing=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody(),headers:{'CF-Connecting-IP':''}}),{...e,IP_HMAC_SECRET:env.IP_HMAC_SECRET});
+  assert.equal(missing.status,503);
+});
+
+test('scheduled cleanup removes all daily IP pseudonyms but retains short-term network counts',async()=>{
+  const db=new MemoryD1();const e={...env,QUIZ_DB:db};
+  const yesterday='2026-12-04',today='2026-12-05';
+  db.networkRows.set(JSON.stringify([yesterday,path,version,'a'.repeat(32)]),3);
+  db.networkRows.set(JSON.stringify([today,path,version,'b'.repeat(32)]),1);
+  db.networkDays.set(JSON.stringify([yesterday,path,version]),1);
+  db.networkDays.set(JSON.stringify([today,path,version]),1);
+  db.networkDays.set(JSON.stringify(['2000-01-01',path,version]),7);
+  await worker.scheduled({scheduledTime:Date.parse(today+'T03:17:00Z')},e);
+  assert.equal(db.networkRows.size,1);
+  assert.equal(db.networkDays.size,2);
+  assert.equal([...db.networkRows.keys()][0],JSON.stringify([today,path,version,'b'.repeat(32)]));
 });

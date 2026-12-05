@@ -38,6 +38,19 @@ assert '"name": "EVENT_RATE_LIMIT"' in conf
 assert '"binding":"QUIZ_DB"' in conf and 'REPLACE_WITH_OWN_DATABASE_ID' not in conf
 assert 'routes' not in conf and 'route"' not in conf
 assert 'question-catalog.json' in (ROOT/'services/quiz-insights/worker.mjs').read_text()
+# The IP abuse guard is server-owned, secret-gated and not a browser identifier.
+worker=(ROOT/'services/quiz-insights/worker.mjs').read_text()
+schema=(ROOT/'services/quiz-insights/schema.sql').read_text()
+client=(ROOT/'assets/js/quiz-insights.js').read_text()
+assert 'IP_HMAC_SECRET' in worker and 'networkToken(' in worker
+assert 'MIN_NETWORK_DAYS_FOR_PREVIEW' in worker
+assert 'quiz_network_daily' in worker and 'quiz_network_day_totals' in worker
+assert 'DELETE FROM quiz_network_daily WHERE day_utc < ?' in worker
+assert 'CONSTRAINT network_daily_cap' in schema and 'quiz_network_daily_insert' in schema
+assert 'IP_HMAC_SECRET' not in conf, 'HMAC secret belongs only in Cloudflare encrypted secret binding'
+assert 'CF-Connecting-IP' not in client and 'network_token' not in client
+assert 'COLLECTION_ENABLED' in worker and 'LEGACY_EVENTS_ENABLED' in worker
+
 
 def check_env(endpoint,approved,success):
     env=os.environ.copy();env['QUIZ_INSIGHTS_ENDPOINT']=endpoint;env['QUIZ_INSIGHTS_COLLECTION_APPROVED']=approved

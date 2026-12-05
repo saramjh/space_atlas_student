@@ -2,6 +2,7 @@
 // privacy review, D1 provisioning and an explicit opt-in deploy gate.
 import allowedPaths from './allowed-paths.json' with { type: 'json' };
 import questionCatalog from './question-catalog.json' with { type: 'json' };
+import {networkToken, MIN_NETWORK_DAYS_FOR_PREVIEW} from './network-guard.mjs';
 const ALLOWED = new Set(allowedPaths);
 if (questionCatalog.schemaVersion !== 2 || !questionCatalog.pageVersions) throw new Error('Missing audited question catalog and bank versions');
 const ORIGIN = 'https://spaceatlasedu.org';
@@ -115,6 +116,11 @@ export default {
       if (!permitted) return reply({error:'rate_limited'},429,origin);
       const now = new Date();
       const day = now.toISOString().slice(0,10);
+      let ipDayToken = null;
+      if (event.event === 'quiz_run') {
+        try { ipDayToken = await networkToken(env.IP_HMAC_SECRET, ip, day, event.path, event.version); }
+        catch { return reply({error:'network_guard_unavailable'},503,origin); }
+      }
       const eventChoice = event.event === 'first' ? event.choice : -1;
       const attempts = event.event === 'outcome' ? event.attempts : 0;
       const solved = event.event === 'outcome' ? (event.solved ? 1 : 0) : -1;
@@ -124,7 +130,16 @@ export default {
           // A full 6-question run is a single D1 atomic batch, so first-choice
           // cells, outcome cells and page-level aggregates cannot diverge due
           // to a partially failed HTTP request / insert sequence.
-          const statements=[];
+          // First write in the atomic transaction: a shared network can
+          // contribute up to eight completed runs per page/bank per UTC day.
+          // A ninth update violates the CHECK and rolls back all 13 counters.
+          // One or more classmates on the same public IP can still contribute.
+          const statements=[env.QUIZ_DB.prepare(`INSERT INTO quiz_network_daily
+            (day_utc,page_path,bank_version,network_token,run_count)
+            VALUES (?,?,?,?,1)
+            ON CONFLICT(day_utc,page_path,bank_version,network_token)
+            DO UPDATE SET run_count=run_count+1`)
+            .bind(day,event.path,event.version,ipDayToken)];
           let firstCorrect=0;
           for (const answer of event.answers) {
             const spec=itemSpec(event.path,answer.question);
@@ -166,7 +181,11 @@ export default {
           DO UPDATE SET event_count=event_count+1`)
           .bind(day,event.path,event.question,event.event,eventChoice,attempts,solved).run();
         }
-      } catch { return reply({error:'storage_unavailable'},503,origin); }
+      } catch (error) {
+        if (event.event==='quiz_run' && String(error?.message || '').includes('network_daily_cap'))
+          return reply({error:'network_daily_limit'},429,origin);
+        return reply({error:'storage_unavailable'},503,origin);
+      }
       // Never return a participant token and never retain IP, UA, referrer, cookies or timing below UTC day.
       return reply({ok:true},202,origin);
     }
@@ -186,6 +205,15 @@ export default {
         const runs=data?.runs || 0;
         if (!Number.isSafeInteger(runs) || runs < MIN_PAGE_RUN_EVENTS)
           return reply({available:false,minimum:MIN_PAGE_RUN_EVENTS},200,origin);
+        // IP is NOT a student identifier: use only coarse network-day diversity.
+        // No daily HMAC tokens are returned or used beyond a short retention.
+        const diversity=await env.QUIZ_DB.prepare(`SELECT COALESCE(SUM(network_days),0) AS networkDays
+          FROM quiz_network_day_totals
+          WHERE page_path=? AND bank_version=? AND day_utc>=?`)
+          .bind(path,version,since).first();
+        if (!Number.isSafeInteger(diversity?.networkDays) ||
+            diversity.networkDays < MIN_NETWORK_DAYS_FOR_PREVIEW)
+          return reply({available:false,minimum:MIN_PAGE_RUN_EVENTS},200,origin);
         const questions=Object.keys(questionCatalog.questions[path]).length;
         const totalCorrect=data.total_correct;
         if (!Number.isSafeInteger(totalCorrect) || totalCorrect<0 || totalCorrect > runs*questions)
@@ -196,7 +224,7 @@ export default {
         const sampleBand=runs<30?'10–29':runs<100?'30–99':'100+';
         return reply({available:true,sampleBand,roundedMeanFirstAccuracy,
           unit:'completed_quiz_run_events_not_unique_people',windowDays:MAX_AGE_DAYS,
-          experimental:true},200,origin);
+          experimental:true,networkEvidence:'at_least_10_network_days_not_unique_people'},200,origin);
       } catch { return reply({error:'storage_unavailable'},503,origin); }
     }
     if (url.pathname === '/v1/quiz/summary' && request.method === 'GET') {
@@ -240,5 +268,10 @@ export default {
     // Indexed day_utc permits bounded daily deletion without scanning all rows.
     await env.QUIZ_DB.prepare('DELETE FROM quiz_counts WHERE day_utc < ?').bind(cutoff).run();
     await env.QUIZ_DB.prepare('DELETE FROM quiz_page_counts WHERE day_utc < ?').bind(cutoff).run();
+    // Daily HMAC tokens persist less than two UTC dates when cron runs; only
+    // aggregate network-day counts share the 90-day retention of quiz counts.
+    const currentDay=new Date(controller.scheduledTime || Date.now()).toISOString().slice(0,10);
+    await env.QUIZ_DB.prepare('DELETE FROM quiz_network_daily WHERE day_utc < ?').bind(currentDay).run();
+    await env.QUIZ_DB.prepare('DELETE FROM quiz_network_day_totals WHERE day_utc < ?').bind(cutoff).run();
   },
 };

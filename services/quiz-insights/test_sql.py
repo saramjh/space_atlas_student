@@ -87,6 +87,49 @@ class QuizSQLTest(unittest.TestCase):
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_counts').fetchone(),(0,))
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_page_counts').fetchone(),(0,))
 
+    def test_network_daily_cap_and_aggregate_trigger(self):
+        insert="INSERT INTO quiz_network_daily (day_utc,page_path,bank_version,network_token,run_count) VALUES (?,?,?,?,1) ON CONFLICT(day_utc,page_path,bank_version,network_token) DO UPDATE SET run_count=run_count+1"
+        day='2026-12-05'; path='/moon/phases/'; version='p-0000000000000001'
+        for _ in range(8):self.db.execute(insert,(day,path,version,'a'*32))
+        self.assertEqual(self.db.execute('SELECT run_count FROM quiz_network_daily').fetchone(),(8,))
+        self.assertEqual(self.db.execute('SELECT network_days FROM quiz_network_day_totals').fetchone(),(1,))
+        with self.assertRaisesRegex(sqlite3.IntegrityError,'network_daily_cap'):
+            self.db.execute(insert,(day,path,version,'a'*32))
+        self.assertEqual(self.db.execute('SELECT run_count FROM quiz_network_daily').fetchone(),(8,))
+        self.assertEqual(self.db.execute('SELECT network_days FROM quiz_network_day_totals').fetchone(),(1,))
+        for i in range(9):self.db.execute(insert,(day,path,version,f'{i:032x}'))
+        self.assertEqual(self.db.execute('SELECT SUM(network_days) FROM quiz_network_day_totals').fetchone(),(10,))
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_network_daily').fetchone(),(10,))
+
+    def test_network_guard_failure_rolls_back_all_quiz_results(self):
+        date='2026-12-05'; path='/moon/phases/'; version='p-verified'
+        guard="INSERT INTO quiz_network_daily (day_utc,page_path,bank_version,network_token,run_count) VALUES (?,?,?,?,1) ON CONFLICT(day_utc,page_path,bank_version,network_token) DO UPDATE SET run_count=run_count+1"
+        token='f'*32
+        for _ in range(8):self.db.execute(guard,(date,path,version,token))
+        self.db.commit()
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db:
+                self.db.execute(guard,(date,path,version,token))
+                self.db.execute(FIRST_RUN,(date,path,'0-0123456789abcdef',0))
+                self.db.execute(OUTCOME_RUN,(date,path,'0-0123456789abcdef',1,1))
+                self.db.execute(PAGE_RUN.group(1),(date,path,version,1,6))
+        self.assertEqual(self.db.execute('SELECT run_count FROM quiz_network_daily').fetchone(),(8,))
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_counts').fetchone(),(0,))
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_page_counts').fetchone(),(0,))
+        self.assertEqual(self.db.execute('SELECT network_days FROM quiz_network_day_totals').fetchone(),(1,))
+
+    def test_network_guard_short_retention_and_longer_counter_rollup(self):
+        old='2000-01-01'; yesterday='2026-12-04'; today='2026-12-05'
+        for day in (old,yesterday,today):
+            token=day.replace('-','a').ljust(32,'b')[:32]
+            self.db.execute('INSERT INTO quiz_network_daily VALUES (?,?,?,?,1)',
+                            (day,'/moon/phases/','p-verified',token))
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_network_day_totals').fetchone(),(3,))
+        self.db.execute('DELETE FROM quiz_network_daily WHERE day_utc < ?',(today,))
+        self.db.execute('DELETE FROM quiz_network_day_totals WHERE day_utc < ?',('2026-09-07',))
+        self.assertEqual(self.db.execute('SELECT day_utc FROM quiz_network_daily').fetchall(),[(today,)])
+        self.assertEqual(self.db.execute('SELECT day_utc FROM quiz_network_day_totals ORDER BY day_utc').fetchall(),[(yesterday,),(today,)])
+
     def test_disallowed_negative_count(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO quiz_counts VALUES('2026-12-05','/moon/phases/','q','first',1,0,-1,-1)")

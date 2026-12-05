@@ -45,3 +45,12 @@ FROM quiz_page_counts
 WHERE day_utc >= date('now','-90 days')
 GROUP BY page_path, bank_version
 ORDER BY page_path, bank_version;
+
+-- 6. Operator-only *network-day* diversity, not unique IPs or people.
+-- Pseudonymous daily HMAC tokens are intentionally NOT exported or queried.
+SELECT page_path, bank_version,
+       SUM(network_days) AS network_day_observations
+FROM quiz_network_day_totals
+WHERE day_utc >= date('now','-90 days')
+GROUP BY page_path, bank_version
+ORDER BY page_path, bank_version;

@@ -39,7 +39,7 @@ try {
   });
   test('complete six questions results in ONE anonymous versioned POST plus summary GET',async()=>{
     setup('https://insights.spaceatlasedu.org',{
-      available:true,sampleBand:'10–29',roundedMeanFirstAccuracy:50,experimental:true,
+      available:true,sampleBand:'10–29',roundedMeanFirstAccuracy:50,experimental:true,networkEvidence:'at_least_10_network_days_not_unique_people',
     });
     const {pageQuizInsights,quizPageVersion}=await import(file+'?on');
     const node={textContent:''};
@@ -71,7 +71,20 @@ try {
     assert.ok(get.url.includes('/v1/quiz/page-summary?'));
     assert.match(node.textContent,/10–29 events/);
     assert.match(node.textContent,/not unique people/);
+    assert.match(node.textContent,/network-day observations/);
     assert.match(node.textContent,/not a learning-gain or percentile ranking/);
+  });
+  test('an old backend response without network diversity proof cannot show comparison',async()=>{
+    setup('https://insights.spaceatlasedu.org',{
+      available:true,sampleBand:'10–29',roundedMeanFirstAccuracy:70,experimental:true,
+    });
+    const {pageQuizInsights}=await import(file+'?on');
+    const node={textContent:'Comparison unavailable'};
+    const quiz=pageQuizInsights(bank);
+    quiz.complete(results);
+    quiz.summary(node,3);
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert.equal(node.textContent,'Comparison unavailable');
   });
   test('answer key corrections change item and page versions',async()=>{
     setup('');
