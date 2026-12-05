@@ -9,20 +9,33 @@ const path='/moon/phases/';
 const question=Object.keys(catalog.questions[path])[0];
 class MemoryD1 {
   rows=new Map();
+  pageRows=new Map();
   prepare(sql) {
     return {bind: (...args) => ({
       run: async () => {
-        if(sql.includes('DELETE FROM quiz_counts')){
+        if(sql.includes('DELETE FROM quiz_counts') || sql.includes('DELETE FROM quiz_page_counts')){
           const cutoff=args[0];let deleted=0;
-          for(const key of this.rows.keys()){
-            if(JSON.parse(key)[0]<cutoff){this.rows.delete(key);deleted++;}
+          const map=sql.includes('quiz_page_counts')?this.pageRows:this.rows;
+          for(const key of map.keys()){
+            if(JSON.parse(key)[0]<cutoff){map.delete(key);deleted++;}
           }
           return {success:true,meta:{rows_written:deleted}};
         }
-        assert.match(sql,/INSERT INTO quiz_counts/);
+        assert.match(sql,/INSERT INTO quiz_(page_)?counts/);
+        const map=sql.includes('quiz_page_counts')?this.pageRows:this.rows;
         const key=JSON.stringify(args);
-        this.rows.set(key,(this.rows.get(key)||0)+1);
+        map.set(key,(map.get(key)||0)+1);
         return {success:true};
+      },
+      first: async () => {
+        assert.match(sql,/FROM quiz_page_counts/);
+        const [path,version,since]=args;
+        let runs=0,total_correct=0;
+        for(const [key,n] of this.pageRows){
+          const [day,page,bank,correct,total]=JSON.parse(key);
+          if (day>=since && page===path && bank===version){runs+=n;total_correct+=correct*n;}
+        }
+        return {runs:runs||null,total_correct:total_correct||null};
       },
       all: async () => {
         assert.match(sql,/SELECT event_kind/);
@@ -135,4 +148,53 @@ test('very small nonzero first-option cell suppresses whole public summary',asyn
   }
   const r=await worker.fetch(req(`/v1/quiz/summary?path=${encodeURIComponent(three)}&question=${id}`),env);
   assert.equal((await r.json()).available,false);
+});
+
+const version=catalog.pageVersions[path];
+const pageComplete=(firstCorrect=1)=>({event:'page_complete',path,version,firstCorrect,
+  questionCount:Object.keys(catalog.questions[path]).length});
+async function pageSummary(p=path,v=version){
+  return worker.fetch(req(`/v1/quiz/page-summary?path=${encodeURIComponent(p)}&version=${encodeURIComponent(v)}`),env);
+}
+
+test('page-run counts are aggregate-only, version checked and private below ten',async()=>{
+  for(const bad of [
+    {...pageComplete(),uid:'user'},
+    {...pageComplete(),country:'KR'},
+    {...pageComplete(),version:'p-0000000000000000'},
+    {...pageComplete(),questionCount:99},
+    {...pageComplete(),firstCorrect:-1},
+    {...pageComplete(),firstCorrect:100},
+    {...pageComplete(),firstCorrect:1.3},
+  ])assert.equal((await post(bad)).status,400,JSON.stringify(bad));
+  assert.equal((await pageSummary()).status,200);
+  for(let i=0;i<9;i++)assert.equal((await post(pageComplete(i%2))).status,202);
+  assert.deepEqual(await (await pageSummary()).json(),{available:false,minimum:10});
+  assert.equal((await pageSummary(path,'p-fake')).status,400);
+  assert.equal((await worker.fetch(req(`/v1/quiz/page-summary?path=${encodeURIComponent(path)}&version=${encodeURIComponent(version)}`),{
+    ...env,COLLECTION_ENABLED:'false'})).status,200);
+  assert.equal(env.QUIZ_DB.pageRows.size,2);
+});
+
+test('ten run events unlock only rounded provisional overall mean without cell disclosure',async()=>{
+  assert.equal((await post(pageComplete(1))).status,202);
+  let d=await (await pageSummary()).json();
+  assert.equal(d.available,true);
+  assert.equal(d.sampleBand,'10–29');
+  assert.equal(d.roundedMeanFirstAccuracy,10);
+  assert.equal(d.unit,'completed_quiz_run_events_not_unique_people');
+  assert.equal(d.experimental,true);
+  assert.deepEqual(Object.keys(d).sort(),['available','experimental','roundedMeanFirstAccuracy','sampleBand','unit','windowDays']);
+  // Distinguish 30–99 and 100+ sample-size bands without exposing exact counts.
+  for(let i=10;i<30;i++)await post(pageComplete(1));
+  d=await (await pageSummary()).json();assert.equal(d.sampleBand,'30–99');
+  for(let i=30;i<100;i++)await post(pageComplete(1));
+  d=await (await pageSummary()).json();assert.equal(d.sampleBand,'100+');
+});
+
+test('scheduled cleanup deletes old page-run counters independently of question counts',async()=>{
+  const obsolete=['2000-01-01',path,version,0,3];
+  env.QUIZ_DB.pageRows.set(JSON.stringify(obsolete),10);
+  await worker.scheduled({scheduledTime:Date.now()},env);
+  assert.equal(env.QUIZ_DB.pageRows.has(JSON.stringify(obsolete)),false);
 });

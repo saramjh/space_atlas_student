@@ -3,12 +3,13 @@
 import allowedPaths from './allowed-paths.json' with { type: 'json' };
 import questionCatalog from './question-catalog.json' with { type: 'json' };
 const ALLOWED = new Set(allowedPaths);
-if (questionCatalog.schemaVersion !== 1) throw new Error('Missing audited question catalog');
+if (questionCatalog.schemaVersion !== 2 || !questionCatalog.pageVersions) throw new Error('Missing audited question catalog and bank versions');
 const ORIGIN = 'https://spaceatlasedu.org';
 const allowedQuestion = /^\d{1,2}-[0-9a-f]{16}$/;
 const DAY = 24 * 60 * 60 * 1000;
 const MAX_EVENT_BYTES = 512;
 const MIN_PUBLIC_FIRST = 100;
+const MIN_PAGE_RUN_EVENTS = 10; // provisional mean only; not unique visitors
 const MAX_AGE_DAYS = 90;
 
 function reply(obj, status = 200, origin = null) {
@@ -32,7 +33,16 @@ function pruneCutoff(now) {
 }
 function validBody(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return false;
-  if (!validPath(body.path) || !validQuestion(body.path,body.question)) return false;
+  if (!validPath(body.path)) return false;
+  if (body.event === 'page_complete') {
+    return Object.keys(body).sort().join(',') === 'event,firstCorrect,path,questionCount,version'
+      && typeof body.version === 'string' && body.version === questionCatalog.pageVersions[body.path]
+      && Number.isSafeInteger(body.firstCorrect) && body.firstCorrect >= 0
+      && Number.isSafeInteger(body.questionCount)
+      && body.questionCount === Object.keys(questionCatalog.questions[body.path]).length
+      && body.firstCorrect <= body.questionCount;
+  }
+  if (!validQuestion(body.path,body.question)) return false;
   const spec=itemSpec(body.path,body.question);
   if (body.event === 'first') {
     return Object.keys(body).sort().join(',') === 'choice,event,path,question'
@@ -84,15 +94,53 @@ export default {
       const attempts = event.event === 'outcome' ? event.attempts : 0;
       const solved = event.event === 'outcome' ? (event.solved ? 1 : 0) : -1;
       try {
+        if (event.event === 'page_complete') {
+          await env.QUIZ_DB.prepare(`INSERT INTO quiz_page_counts
+            (day_utc, page_path, bank_version, first_correct, question_count, event_count)
+            VALUES (?, ?, ?, ?, ?, 1)
+            ON CONFLICT(day_utc,page_path,bank_version,first_correct,question_count)
+            DO UPDATE SET event_count=event_count+1`)
+            .bind(day,event.path,event.version,event.firstCorrect,event.questionCount).run();
+        } else {
         await env.QUIZ_DB.prepare(`INSERT INTO quiz_counts
           (day_utc, page_path, question_id, event_kind, choice_index, attempts, solved, event_count)
           VALUES (?, ?, ?, ?, ?, ?, ?, 1)
           ON CONFLICT(day_utc,page_path,question_id,event_kind,choice_index,attempts,solved)
           DO UPDATE SET event_count=event_count+1`)
           .bind(day,event.path,event.question,event.event,eventChoice,attempts,solved).run();
+        }
       } catch { return reply({error:'storage_unavailable'},503,origin); }
       // Never return a participant token and never retain IP, UA, referrer, cookies or timing below UTC day.
       return reply({ok:true},202,origin);
+    }
+    if (url.pathname === '/v1/quiz/page-summary' && request.method === 'GET') {
+      if (env.COLLECTION_ENABLED !== 'true') return reply({available:false,minimum:MIN_PAGE_RUN_EVENTS},200,origin);
+      const path=url.searchParams.get('path');
+      const version=url.searchParams.get('version');
+      if (!validPath(path) || typeof version !== 'string' || version !== questionCatalog.pageVersions[path])
+        return reply({error:'invalid_query'},400,origin);
+      const since=pruneCutoff(Date.now());
+      try {
+        const data=await env.QUIZ_DB.prepare(`SELECT
+          SUM(event_count) AS runs,
+          SUM(first_correct * event_count) AS total_correct
+          FROM quiz_page_counts
+          WHERE page_path=? AND bank_version=? AND day_utc>=?`).bind(path,version,since).first();
+        const runs=data?.runs || 0;
+        if (!Number.isSafeInteger(runs) || runs < MIN_PAGE_RUN_EVENTS)
+          return reply({available:false,minimum:MIN_PAGE_RUN_EVENTS},200,origin);
+        const questions=Object.keys(questionCatalog.questions[path]).length;
+        const totalCorrect=data.total_correct;
+        if (!Number.isSafeInteger(totalCorrect) || totalCorrect<0 || totalCorrect > runs*questions)
+          return reply({error:'invalid_counts'},503,origin);
+        // No identifiable rows and no small per-score histogram. The mean is
+        // rounded to ten-point steps and sample size is reported as a band.
+        const roundedMeanFirstAccuracy=Math.max(0,Math.min(100,Math.round(10*totalCorrect/(runs*questions))*10));
+        const sampleBand=runs<30?'10–29':runs<100?'30–99':'100+';
+        return reply({available:true,sampleBand,roundedMeanFirstAccuracy,
+          unit:'completed_quiz_run_events_not_unique_people',windowDays:MAX_AGE_DAYS,
+          experimental:true},200,origin);
+      } catch { return reply({error:'storage_unavailable'},503,origin); }
     }
     if (url.pathname === '/v1/quiz/summary' && request.method === 'GET') {
       const path = url.searchParams.get('path');
@@ -133,5 +181,6 @@ export default {
     const cutoff=pruneCutoff(controller.scheduledTime || Date.now());
     // Indexed day_utc permits bounded daily deletion without scanning all rows.
     await env.QUIZ_DB.prepare('DELETE FROM quiz_counts WHERE day_utc < ?').bind(cutoff).run();
+    await env.QUIZ_DB.prepare('DELETE FROM quiz_page_counts WHERE day_utc < ?').bind(cutoff).run();
   },
 };

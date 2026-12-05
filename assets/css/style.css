@@ -2929,3 +2929,19 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .quiz-insights-note{font:400 12px/1.5 var(--font-data);color:#515c62;margin:8px 0}
 .quiz-insights-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid var(--rule);padding:7px 0;font:400 12px/1.4 var(--font-data)}
 .quiz-insights-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Short, private-to-the-open-page quiz reflection; never imply mastery or
+   percentile rank from a short set of unvalidated multiple-choice items. */
+.quiz-score-summary{margin-top:18px;padding:18px;border:1px solid var(--rule);border-radius:4px;background:rgba(49,82,64,.045);color:var(--ink)}
+.quiz-score-summary[hidden]{display:none}
+.quiz-score-summary h3{margin:0 0 10px;font:600 17px/1.4 var(--font-data)}
+.quiz-score-summary p{margin:7px 0;font:400 13px/1.65 var(--font-data)}
+.quiz-score-summary .quiz-score-primary{font-weight:700;font-size:15px}
+.quiz-score-summary .quiz-score-comparison{padding:10px 0 0;border-top:1px solid var(--rule);margin-top:14px}
+.quiz-score-summary details{margin:12px 0;font:400 12px/1.55 var(--font-data)}
+.quiz-score-summary details summary{cursor:pointer;min-height:32px;font-weight:600}
+.quiz-score-summary ol{padding-left:20px;margin:8px 0}
+.quiz-score-summary li{padding:7px 0;border-bottom:1px solid var(--rule)}
+.quiz-score-summary li strong,.quiz-score-summary li span{display:block}
+.quiz-score-summary li span{margin-top:3px;color:#515c62}
+.quiz-progress{font:600 11px/1.5 var(--font-data);letter-spacing:.04em;color:#50615a;margin:0 0 8px}
+.quiz-score-summary:focus{outline:2px solid var(--accent);outline-offset:3px}

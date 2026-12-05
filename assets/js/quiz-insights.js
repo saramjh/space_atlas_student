@@ -5,20 +5,27 @@ const setting = typeof document !== 'undefined' ? (document.querySelector('meta[
 const endpoint = /^https:\/\/[a-z0-9.-]+(?::443)?(?:\/[^?#]*)?$/i.test(setting)
   ? setting.replace(/\/+$/, '') : '';
 
-function fingerprint(question, labels, index) {
-  const bytes = new TextEncoder().encode(JSON.stringify([question, labels]));
+function hash64(value) {
+  const bytes = new TextEncoder().encode(JSON.stringify(value));
   let n = 0xcbf29ce484222325n;
   for (const byte of bytes) n = BigInt.asUintN(64, (n ^ BigInt(byte)) * 0x100000001b3n);
-  return `${index}-${n.toString(16).padStart(16, '0')}`;
+  return n.toString(16).padStart(16, '0');
+}
+function fingerprint(question, labels, index) {
+  return `${index}-${hash64([question, labels])}`;
+}
+
+export function quizPageVersion(bank) {
+  return `p-${hash64(bank.map((item, index) => fingerprint(item.q, item.options.map(o => o.label), index)))}`;
 }
 
 function send(event) {
-  if (!endpoint) return;
+  if (!endpoint) return Promise.resolve(null);
   // Aggregation endpoint does not receive identifying cookies or referrer.
-  fetch(`${endpoint}/v1/quiz/event`, {
+  return fetch(`${endpoint}/v1/quiz/event`, {
     method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
     headers: {'Content-Type': 'application/json'}, body: JSON.stringify(event),
-  }).catch(() => {}); // Quiz must remain usable offline/on telemetry failure.
+  }).catch(() => null); // Quiz must remain usable offline/on telemetry failure.
 }
 
 function createSummary(box, item, stats) {
@@ -70,6 +77,40 @@ export function quizInsights(item, index, statsEl) {
         mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
       }).then(r => r.ok ? r.json() : null)
         .then(value => createSummary(statsEl, item, value)).catch(() => {});
+    },
+  };
+}
+
+// Page-level runs are aggregate events, NOT distinct visitors or test scores.
+// A repeated quiz run can contribute another event. Without a regulated research
+// design, 10 runs is only a provisional display gate, not statistically valid
+// evidence of learner mastery or learning gain.
+export function pageQuizInsights(bank) {
+  const path = typeof window === 'undefined' ? '/' : window.location.pathname;
+  const version = quizPageVersion(bank);
+  const questionCount = bank.length;
+  let submitted = Promise.resolve(null);
+  return {
+    complete(firstCorrect) {
+      submitted = send({event:'page_complete',path,version,firstCorrect,questionCount});
+    },
+    summary(node, personalFirstCorrect) {
+      if (!endpoint || !node) return;
+      submitted.then(() => fetch(`${endpoint}/v1/quiz/page-summary?path=${encodeURIComponent(path)}&version=${encodeURIComponent(version)}`, {
+        mode:'cors', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store',
+      })).then(r => r?.ok ? r.json() : null).then(stats => {
+        if (!stats) return;
+        if (stats.available !== true) {
+          node.textContent = 'Community comparison will appear after at least 10 completed quiz runs. This is not a unique-learner count.';
+          return;
+        }
+        if (!['10–29','30–99','100+'].includes(stats.sampleBand) ||
+            !Number.isInteger(stats.roundedMeanFirstAccuracy) ||
+            stats.roundedMeanFirstAccuracy < 0 || stats.roundedMeanFirstAccuracy > 100 ||
+            stats.roundedMeanFirstAccuracy % 10 !== 0 || !stats.experimental) return;
+        const yourPct = Math.round(100 * personalFirstCorrect / questionCount);
+        node.textContent = `Your first-choice accuracy: ${yourPct}%. Recorded completed quiz runs (${stats.sampleBand} events, not unique people, possibly including this attempt): around ${stats.roundedMeanFirstAccuracy}% on average. ${stats.sampleBand === '10–29' ? 'Very small, provisional sample; comparisons can change substantially. ' : ''}This is not a learning-gain or percentile ranking.`;
+      }).catch(() => {});
     },
   };
 }

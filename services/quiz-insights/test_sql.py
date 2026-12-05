@@ -33,6 +33,19 @@ class QuizSQLTest(unittest.TestCase):
         rows=self.db.execute('SELECT day_utc FROM quiz_counts ORDER BY day_utc').fetchall()
         self.assertEqual(rows,[('2026-12-05',)])
 
+    def test_page_completion_counter_upsert_and_90_day_deletion(self):
+        import re
+        insert=re.search(r'`(INSERT INTO quiz_page_counts\s+.*?DO UPDATE SET event_count=event_count\+1)`', SOURCE,re.S)
+        summary=re.search(r'`(SELECT\s+SUM\(event_count\) AS runs,.*?FROM quiz_page_counts\s+WHERE page_path=\? AND bank_version=\? AND day_utc>=\?)`',SOURCE,re.S)
+        assert insert and summary
+        row=('2026-12-05','/moon/phases/','p-0000000000000001',2,3)
+        self.db.execute(insert.group(1),row)
+        self.db.execute(insert.group(1),row)
+        counts=self.db.execute(summary.group(1),('/moon/phases/','p-0000000000000001','2026-11-01')).fetchone()
+        self.assertEqual(counts,(2,4))
+        self.db.execute('DELETE FROM quiz_page_counts WHERE day_utc < ?',('2026-12-06',))
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM quiz_page_counts').fetchone(),(0,))
+
     def test_disallowed_negative_count(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO quiz_counts VALUES('2026-12-05','/moon/phases/','q','first',1,0,-1,-1)")

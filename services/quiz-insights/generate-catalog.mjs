@@ -5,6 +5,8 @@ import {readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {resolve, relative} from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {TextEncoder} from 'node:util';
+import { QUIZ_SUPPLEMENTS } from '../../assets/js/quiz-supplements.js';
+import {quizPageVersion} from '../../assets/js/quiz-insights.js';
 const root=resolve(import.meta.dirname,'../..');
 const pages=resolve(root,'pages');
 const encoder=new TextEncoder();
@@ -30,30 +32,37 @@ function extract(source, marker){
   if(pos<0)throw Error('no quiz bank marker '+marker);
   return runInNewContext(scanArray(source,source.indexOf('[',pos+marker.length)),Object.create(null),{timeout:1000});
 }
-function id(item,index){
-  const data=encoder.encode(JSON.stringify([item.q,item.options.map(o=>o.label)]));
+function hash64(data) {
+  const bytes=encoder.encode(JSON.stringify(data));
   let h=0xcbf29ce484222325n;
-  for(const c of data)h=BigInt.asUintN(64,(h^BigInt(c))*0x100000001b3n);
-  return `${index}-${h.toString(16).padStart(16,'0')}`;
+  for(const c of bytes)h=BigInt.asUintN(64,(h^BigInt(c))*0x100000001b3n);
+  return h.toString(16).padStart(16,'0');
 }
-const catalog={schemaVersion:1,questions:{}};
+function id(item,index){ return `${index}-${hash64([item.q,item.options.map(o=>o.label)])}`; }
+const catalog={schemaVersion:2,questions:{},pageVersions:{}};
 const all=walk(pages).map(f=>JSON.parse(readFileSync(f,'utf8')))
   .filter(meta=>readFileSync(resolve(pages,meta.path==='/'?'index/content.html':meta.path.slice(1)+'content.html'),'utf8').includes('id="quizOptions"'));
 for(const meta of all){
  const sourcePath=meta.path==='/'?'assets/js/planet-data.js':meta.script.slice(1).split('?')[0];
  const source=readFileSync(resolve(root,sourcePath),'utf8');
  const marker=meta.path==='/'?'export const QUIZ_BANK = ':source.includes('initQuiz([')?'initQuiz(':'const QUIZ_BANK = ';
- const bank=extract(source,marker);
- if(!Array.isArray(bank)||bank.length===0||bank.length>16)throw Error(`${sourcePath}: bad bank`);
+ const original=extract(source,marker);
+ const supplement=QUIZ_SUPPLEMENTS[meta.path];
+ if(!Array.isArray(original)||!Array.isArray(supplement))throw Error(`${sourcePath}: missing bank or supplement`);
+ const bank=[...original,...supplement];
+ if(bank.length!==6)throw Error(`${sourcePath}: expected six reviewed items, found ${bank.length}`);
  const items={};
  bank.forEach((item,i)=>{
    if(typeof item.q!=='string'||!Array.isArray(item.options)||item.options.length<2||item.options.length>4||
        item.options.filter(o=>o.correct===true).length!==1||
-       item.options.some(o=>typeof o.label!=='string'))throw Error(`${sourcePath}: invalid item ${i}`);
+       item.options.some(o=>typeof o.label!=='string')||
+       typeof item.right!=='string'||typeof item.wrong!=='string')throw Error(`${sourcePath}: invalid item ${i}`);
    const key=id(item,i);
    items[key]={correctIndex:item.options.findIndex(o=>o.correct===true),optionCount:item.options.length};
  });
  catalog.questions[meta.path]=items;
+ catalog.pageVersions[meta.path]=`p-${hash64(Object.keys(items))}`;
+ if (catalog.pageVersions[meta.path] !== quizPageVersion(bank))throw Error(`${meta.path}: frontend/backend bank version mismatch`);
 }
 const text=JSON.stringify(catalog,null,2)+'\n';
 const path=resolve(import.meta.dirname,'question-catalog.json');

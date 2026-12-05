@@ -18,7 +18,7 @@ assert len(learning-{'/'})==27
 catalog=json.loads((ROOT/'services/quiz-insights/question-catalog.json').read_text())['questions']
 allowed=set(json.loads((ROOT/'services/quiz-insights/allowed-paths.json').read_text()))
 assert set(catalog)==allowed==learning,(allowed-learning,learning-allowed)
-assert len([i for items in catalog.values() for i in items])==58
+assert len([i for items in catalog.values() for i in items])==168
 
 new={
  '/learn/not-to-scale/':'not-to-scale.js',
@@ -33,14 +33,14 @@ for path in sorted(learning):
     assert content.count('id="quizOptions"')==1,path
     assert content.count('id="quizFeedback"')==1,path
     assert content.count('id="quizRetry"')==1,path
-    assert len(catalog[path])>0,path
+    assert len(catalog[path])==6,path
     if path in new:
         assert content.count('id="knowledge-check"')==1,path
         assert details['script']=='/assets/js/'+new[path]
         javascript=(ROOT/'assets/js'/new[path]).read_text()
         assert javascript.count("from './quiz-widget.js'")==1,path
         assert javascript.count('initQuiz([')==1,path
-        assert len(catalog[path])==2,path
+        assert len(catalog[path])==6,path
 
 for path in ADMIN:
     src,_=meta[path]

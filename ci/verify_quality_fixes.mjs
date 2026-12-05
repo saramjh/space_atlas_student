@@ -32,6 +32,8 @@ class FakeElement {
   append(element) { this.children.push(element); }
   appendChild(element) { this.children.push(element); }
   after() {} // insertion is owned by the surrounding lesson container
+  before() {}
+  scrollIntoView() {}
   querySelector(selector) {
     if (selector === 'a.search-item' && this.innerHTML.includes('class="search-item"'))
       return {href:'/space_atlas_student/moon/phases/'};
@@ -129,14 +131,17 @@ function testVisibilityLoop() {
 }
 function testQuizAnnouncements(){
  const src=readFileSync('assets/js/quiz-widget.js','utf8')
-   .replace(/^import .*quiz-insights\.js.*$/gm,'')
+   .replace(/^import .*$/gm,'')
    .replaceAll('export function','function');
  const ids = new Map();
  const get=id=>{if(!ids.has(id))ids.set(id,new FakeElement(id));return ids.get(id);};
  const doc={querySelector:get,createElement:()=>new FakeElement()};
  // Test the actual shared code, not markup from one particular lesson.
  get('#quizOptions').parentElement={querySelector:()=>null};
- const cx={document:doc,quizInsights:()=>({first(){},outcome(){},summary(){}})};
+ const cx={document:doc,window:{location:{pathname:'/moon/phases/'}},
+  QUIZ_SUPPLEMENTS:{},
+  pageQuizInsights:()=>({complete(){},summary(){}}),
+  quizInsights:()=>({first(){},outcome(){},summary(){}})};
  runInNewContext(src+';this.initQuiz=initQuiz;',cx);
  cx.initQuiz([{q:'Test?',options:[{label:'Yes',correct:true}],right:'Correct',wrong:'Incorrect'}]);
  const feedback=get('#quizFeedback');

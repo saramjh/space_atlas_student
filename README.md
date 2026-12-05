@@ -31,6 +31,13 @@ The site contains **27 astronomy learning pages and one public updates page**.
 The latter is a CollectionPage, not another astronomy topic; topic search
 and its count remain focused on the 27 lessons.
 
+All 27 astronomy lessons and the homepage include six-question concept checks.
+The browser-only results show first-choice accuracy and a question-by-question
+review; optional anonymous aggregate comparisons remain **disabled** until the
+separate child-privacy and abuse-mitigation gates have been approved. See
+[`services/quiz-insights/README.md`](services/quiz-insights/README.md) for the
+versioned item catalog, optional D1 counters, sample-size limits and controls.
+
 ## Structure
 
 ```text

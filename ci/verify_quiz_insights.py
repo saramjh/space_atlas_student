@@ -24,7 +24,9 @@ assert 'COLLECTION_ENABLED' in (ROOT/'services/quiz-insights/worker.mjs').read_t
 subprocess.run(['node','services/quiz-insights/generate-catalog.mjs','--check'],cwd=ROOT,check=True)
 manifest=json.loads((ROOT/'services/quiz-insights/question-catalog.json').read_text())
 assert sorted(manifest['questions'])==paths
-assert len([q for row in manifest['questions'].values() for q in row])==58
+assert manifest['schemaVersion']==2 and set(manifest['pageVersions'])==set(paths)
+assert all(len(items)==6 for items in manifest['questions'].values())
+assert len([q for row in manifest['questions'].values() for q in row])==168
 assert sorted({info['optionCount'] for row in manifest['questions'].values() for info in row.values()})==[2,4]
 from pathlib import Path
 conf=(ROOT/'services/quiz-insights/wrangler.jsonc').read_text()

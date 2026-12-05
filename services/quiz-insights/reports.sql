@@ -34,3 +34,14 @@ SELECT day_utc,
        SUM(CASE WHEN event_kind='outcome' THEN event_count ELSE 0 END) AS outcome_events
 FROM quiz_counts
 GROUP BY day_utc ORDER BY day_utc DESC;
+
+-- 5. Completed quiz RUNS per page and version. A run is not an independent
+-- student. Do not publish small per-score cells or infer psychometric validity.
+SELECT page_path, bank_version,
+       SUM(event_count) AS completed_run_events,
+       SUM(first_correct * event_count) AS first_choice_correct_events,
+       SUM(question_count * event_count) AS question_events_in_completed_runs
+FROM quiz_page_counts
+WHERE day_utc >= date('now','-90 days')
+GROUP BY page_path, bank_version
+ORDER BY page_path, bank_version;
