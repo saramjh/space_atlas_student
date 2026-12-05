@@ -64,7 +64,19 @@ def check_lesson(lesson, filename):
 def main():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert OLD not in readme, "README retains legacy GitHub Pages links"
-    assert readme.count(NEW) == 6, "Expected exactly 6 canonical README links"
+    # Verify the original navigation/teacher anchors by link identity rather
+    # than counting every spaceatlasedu.org URL. README visuals legitimately
+    # add linked screenshots and captions to the same canonical domain.
+    required_readme_anchors = (
+        f"[Explore Space Atlas]({NEW})",
+        f"[What's New]({NEW}updates/)",
+        f"[Classroom learning]({NEW}moon/phases/)",
+        f"[Update notes for educators]({NEW}updates/#for-educators)",
+        f"[Technical history]({NEW}updates/#for-builders)",
+        f"[What's New page]({NEW}updates/)",
+    )
+    for link in required_readme_anchors:
+        assert readme.count(link) == 1, ("README required canonical link missing/duplicated", link)
     for anchor in ("#for-educators", "#for-builders"):
         assert (NEW + "updates/" + anchor) in readme, "README lost anchor " + anchor
     for lesson in LESSONS:
@@ -72,7 +84,7 @@ def main():
         generated = ROOT / "public" / lesson / "index.html"
         assert generated.is_file(), f"Build output missing: {generated}"
         check_lesson(lesson, generated)
-    print("CANONICAL_SHARE_RELEASE_READY", "3 source + 3 built static anchors; README 6 links; child-privacy gate separate")
+    print("CANONICAL_SHARE_RELEASE_READY", "3 source + 3 built static anchors; README 6 original canonical audience/update links; child-privacy gate separate")
 
 
 if __name__ == "__main__":
