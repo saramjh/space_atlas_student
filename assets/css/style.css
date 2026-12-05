@@ -1973,6 +1973,21 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .ed138-presets button[aria-pressed=true]{background:#1c4458;color:#fff;border-color:#1c4458}
 .ed138-presets button:focus-visible{outline:3px solid #a75a36;outline-offset:3px}
 .ed138-readout{font:14px/1.6 var(--font-reading);min-height:55px;color:#354f5d;border-left:3px solid #b16a3f;padding:4px 0 4px 13px;margin:0}
+/* One evidence table under the existing albedo control; use shared reference-table roles. */
+.ed138-study-comparison{min-width:0;margin-top:var(--ui-space-4);display:grid;gap:var(--ui-space-3)}
+.ed138-study-comparison h3{margin:0;font:600 clamp(20px,2.5vw,26px)/1.25 var(--font-display);color:var(--ink)}
+.ed138-study-comparison p{margin:0;max-width:82ch}
+.ed138-study-comparison a[href="#ed138Albedo"]{display:inline-block;text-underline-offset:.15em;scroll-margin-top:var(--ui-space-8)}
+.ed138-study-table{min-width:0;table-layout:fixed}
+.ed138-study-table caption{text-align:left;color:var(--muted);font-size:var(--type-learning-context);padding-bottom:var(--ui-space-2)}
+.ed138-study-table th,.ed138-study-table td{padding:var(--ui-space-3) var(--ui-space-2);overflow-wrap:anywhere}
+.ed138-study-table thead th:first-child{width:48%}
+.ed138-study-table thead th{font:600 var(--type-learning-control)/1.35 var(--font-reading);text-transform:none;letter-spacing:0}
+#ed138Albedo{scroll-margin-top:calc(var(--ui-header-mobile-height) + var(--ui-touch-size) + var(--ui-space-6))}
+.ed138-study-table tbody th{font:600 var(--type-learning-reference)/1.4 var(--font-reading);letter-spacing:0;text-transform:none;color:var(--ink)}
+.ed138-study-table tbody th span{display:block;font-weight:400;font-size:var(--type-learning-context);color:var(--muted)}
+.ed138-study-table td,.ed138-study-table th:not(:first-child){text-align:right}
+.ed138-study-table td{font-family:var(--font-data)}
 .ed138-criteria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #aab1b2;border-bottom:1px solid #aab1b2}
 .ed138-criteria>div{padding:21px 19px;border-right:1px solid #aab1b2;min-width:0}
 .ed138-criteria>div:nth-child(even){border-right:0}

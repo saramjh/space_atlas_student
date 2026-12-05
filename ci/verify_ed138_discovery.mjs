@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
-import {inferredDiameterKm, ed138SizeForPercent, ED138_HV} from '../assets/js/ed138-dwarf-planet.js';
+import {inferredDiameterKm, ed138SizeForPercent, ED138_HV, ED138_STUDY_MAGNITUDES, studyDiameterKm} from '../assets/js/ed138-dwarf-planet.js';
 const read=p=>readFileSync(p,'utf8');
 const route='/solar-system/2026-ed138-dwarf-planet-candidate/';
 const p='public'+route+'index.html';
@@ -14,6 +14,22 @@ near(inferredDiameterKm(.04),1530,1);
 assert.equal(Math.round(inferredDiameterKm(.10)),967);
 assert.match(html,/selected estimate defaults to 967 km/);
 assert.match(html,/3\.154 ± 0\.035/);
+assert.deepEqual(ED138_STUDY_MAGNITUDES,{holman:3.19,murtagh:3.11,mroz:3.154});
+for (const [id,expected] of Object.entries({holman:[1529,967,612],murtagh:[1587,1004,635],mroz:[1555,983,622]})) {
+ assert.deepEqual([4,10,25].map(p=>Math.round(studyDiameterKm(id,p))),expected);
+ near(studyDiameterKm(id,4)/studyDiameterKm(id,25),2.5,1e-10);
+ assert.match(html,new RegExp(`data-ed138-study="${id}">${expected[1].toLocaleString('en-US')}`));
+}
+near(100*(studyDiameterKm('murtagh',10)/studyDiameterKm('holman',10)-1),3.75284,.00001);
+assert.throws(()=>studyDiameterKm('unknown',10),RangeError);
+assert.throws(()=>studyDiameterKm('holman',0),RangeError);
+assert.match(html,/id="ed138StudyAlbedo">10%/);
+assert.match(html,/three central magnitudes differ by about 3\.8%/);
+assert.match(html,/not measured diameters or statistical confidence intervals/);
+assert.match(html,/table shows the default 10% albedo scenario/);
+assert.match(html,/https:\/\/arxiv\.org\/abs\/2611\.02371/);
+assert.match(html,/https:\/\/arxiv\.org\/abs\/2611\.15959/);
+
 near(inferredDiameterKm(.25)*Math.sqrt(.25/.04),inferredDiameterKm(.04),.00001);
 assert.ok(ed138SizeForPercent(4)>ed138SizeForPercent(10)&&ed138SizeForPercent(10)>ed138SizeForPercent(25));
 for(const x of [0,-1,NaN,1.01,Infinity])assert.throws(()=>inferredDiameterKm(x),RangeError);
@@ -46,7 +62,7 @@ assert.ok(img.size>20000&&img.size<650000,'source image should be real reasonabl
 const nav=read('templates/nav.html'),home=read('pages/index/content.html');
 assert.match(nav,/2026-ed138-dwarf-planet-candidate/);assert.match(home,/2026-ed138-dwarf-planet-candidate/);
 for(const page of ['pages/solar-system/pluto-dwarf-planet/content.html','pages/solar-system/astronomical-unit/content.html','pages/sources/space-resources-for-students/content.html'])assert.match(read(page),/2026-ed138-dwarf-planet-candidate/);
-for(const back of ['solar-system/pluto-dwarf-planet','solar-system/astronomical-unit','sources/space-resources-for-students','solar-system/distance-scale'])assert.ok(html.includes('/'+back+'/'),'bidirectional learning link '+back);
+for(const back of ['solar-system/pluto-dwarf-planet','solar-system/astronomical-unit','sources/space-resources-for-students','solar-system/distance-scale','learn/read-space-images','solar-system/planet-size-comparison'])assert.ok(html.includes('/'+back+'/'),'contextual learning link '+back);
 const sitemap=read('public/sitemap.xml');
 assert.match(sitemap,/2026-ed138-dwarf-planet-candidate/);
 assert.equal((sitemap.match(/<url>/g)||[]).length,31);

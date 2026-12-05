@@ -10,7 +10,7 @@
 
 <section class="section ed138-observations">
  <div class="wrap">
-  <div class="section-head"><div class="section-id">01 · The evidence</div><div><h2>A moving point of light, not a surface photograph.</h2><p>Rubin tracked the object's movement against a crowded field of Milky Way stars. We have repeated observations of its position and brightness, not a close-up picture of its surface.</p></div></div>
+  <div class="section-head"><div class="section-id">01 · The evidence</div><div><h2>A moving point of light, not a surface photograph.</h2><p>Rubin tracked the object's movement against a crowded field of Milky Way stars. We have repeated observations of its position and brightness, not a close-up picture of its surface. Learn to <a href="{{BASE}}/learn/read-space-images/">distinguish telescope observations from scientific models</a>.</p></div></div>
   <figure class="ed138-source-figure">
     <img src="{{BASE}}/assets/images/ed138-rubin-observation.jpg" alt="Rubin Observatory's original composite of 2026 ED138 detections among background stars, showing real telescope-image evidence rather than a rendered planet surface" width="1280" height="646" loading="eager" decoding="async"/>
     <figcaption><strong>Actual Rubin Observatory discovery-image mosaic.</strong> Observed March–July 2026; image processing and individual detection frames are explained by the <a href="https://rubinobservatory.org/gallery/collections/news-images/noirlab2626f" target="_blank" rel="noopener noreferrer">official image record</a>. Credit: NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA. Reproduced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>; image unaltered apart from source-provider resolution selection. <strong>This is not a surface photograph.</strong></figcaption>
@@ -69,6 +69,21 @@
    </div>
      <p id="ed138AlbedoHelp" class="ed138-readout" role="status">At 10% reflectivity, an object with H<sub>V</sub> = 3.19 would be about 967 km wide. A darker surface requires a larger body to reflect the same amount of light.</p>
    <p class="scale-caption">Formula: diameter (km) ≈ 1,329 × 10<sup>−H/5</sup> ÷ √(geometric albedo), with H<sub>V</sub> = 3.19. The highlighted range assumes 4–25% reflectivity, not a measured probability distribution. The comparison uses Pluto's approximate 2,377 km diameter. This diagram encodes <strong>diameter only</strong>; color, shape, surface and orbit are not inferred. Sources: <a href="https://arxiv.org/abs/2610.38693" target="_blank" rel="noopener noreferrer">discovery paper</a>, <a href="https://science.nasa.gov/dwarf-planets/pluto/facts/" target="_blank" rel="noopener noreferrer">NASA Pluto facts</a>.</p>
+   <section class="ed138-study-comparison" aria-labelledby="ed138StudyHeading">
+    <h3 id="ed138StudyHeading">2026 ED138 size estimates compared</h3>
+    <p>Which changes the inferred size more: the brightness estimate or the unknown surface reflectivity? <a href="#ed138Albedo">Change the assumed albedo</a> to compare three reported V-band magnitude estimates.</p>
+    <table class="ref-table ed138-study-table" aria-describedby="ed138StudyNote">
+     <caption>Calculated diameters at <span id="ed138StudyAlbedo">10%</span> assumed geometric albedo</caption>
+     <thead><tr><th scope="col">Study</th><th scope="col">H<sub>V</sub> (mag)</th><th scope="col">Diameter (km)</th></tr></thead>
+     <tbody>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2610.38693">Holman et al.</a><span>Rubin discovery</span></th><td>3.19</td><td data-ed138-study="holman">967</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2611.02371">Murtagh et al.</a><span>Archival analysis</span></th><td>3.11</td><td data-ed138-study="murtagh">1,004</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2611.15959">Mróz et al.</a><span>OGLE V-band fit</span></th><td>3.154</td><td data-ed138-study="mroz">983</td></tr>
+     </tbody>
+    </table>
+    <p id="ed138StudyNote" class="scale-caption"><strong>Compare the effects:</strong> changing assumed albedo from 25% to 4% multiplies every estimated diameter by 2.5. At any fixed albedo, the largest and smallest estimates from these three central magnitudes differ by about 3.8%. These calculations use the central values, not measured diameters or statistical confidence intervals. OGLE's <a href="https://arxiv.org/abs/2611.15959">phase-curve fit (section 4)</a> compares all three magnitudes and their uncertainties. The 4–25% range is a chosen scenario, not a physical bound on ED138's albedo. To practice diameter ratios with measured reference sizes, use the <a href="{{BASE}}/solar-system/planet-size-comparison/">planet size comparison</a>.</p>
+    <noscript><p>The table shows the default 10% albedo scenario. The original discovery estimate above remains readable without JavaScript.</p></noscript>
+   </section>
   </div>
  </div>
 </section>
