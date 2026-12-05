@@ -31,12 +31,42 @@ The site contains **27 astronomy learning pages and one public updates page**.
 The latter is a CollectionPage, not another astronomy topic; topic search
 and its count remain focused on the 27 lessons.
 
-All 27 astronomy lessons and the homepage include six-question concept checks.
-The browser-only results show first-choice accuracy and a question-by-question
-review; optional anonymous aggregate comparisons remain **disabled** until the
-separate child-privacy and abuse-mitigation gates have been approved. See
-[`services/quiz-insights/README.md`](services/quiz-insights/README.md) for the
-versioned item catalog, optional D1 counters, sample-size limits and controls.
+## Quizzes and privacy-gated learning insights
+
+All **27 astronomy lessons plus the homepage** include six-question concept
+checks (**168 authored items**). Visitors immediately receive private, on-page
+first-choice accuracy and a question-by-question review. Choices are shuffled
+for practice while their canonical IDs remain stable for any future aggregate
+statistics. This local feedback needs no account, quiz tracking cookie or
+persistent learner profile.
+
+The optional first-party quiz analytics backend is implemented but **real
+response collection remains OFF**. The standalone Cloudflare Worker has no
+public HTTP route (`workers_dev=false`, `COLLECTION_ENABLED=false`), and the
+published GitHub Pages site does not include a quiz collector endpoint. The
+backend and D1 aggregates have been tested with **synthetic local data only**;
+no real quiz community averages or educational-achievement findings exist yet.
+
+The future abuse-control design uses a **short-lived, keyed HMAC of the
+Cloudflare-provided connecting IP** for an eight-completed-runs-per-shared-IP,
+per-page/bank/day cap, without storing raw IPs in our quiz database. A
+provisional page-level comparison requires **both 10 completed run events and
+10 network-day observations**, and rounds the mean to 10 percentage points.
+Neither an IP nor a network-day observation identifies a unique student;
+schools sharing an IP can exceed the cap. HMAC pseudonyms also remain personal
+data for privacy purposes. Public per-question option distributions require
+at least 100 first-response events and small-cell suppression.
+
+**Collection activation is pending** the US/UK child-privacy assessment,
+existing GA4/AdSense treatment, Cloudflare data-handling and real remote
+retention verification, classroom fairness/abuse safeguards, and an expressly
+authorized launch decision. Technical implementation is not evidence of
+COPPA/UK GDPR compliance or learning gains.
+
+Detailed sources and test contracts:
+[`quiz-insights backend README`](services/quiz-insights/README.md),
+[`IP/network guard`](docs/QUIZ_IP_NETWORK_GUARD_20261205.md), and
+[`children's privacy launch gate`](docs/QUIZ_CHILD_PRIVACY_LAUNCH_GATE_20261205.md).
 
 ## Structure
 
