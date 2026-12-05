@@ -24,6 +24,15 @@ class QuizSQLTest(unittest.TestCase):
         self.assertIn(('outcome',-1,2,1,1),out)
         old=self.db.execute(SELECT.group(1),('/moon/phases/','0-0123456789abcdef','2026-12-06')).fetchall()
         self.assertEqual(old,[])
+    def test_retention_sql_removes_only_expired_days(self):
+        day=('2000-01-01','/moon/phases/','0-0123456789abcdef','first',1,0,-1)
+        current=('2026-12-05','/moon/phases/','0-0123456789abcdef','first',1,0,-1)
+        self.db.execute(INSERT.group(1),day)
+        self.db.execute(INSERT.group(1),current)
+        self.db.execute('DELETE FROM quiz_counts WHERE day_utc < ?',('2026-09-07',))
+        rows=self.db.execute('SELECT day_utc FROM quiz_counts ORDER BY day_utc').fetchall()
+        self.assertEqual(rows,[('2026-12-05',)])
+
     def test_disallowed_negative_count(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO quiz_counts VALUES('2026-12-05','/moon/phases/','q','first',1,0,-1,-1)")

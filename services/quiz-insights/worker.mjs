@@ -1,7 +1,9 @@
 // Cloudflare Worker/D1 anonymous aggregate-only endpoint. Not enabled without
 // privacy review, D1 provisioning and an explicit opt-in deploy gate.
 import allowedPaths from './allowed-paths.json' with { type: 'json' };
+import questionCatalog from './question-catalog.json' with { type: 'json' };
 const ALLOWED = new Set(allowedPaths);
+if (questionCatalog.schemaVersion !== 1) throw new Error('Missing audited question catalog');
 const ORIGIN = 'https://spaceatlasedu.org';
 const allowedQuestion = /^\d{1,2}-[0-9a-f]{16}$/;
 const DAY = 24 * 60 * 60 * 1000;
@@ -16,17 +18,29 @@ function reply(obj, status = 200, origin = null) {
 }
 
 function validPath(path) { return typeof path === 'string' && ALLOWED.has(path); }
-function validQuestion(question) { return typeof question === 'string' && allowedQuestion.test(question); }
+function validQuestion(path, question) {
+  return typeof question === 'string' && allowedQuestion.test(question) &&
+         Object.hasOwn(questionCatalog.questions[path] || {}, question);
+}
+function itemSpec(path, question) { return questionCatalog.questions[path]?.[question]; }
+function smallCell(counts, minimum = 5) { return counts.some(n => n > 0 && n < minimum); }
+function pruneCutoff(now) {
+  const day = new Date(now);
+  if (Number.isNaN(day.valueOf())) throw new Error('Invalid retention clock');
+  // Keep UTC today and 89 prior UTC days: 90 days of counters total.
+  return new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate()) - 89*DAY).toISOString().slice(0,10);
+}
 function validBody(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return false;
-  if (!validPath(body.path) || !validQuestion(body.question)) return false;
+  if (!validPath(body.path) || !validQuestion(body.path,body.question)) return false;
+  const spec=itemSpec(body.path,body.question);
   if (body.event === 'first') {
     return Object.keys(body).sort().join(',') === 'choice,event,path,question'
-      && Number.isInteger(body.choice) && body.choice >= 0 && body.choice <= 3;
+      && Number.isInteger(body.choice) && body.choice >= 0 && body.choice < spec.optionCount;
   }
   if (body.event === 'outcome') {
     return Object.keys(body).sort().join(',') === 'attempts,event,path,question,solved'
-      && Number.isInteger(body.attempts) && body.attempts >= 1 && body.attempts <= 4
+      && Number.isInteger(body.attempts) && body.attempts >= 1 && body.attempts <= spec.optionCount
       && typeof body.solved === 'boolean';
   }
   return false;
@@ -55,6 +69,15 @@ export default {
       let event;
       try { event = JSON.parse(text); } catch { return reply({error:'malformed'},400,origin); }
       if (!validBody(event)) return reply({error:'schema'},400,origin);
+      // An ephemeral per-IP rate limit is maintained by Cloudflare, not in D1.
+      // Origin headers are spoofable, so enforce a platform-side throttle.
+      const ip=request.headers.get('CF-Connecting-IP');
+      if (!ip || ip.length > 48 || !env.EVENT_RATE_LIMIT?.limit)
+        return reply({error:'rate_limit_unavailable'},503,origin);
+      let permitted;
+      try { ({success:permitted}=await env.EVENT_RATE_LIMIT.limit({key:ip})); }
+      catch { return reply({error:'rate_limit_unavailable'},503,origin); }
+      if (!permitted) return reply({error:'rate_limited'},429,origin);
       const now = new Date();
       const day = now.toISOString().slice(0,10);
       const eventChoice = event.event === 'first' ? event.choice : -1;
@@ -74,32 +97,41 @@ export default {
     if (url.pathname === '/v1/quiz/summary' && request.method === 'GET') {
       const path = url.searchParams.get('path');
       const question = url.searchParams.get('question');
-      if (!validPath(path) || !validQuestion(question)) return reply({error:'invalid_query'},400,origin);
-      const since = new Date(Date.now()-MAX_AGE_DAYS*DAY).toISOString().slice(0,10);
+      if (!validPath(path) || !validQuestion(path,question)) return reply({error:'invalid_query'},400,origin);
+      const since = pruneCutoff(Date.now());
+      const optionCount=itemSpec(path,question).optionCount;
       try {
         const response = await env.QUIZ_DB.prepare(`SELECT event_kind, choice_index, attempts, solved, SUM(event_count) AS total
           FROM quiz_counts WHERE page_path=? AND question_id=? AND day_utc>=?
           GROUP BY event_kind, choice_index, attempts, solved`)
           .bind(path,question,since).all();
         const rows = response.results || [];
-        const firstChoice = [0,0,0,0];
-        const solved = [0,0,0,0];
+        const firstChoice = Array(optionCount).fill(0);
+        const solved = Array(optionCount).fill(0);
         let skipped = 0;
         for (const row of rows) {
           const n = row.total;
           if (!Number.isSafeInteger(n) || n < 0) continue;
           if (row.event_kind === 'first' && row.choice_index >=0 && row.choice_index <=3) firstChoice[row.choice_index]+=n;
-          if (row.event_kind === 'outcome' && row.solved === 1 && row.attempts >=1 && row.attempts<=4) solved[row.attempts-1]+=n;
+          if (row.event_kind === 'outcome' && row.solved === 1 && row.attempts >=1 && row.attempts<=optionCount) solved[row.attempts-1]+=n;
           if (row.event_kind === 'outcome' && row.solved === 0) skipped+=n;
         }
         const firstAnswers = firstChoice.reduce((a,b)=>a+b,0);
-        if (firstAnswers < MIN_PUBLIC_FIRST) return reply({available:false,minimum:MIN_PUBLIC_FIRST},200,origin);
+        if (firstAnswers < MIN_PUBLIC_FIRST || smallCell(firstChoice)) return reply({available:false,minimum:MIN_PUBLIC_FIRST},200,origin);
         const outcomeCount = skipped+solved.reduce((a,b)=>a+b,0);
         return reply({available:true,firstAnswers,firstChoice,
-          outcomes:outcomeCount >= MIN_PUBLIC_FIRST ? {solved,skipped,completedEvents:outcomeCount} : null,
+          outcomes:outcomeCount >= MIN_PUBLIC_FIRST && !smallCell([...solved,skipped]) ? {solved,skipped,completedEvents:outcomeCount} : null,
           windowDays:MAX_AGE_DAYS,unit:'events_not_unique_users'},200,origin);
       } catch { return reply({error:'storage_unavailable'},503,origin); }
     }
     return reply({error:'not_found'},404,origin);
+  },
+  // Retention is actual deletion, not merely a 90-day read filter. The cron
+  // is inactive until a separately approved Worker deployment is configured.
+  async scheduled(controller, env) {
+    if (!env.QUIZ_DB) throw new Error('D1 unavailable for retention');
+    const cutoff=pruneCutoff(controller.scheduledTime || Date.now());
+    // Indexed day_utc permits bounded daily deletion without scanning all rows.
+    await env.QUIZ_DB.prepare('DELETE FROM quiz_counts WHERE day_utc < ?').bind(cutoff).run();
   },
 };

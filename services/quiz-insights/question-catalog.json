@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "questions": {
+    "/astronomy/electromagnetic-spectrum/": {
+      "0-11cc870476fe0d83": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "1-4cb4e5a4c174a791": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/black-holes/": {
+      "0-4084ec103719814b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-c4bb945fc49c03c9": {
+        "correctIndex": 1,
+        "optionCount": 2
+      }
+    },
+    "/earth/seasons/": {
+      "0-c4815ca1c1a510b9": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-a82a65763564fc16": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/exoplanets/transit-method/": {
+      "0-e461da4025b0530e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-6b6acb50689cf40b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/galaxies/milky-way/": {
+      "0-80dba95fa97c3893": {
+        "correctIndex": 1,
+        "optionCount": 2
+      },
+      "1-7a2d27f71054d392": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/galaxies/types/": {
+      "0-da8504a31b4639cd": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-b09e20740dfceb77": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/": {
+      "0-f5855647bfe0cec0": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "1-7232be279aebfbf4": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "2-85734c7fc25f01a8": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/learn/read-space-images/": {
+      "0-f80b29e5258656e2": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-7858528dcebf9520": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/moon/earth-moon-scale/": {
+      "0-9ff96b37cf3ae37e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-0dd27fe1d924ad74": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/moon/eclipses/": {
+      "0-2e3526837555844d": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-762ab5ab42b774b2": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/moon/phases/": {
+      "0-1b377b3c7a2f6024": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-cede18f5fb80b94c": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "2-5359cdef32bea91b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/moon/tidal-locking/": {
+      "0-556fe57fd5d966a7": {
+        "correctIndex": 1,
+        "optionCount": 2
+      },
+      "1-a517705aa9593854": {
+        "correctIndex": 0,
+        "optionCount": 4
+      }
+    },
+    "/moon/tides/": {
+      "0-3b46ca6e90bd93e3": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-b30ba0e2e67bac50": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/distance-scale/": {
+      "0-716070e18dc145fc": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-1532b96938123e1e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/gravity-and-orbits/": {
+      "0-cece00508eac29ce": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-c1fd47a5cd97c10d": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/gravity-comparison/": {
+      "0-bfe8479db2a66265": {
+        "correctIndex": 1,
+        "optionCount": 2
+      },
+      "1-e64945c7593db2d4": {
+        "correctIndex": 1,
+        "optionCount": 2
+      }
+    },
+    "/solar-system/orbital-periods/": {
+      "0-4f51811a73673705": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-e82886ae94cb1779": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/planet-size-comparison/": {
+      "0-37fbbd2319983d0e": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "1-2aedfbaa22510b0a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/planet-types/": {
+      "0-2c6e0d1ed0bb85b0": {
+        "correctIndex": 1,
+        "optionCount": 2
+      },
+      "1-e9fc83074e9c2128": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/pluto-dwarf-planet/": {
+      "0-edfc7326adb0ebbb": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "1-31f172b81e88a1c5": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/temperature-comparison/": {
+      "0-b0aee7a0d33f4c45": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-b6087d70e380c7f5": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/stars/life-cycle/": {
+      "0-f168d20c461200b3": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-7b885281cf84c05c": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/universe/light-year/": {
+      "0-803f64186c76e8ab": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-226d1f56878663eb": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    },
+    "/universe/scale/": {
+      "0-132518ac820d3679": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-58052885c065fc64": {
+        "correctIndex": 1,
+        "optionCount": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "spaceatlas-quiz-insights",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": {"enabled": false},
+  "triggers": {"crons": ["17 3 * * *"]},
+  "ratelimits": [{
+    "name": "EVENT_RATE_LIMIT",
+    "namespace_id": "17321173",
+    "simple": {"limit": 30, "period": 60}
+  }],
+  "vars": {"COLLECTION_ENABLED": "false"},
+  "d1_databases": [
+    {"binding":"QUIZ_DB", "database_name":"spaceatlas-quiz-insights", "database_id":"b97f3d1d-01fb-4435-ac57-f8a50f331395"}
+  ]
+}

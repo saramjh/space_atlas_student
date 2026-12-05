@@ -44,7 +44,7 @@ function createSummary(box, item, stats) {
     row.append(text, percent);
     box.append(row);
   });
-  if (stats.outcomes && Array.isArray(stats.outcomes.solved) && stats.outcomes.solved.length === 4) {
+  if (stats.outcomes && Array.isArray(stats.outcomes.solved) && stats.outcomes.solved.length === item.options.length) {
     const solved = stats.outcomes.solved.reduce((a, b) => a + b, 0);
     if (solved && stats.outcomes.solved.every(Number.isSafeInteger)) {
       const note2 = document.createElement('p');

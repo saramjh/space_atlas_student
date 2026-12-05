@@ -21,6 +21,21 @@ for page in (ROOT/'public').rglob('index.html'):
         actual.append(path)
 assert sorted(actual)==(paths if enabled else []),(enabled,actual)
 assert 'COLLECTION_ENABLED' in (ROOT/'services/quiz-insights/worker.mjs').read_text()
+subprocess.run(['node','services/quiz-insights/generate-catalog.mjs','--check'],cwd=ROOT,check=True)
+manifest=json.loads((ROOT/'services/quiz-insights/question-catalog.json').read_text())
+assert sorted(manifest['questions'])==paths
+assert len([q for row in manifest['questions'].values() for q in row])==50
+assert sorted({info['optionCount'] for row in manifest['questions'].values() for info in row.values()})==[2,4]
+from pathlib import Path
+conf=(ROOT/'services/quiz-insights/wrangler.jsonc').read_text()
+assert '"COLLECTION_ENABLED": "false"' in conf
+assert '"workers_dev": false' in conf
+assert '"observability": {"enabled": false}' in conf
+assert '"triggers": {"crons": ["17 3 * * *"]}' in conf
+assert '"name": "EVENT_RATE_LIMIT"' in conf
+assert '"binding":"QUIZ_DB"' in conf and 'REPLACE_WITH_OWN_DATABASE_ID' not in conf
+assert 'routes' not in conf and 'route"' not in conf
+assert 'question-catalog.json' in (ROOT/'services/quiz-insights/worker.mjs').read_text()
 
 def check_env(endpoint,approved,success):
     env=os.environ.copy();env['QUIZ_INSIGHTS_ENDPOINT']=endpoint;env['QUIZ_INSIGHTS_COLLECTION_APPROVED']=approved

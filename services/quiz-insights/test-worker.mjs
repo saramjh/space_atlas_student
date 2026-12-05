@@ -1,16 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.mjs';
+import catalog from './question-catalog.json' with { type:'json' };
 
 const ORIGIN='https://spaceatlasedu.org';
 const URL='https://insights.spaceatlasedu.org';
 const path='/moon/phases/';
-const question='0-0123456789abcdef';
+const question=Object.keys(catalog.questions[path])[0];
 class MemoryD1 {
   rows=new Map();
   prepare(sql) {
     return {bind: (...args) => ({
       run: async () => {
+        if(sql.includes('DELETE FROM quiz_counts')){
+          const cutoff=args[0];let deleted=0;
+          for(const key of this.rows.keys()){
+            if(JSON.parse(key)[0]<cutoff){this.rows.delete(key);deleted++;}
+          }
+          return {success:true,meta:{rows_written:deleted}};
+        }
         assert.match(sql,/INSERT INTO quiz_counts/);
         const key=JSON.stringify(args);
         this.rows.set(key,(this.rows.get(key)||0)+1);
@@ -30,9 +38,9 @@ class MemoryD1 {
     })};
   }
 }
-const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true'};
+const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true',EVENT_RATE_LIMIT:{limit:async()=>({success:true})}};
 function req(endpoint, {method='GET',json,origin=ORIGIN,headers={}}={}) {
-  const h=new Headers(headers);if(origin)h.set('Origin',origin);
+  const h=new Headers(headers);if(origin)h.set('Origin',origin);if(!h.has('CF-Connecting-IP'))h.set('CF-Connecting-IP','203.0.113.9');
   let body;
   if(json!==undefined){h.set('Content-Type','application/json');body=JSON.stringify(json);}
   return new Request(URL+endpoint,{method,headers:h,body});
@@ -45,7 +53,7 @@ const first=(choice=1)=>({event:'first',path,question,choice});
 const outcome=(attempts=2,solved=true)=>({event:'outcome',path,question,attempts,solved});
 
 test('deny collection unless enabled and exact site Origin',async()=>{
-  let r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:first()}),{QUIZ_DB:env.QUIZ_DB,COLLECTION_ENABLED:'false'});
+  let r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:first()}),{...env,COLLECTION_ENABLED:'false'});
   assert.equal(r.status,503);assert.equal(env.QUIZ_DB.rows.size,0);
   r=await post(first(),{origin:'https://evil.example'});
   assert.equal(r.status,403);assert.equal(env.QUIZ_DB.rows.size,0);
@@ -61,6 +69,13 @@ test('strict event schema refuses identifying fields, injected routes and invali
     {...outcome(),attempts:5}, {...outcome(),solved:'true'},
     {...outcome(),uid:'123'}, {...first(),timestamp:'2026-12-05'}];
   for(const body of bad){const r=await post(body);assert.equal(r.status,400,JSON.stringify(body));}
+  assert.equal(env.QUIZ_DB.rows.size,0);
+});
+
+test('malformed version and rate limiter failure are fail-closed',async()=>{
+  assert.equal((await post({...first(),question:'0-0123456789abcdef'})).status,400);
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:first()}),{...env,EVENT_RATE_LIMIT:undefined})).status,503);
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:first()}),{...env,EVENT_RATE_LIMIT:{limit:async()=>({success:false})}})).status,429);
   assert.equal(env.QUIZ_DB.rows.size,0);
 });
 
@@ -86,4 +101,38 @@ test('missing credentials, content type and malformed body denied',async()=>{
   const r=await worker.fetch(new Request(URL+'/v1/quiz/event',{method:'POST',headers:{Origin:ORIGIN,'Content-Type':'application/json'},body:'{' }),env);
   assert.equal(r.status,400);
   assert.equal((await worker.fetch(req('/v1/quiz/summary?path=evil&question=wrong'),env)).status,400);
+});
+
+test('two-choice item enforces legitimate option bounds and returns 2-cell summaries',async()=>{
+  const two='/black-holes/';
+  const binaryId=Object.keys(catalog.questions[two]).find(k=>catalog.questions[two][k].optionCount===2);
+  assert.ok(binaryId);
+  assert.equal((await post({event:'first',path:two,question:binaryId,choice:2})).status,400);
+  for(let i=0;i<100;i++){
+    assert.equal((await post({event:'first',path:two,question:binaryId,choice:i%2})).status,202);
+  }
+  const r=await worker.fetch(req(`/v1/quiz/summary?path=${encodeURIComponent(two)}&question=${binaryId}`),env);
+  const d=await r.json();
+  assert.equal(d.available,true);assert.deepEqual(d.firstChoice,[50,50]);
+  assert.equal(d.outcomes,null);
+});
+
+test('actual UTC daily retention removes only expired counter rows',async()=>{
+  const old=['2026-01-01',path,question,'first',0,0,-1];
+  const recent=['2026-12-04',path,question,'first',2,0,-1];
+  env.QUIZ_DB.rows.set(JSON.stringify(old),3);
+  env.QUIZ_DB.rows.set(JSON.stringify(recent),5);
+  await worker.scheduled({scheduledTime:Date.parse('2026-12-05T03:17:00Z')},env);
+  assert.equal(env.QUIZ_DB.rows.has(JSON.stringify(old)),false);
+  assert.equal(env.QUIZ_DB.rows.has(JSON.stringify(recent)),true);
+});
+
+test('very small nonzero first-option cell suppresses whole public summary',async()=>{
+  const three='/solar-system/temperature-comparison/';
+  const id=Object.keys(catalog.questions[three])[0];
+  for(let i=0;i<100;i++){
+    await post({event:'first',path:three,question:id,choice:i===0?1:0});
+  }
+  const r=await worker.fetch(req(`/v1/quiz/summary?path=${encodeURIComponent(three)}&question=${id}`),env);
+  assert.equal((await r.json()).available,false);
 });
