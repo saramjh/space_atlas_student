@@ -1,0 +1,105 @@
+// Cloudflare Worker/D1 anonymous aggregate-only endpoint. Not enabled without
+// privacy review, D1 provisioning and an explicit opt-in deploy gate.
+import allowedPaths from './allowed-paths.json' with { type: 'json' };
+const ALLOWED = new Set(allowedPaths);
+const ORIGIN = 'https://spaceatlasedu.org';
+const allowedQuestion = /^\d{1,2}-[0-9a-f]{16}$/;
+const DAY = 24 * 60 * 60 * 1000;
+const MAX_EVENT_BYTES = 512;
+const MIN_PUBLIC_FIRST = 100;
+const MAX_AGE_DAYS = 90;
+
+function reply(obj, status = 200, origin = null) {
+  const headers = {'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff', 'Referrer-Policy':'no-referrer'};
+  if (origin === ORIGIN) {headers['Access-Control-Allow-Origin']=ORIGIN;headers['Vary']='Origin';}
+  return new Response(JSON.stringify(obj), {status, headers});
+}
+
+function validPath(path) { return typeof path === 'string' && ALLOWED.has(path); }
+function validQuestion(question) { return typeof question === 'string' && allowedQuestion.test(question); }
+function validBody(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return false;
+  if (!validPath(body.path) || !validQuestion(body.question)) return false;
+  if (body.event === 'first') {
+    return Object.keys(body).sort().join(',') === 'choice,event,path,question'
+      && Number.isInteger(body.choice) && body.choice >= 0 && body.choice <= 3;
+  }
+  if (body.event === 'outcome') {
+    return Object.keys(body).sort().join(',') === 'attempts,event,path,question,solved'
+      && Number.isInteger(body.attempts) && body.attempts >= 1 && body.attempts <= 4
+      && typeof body.solved === 'boolean';
+  }
+  return false;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get('Origin');
+    if (request.method === 'OPTIONS') {
+      if (origin !== ORIGIN) return reply({error:'origin'},403);
+      return new Response(null, {status:204, headers:{
+        'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers':'Content-Type', 'Access-Control-Max-Age':'600', 'Vary':'Origin',
+      }});
+    }
+    if (origin !== ORIGIN) return reply({error:'origin'}, 403);
+    if (!env.QUIZ_DB) return reply({error:'not_configured'},503,origin);
+
+    if (url.pathname === '/v1/quiz/event' && request.method === 'POST') {
+      if (env.COLLECTION_ENABLED !== 'true') return reply({error:'disabled'},503,origin);
+      if (!request.headers.get('Content-Type')?.startsWith('application/json')) return reply({error:'content_type'},415,origin);
+      if (Number(request.headers.get('Content-Length')) > MAX_EVENT_BYTES) return reply({error:'oversize'},413,origin);
+      const text = await request.text();
+      if (new TextEncoder().encode(text).length > MAX_EVENT_BYTES) return reply({error:'oversize'},413,origin);
+      let event;
+      try { event = JSON.parse(text); } catch { return reply({error:'malformed'},400,origin); }
+      if (!validBody(event)) return reply({error:'schema'},400,origin);
+      const now = new Date();
+      const day = now.toISOString().slice(0,10);
+      const eventChoice = event.event === 'first' ? event.choice : -1;
+      const attempts = event.event === 'outcome' ? event.attempts : 0;
+      const solved = event.event === 'outcome' ? (event.solved ? 1 : 0) : -1;
+      try {
+        await env.QUIZ_DB.prepare(`INSERT INTO quiz_counts
+          (day_utc, page_path, question_id, event_kind, choice_index, attempts, solved, event_count)
+          VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+          ON CONFLICT(day_utc,page_path,question_id,event_kind,choice_index,attempts,solved)
+          DO UPDATE SET event_count=event_count+1`)
+          .bind(day,event.path,event.question,event.event,eventChoice,attempts,solved).run();
+      } catch { return reply({error:'storage_unavailable'},503,origin); }
+      // Never return a participant token and never retain IP, UA, referrer, cookies or timing below UTC day.
+      return reply({ok:true},202,origin);
+    }
+    if (url.pathname === '/v1/quiz/summary' && request.method === 'GET') {
+      const path = url.searchParams.get('path');
+      const question = url.searchParams.get('question');
+      if (!validPath(path) || !validQuestion(question)) return reply({error:'invalid_query'},400,origin);
+      const since = new Date(Date.now()-MAX_AGE_DAYS*DAY).toISOString().slice(0,10);
+      try {
+        const response = await env.QUIZ_DB.prepare(`SELECT event_kind, choice_index, attempts, solved, SUM(event_count) AS total
+          FROM quiz_counts WHERE page_path=? AND question_id=? AND day_utc>=?
+          GROUP BY event_kind, choice_index, attempts, solved`)
+          .bind(path,question,since).all();
+        const rows = response.results || [];
+        const firstChoice = [0,0,0,0];
+        const solved = [0,0,0,0];
+        let skipped = 0;
+        for (const row of rows) {
+          const n = row.total;
+          if (!Number.isSafeInteger(n) || n < 0) continue;
+          if (row.event_kind === 'first' && row.choice_index >=0 && row.choice_index <=3) firstChoice[row.choice_index]+=n;
+          if (row.event_kind === 'outcome' && row.solved === 1 && row.attempts >=1 && row.attempts<=4) solved[row.attempts-1]+=n;
+          if (row.event_kind === 'outcome' && row.solved === 0) skipped+=n;
+        }
+        const firstAnswers = firstChoice.reduce((a,b)=>a+b,0);
+        if (firstAnswers < MIN_PUBLIC_FIRST) return reply({available:false,minimum:MIN_PUBLIC_FIRST},200,origin);
+        const outcomeCount = skipped+solved.reduce((a,b)=>a+b,0);
+        return reply({available:true,firstAnswers,firstChoice,
+          outcomes:outcomeCount >= MIN_PUBLIC_FIRST ? {solved,skipped,completedEvents:outcomeCount} : null,
+          windowDays:MAX_AGE_DAYS,unit:'events_not_unique_users'},200,origin);
+      } catch { return reply({error:'storage_unavailable'},503,origin); }
+    }
+    return reply({error:'not_found'},404,origin);
+  },
+};

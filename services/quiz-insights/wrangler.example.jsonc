@@ -1,0 +1,10 @@
+{
+  "name": "spaceatlas-quiz-insights",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {"COLLECTION_ENABLED": "false"},
+  "d1_databases": [
+    {"binding":"QUIZ_DB", "database_name":"spaceatlas-quiz-insights", "database_id":"REPLACE_WITH_OWN_DATABASE_ID"}
+  ]
+}

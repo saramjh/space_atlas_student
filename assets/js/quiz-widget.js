@@ -1,55 +1,80 @@
-// Reusable misconception-check quiz + click/keyboard-toggle card widgets.
-// Used by every content page (not the home page, which predates this and
-// keeps its own copies in interactions.js/moon-phases.js).
+// Reusable misconceptions quiz. Answers now remain open for a genuine retry of
+// the SAME question. Aggregate telemetry is dormant until a verified endpoint
+// is explicitly configured in the build. Never treat retries as learning gain.
+import { quizInsights } from './quiz-insights.js';
 
-/**
- * @param {Array<{q:string, options:Array<{label:string, correct?:boolean}>, right:string, wrong:string}>} bank
- * @param {{question?:string, options?:string, feedback?:string, retry?:string}} [ids]
- */
+/** @param {Array<{q:string,options:Array<{label:string,correct?:boolean}>,right:string,wrong:string}>} bank */
 export function initQuiz(bank, ids = {}) {
   const questionEl = document.querySelector(ids.question || '#quizQuestion');
   const optionsEl = document.querySelector(ids.options || '#quizOptions');
   const feedbackEl = document.querySelector(ids.feedback || '#quizFeedback');
   const retryEl = document.querySelector(ids.retry || '#quizRetry');
-  if (!questionEl || !optionsEl || !feedbackEl || !retryEl) return;
+  if (!questionEl || !optionsEl || !feedbackEl || !retryEl || !Array.isArray(bank) || !bank.length) return;
 
-  // The shared quiz feedback must be announced without moving keyboard focus.
   feedbackEl.setAttribute('role', 'status');
   feedbackEl.setAttribute('aria-live', 'polite');
   feedbackEl.setAttribute('aria-atomic', 'true');
+  let statsEl = optionsEl.parentElement.querySelector('.quiz-community-insights');
+  if (!statsEl) {
+    statsEl = document.createElement('section');
+    statsEl.className = 'quiz-community-insights';
+    statsEl.setAttribute('aria-label', 'Aggregate quiz statistics');
+    statsEl.hidden = true;
+    retryEl.after(statsEl);
+  }
 
   let index = 0;
   function render() {
     const item = bank[index];
+    const telemetry = quizInsights(item, index, statsEl);
+    let attempts = 0;
+    let finished = false;
+    let first = true;
     questionEl.innerHTML = item.q;
+    optionsEl.replaceChildren();
     feedbackEl.style.display = 'none';
-    feedbackEl.innerHTML = '';
+    feedbackEl.replaceChildren();
     retryEl.hidden = true;
-    optionsEl.innerHTML = '';
-    item.options.forEach((opt) => {
-      const b = document.createElement('button');
-      b.textContent = opt.label;
-      b.dataset.correct = opt.correct ? '1' : '0';
-      b.onclick = () => {
-        optionsEl.querySelectorAll('button').forEach((bt) => {
-          bt.disabled = true;
-          if (bt.dataset.correct === '1') bt.classList.add('correct');
-        });
+    statsEl.hidden = true;
+    statsEl.replaceChildren();
+    const buttons = [];
+    const reveal = (solved) => {
+      finished = true;
+      buttons.forEach(bt => { bt.disabled = true; if (bt.dataset.correct === '1') bt.classList.add('correct'); });
+      feedbackEl.style.display = 'block';
+      feedbackEl.innerHTML = solved
+        ? `<span class="quiz-feedback-label correct">✓ Correct!</span> ${item.right}`
+        : `<span class="quiz-feedback-label wrong">Answer explained:</span> ${item.wrong}`;
+      retryEl.textContent = 'Try another question ↻';
+      retryEl.hidden = false;
+      telemetry.outcome(attempts, solved);
+      telemetry.summary();
+    };
+    item.options.forEach((opt, choice) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = opt.label;
+      button.dataset.correct = opt.correct ? '1' : '0';
+      button.onclick = () => {
+        if (finished || button.disabled) return;
+        attempts++;
+        if (first) { telemetry.first(choice); first = false; }
+        if (opt.correct) { reveal(true); return; }
+        button.disabled = true;
+        button.classList.add('wrong');
+        // Do not reveal the correct key yet: another selection must be a real try.
         feedbackEl.style.display = 'block';
-        if (opt.correct) {
-          feedbackEl.innerHTML = `<span class="quiz-feedback-label correct">✓ Correct!</span> ${item.right}`;
-        } else {
-          b.classList.add('wrong');
-          feedbackEl.innerHTML = `<span class="quiz-feedback-label wrong">Think further:</span> ${item.wrong}`;
-        }
+        feedbackEl.textContent = 'Not quite. Try another option, or reveal the explanation.';
+        retryEl.textContent = 'Reveal explanation and move on';
         retryEl.hidden = false;
       };
-      optionsEl.appendChild(b);
+      optionsEl.appendChild(button);
+      buttons.push(button);
     });
+    retryEl.onclick = () => {
+      if (finished) { index = (index + 1) % bank.length; render(); }
+      else if (attempts) reveal(false);
+    };
   }
-  retryEl.onclick = () => {
-    index = (index + 1) % bank.length;
-    render();
-  };
   render();
 }

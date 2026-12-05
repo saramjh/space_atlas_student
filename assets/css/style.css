@@ -2921,3 +2921,11 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .educator-kit-link:hover{background:var(--accent);border-color:var(--accent)}
 .educator-kit-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:740px){.educator-kit-callout{grid-template-columns:1fr;padding:var(--ui-space-4)}.educator-kit-link{width:100%}}
+/* Anonymized public aggregates are only rendered when a configured endpoint
+   returns an adequately sized first-answer sample. No placeholder statistics. */
+.quiz-community-insights{margin-top:16px;padding:16px;border:1px solid var(--rule);background:rgba(49,82,64,.04);border-radius:4px}
+.quiz-community-insights[hidden]{display:none}
+.quiz-community-insights h4{font:600 13px/1.4 var(--font-data);margin:0 0 8px;color:var(--ink)}
+.quiz-insights-note{font:400 12px/1.5 var(--font-data);color:#515c62;margin:8px 0}
+.quiz-insights-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid var(--rule);padding:7px 0;font:400 12px/1.4 var(--font-data)}
+.quiz-insights-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}

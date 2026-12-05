@@ -13,6 +13,7 @@ class FakeElement {
     this.style = {};
     this.dataset = {};
     this.attrs = {};
+    this.classList = {add(){},remove(){},toggle(){}};
     this.handlers = new Map();
     this.innerHTML = '';
     this.textContent = '';
@@ -30,6 +31,7 @@ class FakeElement {
   replaceChildren() { this.children = []; this.innerHTML = ''; }
   append(element) { this.children.push(element); }
   appendChild(element) { this.children.push(element); }
+  after() {} // insertion is owned by the surrounding lesson container
   querySelector(selector) {
     if (selector === 'a.search-item' && this.innerHTML.includes('class="search-item"'))
       return {href:'/space_atlas_student/moon/phases/'};
@@ -127,18 +129,22 @@ function testVisibilityLoop() {
 }
 function testQuizAnnouncements(){
  const src=readFileSync('assets/js/quiz-widget.js','utf8')
+   .replace(/^import .*quiz-insights\.js.*$/gm,'')
    .replaceAll('export function','function');
  const ids = new Map();
  const get=id=>{if(!ids.has(id))ids.set(id,new FakeElement(id));return ids.get(id);};
  const doc={querySelector:get,createElement:()=>new FakeElement()};
  // Test the actual shared code, not markup from one particular lesson.
- const cx={document:doc};
+ get('#quizOptions').parentElement={querySelector:()=>null};
+ const cx={document:doc,quizInsights:()=>({first(){},outcome(){},summary(){}})};
  runInNewContext(src+';this.initQuiz=initQuiz;',cx);
  cx.initQuiz([{q:'Test?',options:[{label:'Yes',correct:true}],right:'Correct',wrong:'Incorrect'}]);
  const feedback=get('#quizFeedback');
  assert.equal(feedback.attrs['role'],'status');
  assert.equal(feedback.attrs['aria-live'],'polite');
  assert.equal(feedback.attrs['aria-atomic'],'true');
+ const answer=get('#quizOptions').children[0];answer.onclick();
+ assert.ok(feedback.innerHTML.includes('Correct!'), 'correct answer feedback preserved');
 }
 await testSearch();
 testVisibilityLoop();

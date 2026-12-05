@@ -43,6 +43,20 @@ SITE_BASE = os.environ.get("SITE_BASE", "").rstrip("/")
 ADSENSE_ENABLED = (not CLASSROOM_PREVIEW
     and os.environ.get("ADSENSE_ENABLED", "").lower() in {"1", "true", "yes"})
 SITE_URL = "https://spaceatlasedu.org/"
+# A static GitHub Pages site has no write-capable backend. Do not activate
+# quiz aggregation without a separate privacy-approved Worker/D1 deployment.
+QUIZ_PATHS = {json.loads(p.read_text(encoding="utf-8")).get("path") for p in PAGES.rglob("meta.json")
+              if 'id="quizOptions"' in (p.parent / "content.html").read_text(encoding="utf-8")}
+QUIZ_INSIGHTS_ENDPOINT = os.environ.get("QUIZ_INSIGHTS_ENDPOINT", "").strip().rstrip("/")
+QUIZ_INSIGHTS_APPROVED = os.environ.get("QUIZ_INSIGHTS_COLLECTION_APPROVED", "").lower() in {"1", "true", "yes"}
+if QUIZ_INSIGHTS_ENDPOINT:
+    if CLASSROOM_PREVIEW or not QUIZ_INSIGHTS_APPROVED or SITE_BASE:
+        raise ValueError("Quiz insights requires reviewed, opt-in production configuration")
+    if QUIZ_INSIGHTS_ENDPOINT != "https://insights.spaceatlasedu.org":
+        raise ValueError("Unreviewed quiz insights endpoint; only the owned domain is allowed")
+elif QUIZ_INSIGHTS_APPROVED:
+    raise ValueError("Quiz insights approval flag requires an actual endpoint")
+
 ADSENSE_PRIMARY_SLOT = "2983244729"
 ADSENSE_SECONDARY_SLOT = "1670163057"
 
@@ -433,6 +447,10 @@ def render_page(layout, nav, footer, meta, content, ad_slot, topic_count, css_ve
         "{{SEARCH_JS_VERSION}}": hashlib.sha256((ROOT / "assets/js/search-modal.js").read_bytes()).hexdigest()[:12],
         "{{STRUCTURED_DATA}}": build_structured_data(meta),
         "{{ANALYTICS_HEAD}}": analytics_head(),
+        "{{QUIZ_INSIGHTS_HEAD}}": (
+            '<meta name="quiz-insights-api" content="https://insights.spaceatlasedu.org" />'
+            if QUIZ_INSIGHTS_ENDPOINT and meta.get("path") in QUIZ_PATHS else ""
+        ),
         "{{THREE_MODULE_IMPORT}}": (
             SITE_BASE + "/assets/vendor/three/build/three.module.js"
             if CLASSROOM_PREVIEW

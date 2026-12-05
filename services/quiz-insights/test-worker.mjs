@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+
+const ORIGIN='https://spaceatlasedu.org';
+const URL='https://insights.spaceatlasedu.org';
+const path='/moon/phases/';
+const question='0-0123456789abcdef';
+class MemoryD1 {
+  rows=new Map();
+  prepare(sql) {
+    return {bind: (...args) => ({
+      run: async () => {
+        assert.match(sql,/INSERT INTO quiz_counts/);
+        const key=JSON.stringify(args);
+        this.rows.set(key,(this.rows.get(key)||0)+1);
+        return {success:true};
+      },
+      all: async () => {
+        assert.match(sql,/SELECT event_kind/);
+        const [p,q,since]=args;
+        const results=[];
+        for(const [key,total] of this.rows.entries()){
+          const [day,page,id,kind,choice,attempts,solved]=JSON.parse(key);
+          if (page===p && id===q && day>=since)
+            results.push({event_kind:kind,choice_index:choice,attempts,solved,total});
+        }
+        return {results};
+      },
+    })};
+  }
+}
+const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true'};
+function req(endpoint, {method='GET',json,origin=ORIGIN,headers={}}={}) {
+  const h=new Headers(headers);if(origin)h.set('Origin',origin);
+  let body;
+  if(json!==undefined){h.set('Content-Type','application/json');body=JSON.stringify(json);}
+  return new Request(URL+endpoint,{method,headers:h,body});
+}
+async function post(json,changes={}) {
+  return worker.fetch(req('/v1/quiz/event',{method:'POST',json,...changes}),env);
+}
+async function get(q=question){return worker.fetch(req(`/v1/quiz/summary?path=${encodeURIComponent(path)}&question=${q}`),env);}
+const first=(choice=1)=>({event:'first',path,question,choice});
+const outcome=(attempts=2,solved=true)=>({event:'outcome',path,question,attempts,solved});
+
+test('deny collection unless enabled and exact site Origin',async()=>{
+  let r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:first()}),{QUIZ_DB:env.QUIZ_DB,COLLECTION_ENABLED:'false'});
+  assert.equal(r.status,503);assert.equal(env.QUIZ_DB.rows.size,0);
+  r=await post(first(),{origin:'https://evil.example'});
+  assert.equal(r.status,403);assert.equal(env.QUIZ_DB.rows.size,0);
+  r=await worker.fetch(req('/v1/quiz/event',{method:'OPTIONS'}),env);
+  assert.equal(r.status,204);assert.equal(r.headers.get('Access-Control-Allow-Origin'),ORIGIN);
+});
+
+test('strict event schema refuses identifying fields, injected routes and invalid counts',async()=>{
+  const bad=[{...first(),ip:'1.1.1.1'},{...first(),country:'US'},
+    {...first(),session_id:'123'}, {...first(),choice:4}, {...first(),choice:-1},
+    {...first(),choice:'0'}, {...first(),path:'/privacy/'},
+    {...first(),question:'weird'}, {...outcome(),attempts:0},
+    {...outcome(),attempts:5}, {...outcome(),solved:'true'},
+    {...outcome(),uid:'123'}, {...first(),timestamp:'2026-12-05'}];
+  for(const body of bad){const r=await post(body);assert.equal(r.status,400,JSON.stringify(body));}
+  assert.equal(env.QUIZ_DB.rows.size,0);
+});
+
+test('aggregate first responses independently from completion attempts and suppress small samples',async()=>{
+  await post(first(2));await post(outcome(3,true));
+  let response=await get();let data=await response.json();
+  assert.equal(data.available,false);assert.equal(data.minimum,100);
+  for(let i=1;i<100;i++)await post(first(i%4));
+  response=await get();data=await response.json();
+  assert.equal(data.available,true);assert.equal(data.firstAnswers,100);
+  assert.equal(data.firstChoice.reduce((a,b)=>a+b,0),100);
+  assert.equal(data.outcomes,null,'one outcome is a small cell');
+  for(let i=1;i<100;i++)await post(outcome(i%4+1,true));
+  response=await get();data=await response.json();
+  assert.equal(data.outcomes.completedEvents,100);
+  assert.equal(data.outcomes.solved.reduce((a,b)=>a+b,0),100);
+  assert.equal(data.unit,'events_not_unique_users');
+});
+
+test('missing credentials, content type and malformed body denied',async()=>{
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:first()}),{})).status,503);
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',headers:{'Content-Type':'text/plain'},origin:ORIGIN}),env)).status,415);
+  const r=await worker.fetch(new Request(URL+'/v1/quiz/event',{method:'POST',headers:{Origin:ORIGIN,'Content-Type':'application/json'},body:'{' }),env);
+  assert.equal(r.status,400);
+  assert.equal((await worker.fetch(req('/v1/quiz/summary?path=evil&question=wrong'),env)).status,400);
+});
