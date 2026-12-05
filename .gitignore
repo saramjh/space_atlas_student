@@ -9,3 +9,6 @@ public/
 
 __pycache__/
 *.pyc
+
+# Ephemeral Cloudflare Worker local QA/runtime bundles
+.wrangler/

@@ -10,6 +10,11 @@ const question=Object.keys(catalog.questions[path])[0];
 class MemoryD1 {
   rows=new Map();
   pageRows=new Map();
+  async batch(statements) {
+    const items=new Map(this.rows), pages=new Map(this.pageRows);
+    try {const results=[];for(const statement of statements)results.push(await statement.run());return results;}
+    catch(e){this.rows=items;this.pageRows=pages;throw e;}
+  }
   prepare(sql) {
     return {bind: (...args) => ({
       run: async () => {
@@ -23,7 +28,12 @@ class MemoryD1 {
         }
         assert.match(sql,/INSERT INTO quiz_(page_)?counts/);
         const map=sql.includes('quiz_page_counts')?this.pageRows:this.rows;
-        const key=JSON.stringify(args);
+        const canonical=sql.includes("'first'")
+          ? [args[0],args[1],args[2],'first',args[3],0,-1]
+          : sql.includes("'outcome'")
+          ? [args[0],args[1],args[2],'outcome',-1,args[3],args[4]]
+          : args;
+        const key=JSON.stringify(canonical);
         map.set(key,(map.get(key)||0)+1);
         return {success:true};
       },
@@ -51,7 +61,7 @@ class MemoryD1 {
     })};
   }
 }
-const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true',EVENT_RATE_LIMIT:{limit:async()=>({success:true})}};
+const env={QUIZ_DB:new MemoryD1(),COLLECTION_ENABLED:'true',LEGACY_EVENTS_ENABLED:'true',EVENT_RATE_LIMIT:{limit:async()=>({success:true})}};
 function req(endpoint, {method='GET',json,origin=ORIGIN,headers={}}={}) {
   const h=new Headers(headers);if(origin)h.set('Origin',origin);if(!h.has('CF-Connecting-IP'))h.set('CF-Connecting-IP','203.0.113.9');
   let body;
@@ -197,4 +207,98 @@ test('scheduled cleanup deletes old page-run counters independently of question 
   env.QUIZ_DB.pageRows.set(JSON.stringify(obsolete),10);
   await worker.scheduled({scheduledTime:Date.now()},env);
   assert.equal(env.QUIZ_DB.pageRows.has(JSON.stringify(obsolete)),false);
+});
+
+function runBody(route=path,mode='correct') {
+  const ids=Object.keys(catalog.questions[route]);
+  const answers=ids.map(id=>{
+    const spec=catalog.questions[route][id];
+    if (mode==='wrong')return {question:id,choice:(spec.correctIndex+1)%spec.optionCount,attempts:2,solved:true};
+    if (mode==='reveal')return {question:id,choice:(spec.correctIndex+1)%spec.optionCount,attempts:1,solved:false};
+    return {question:id,choice:spec.correctIndex,attempts:1,solved:true};
+  });
+  return {event:'quiz_run',path:route,version:catalog.pageVersions[route],answers};
+}
+async function safeRun(event=runBody(),changes={}) {
+  return worker.fetch(req('/v1/quiz/event',{method:'POST',json:event,...changes}),{
+    ...env,LEGACY_EVENTS_ENABLED:'false',
+  });
+}
+test('disabled deployed mode accepts only valid 6-item full runs with derived answer score',async()=>{
+  let r=await safeRun(runBody(),{origin:'https://evil.example'});
+  assert.equal(r.status,403);
+  const beforeRows=new Map(env.QUIZ_DB.rows);
+  const beforePages=new Map(env.QUIZ_DB.pageRows);
+  r=await safeRun(runBody(),{origin:ORIGIN});assert.equal(r.status,202);
+  const version=catalog.pageVersions[path];
+  const key=JSON.stringify([new Date().toISOString().slice(0,10),path,version,6,6]);
+  assert.equal(env.QUIZ_DB.pageRows.get(key),(beforePages.get(key)||0)+1);
+  const ids=Object.keys(catalog.questions[path]);
+  for(const id of ids){
+    const spec=catalog.questions[path][id];const date=new Date().toISOString().slice(0,10);
+    const firstKey=JSON.stringify([date,path,id,'first',spec.correctIndex,0,-1]);
+    assert.equal(env.QUIZ_DB.rows.get(firstKey),(beforeRows.get(firstKey)||0)+1);
+    const outcomeKey=JSON.stringify([date,path,id,'outcome',-1,1,1]);
+    assert.equal(env.QUIZ_DB.rows.get(outcomeKey),(beforeRows.get(outcomeKey)||0)+1);
+  }
+  assert.equal((await safeRun(first())).status,410,'single-event injection blocked by default');
+  assert.equal((await safeRun(outcome())).status,410);
+  assert.equal((await safeRun(pageComplete())).status,410);
+});
+
+test('atomic-batch rejects malformed/inconsistent first choices, forged page score and identifiers',async()=>{
+  const good=runBody('/black-holes/');
+  const invalid=[
+    {...good,student:'anonymous'},
+    {...good,age:13},
+    {...good,country:'KR'},
+    {...good,ip:'1.1.1.1'},
+    {...good,session:'abc'},
+    {...good,version:'p-0000000000000000'},
+    {...good,path:'/privacy/'},
+    {...good,answers:good.answers.slice(1)},
+    {...good,answers:[...good.answers.slice(1),good.answers[0]]},
+    {...good,answers:good.answers.map(x=>({...x,uid:12}))},
+    {...good,answers:good.answers.map(x=>({...x,choice:99}))},
+    {...good,answers:good.answers.map(x=>({...x,attempts:0}))},
+    {...good,answers:good.answers.map(x=>({...x,solved:false}))},
+    {...good,answers:good.answers.map(x=>({...x,attempts:2}))},
+    {...good,answers:good.answers.map(x=>({...x,choice:'0'}))},
+    {...good,answers:good.answers.map(x=>({...x,question:'0-f00d'}))},
+  ];
+  const before=env.QUIZ_DB.pageRows.size, beforeItem=env.QUIZ_DB.rows.size;
+  for(const invalidEvent of invalid)assert.equal((await safeRun(invalidEvent)).status,400,JSON.stringify(invalidEvent).slice(0,120));
+  assert.equal(env.QUIZ_DB.pageRows.size,before);
+  assert.equal(env.QUIZ_DB.rows.size,beforeItem);
+  for(const mode of ['wrong','reveal']){
+    const r=await safeRun(runBody('/black-holes/',mode));assert.equal(r.status,202,mode);
+  }
+});
+
+test('D1 batch failure never reports success and does not persist half-run counters',async()=>{
+  const beforeRows=new Map(env.QUIZ_DB.rows);
+  const beforePages=new Map(env.QUIZ_DB.pageRows);
+  const originalBatch=env.QUIZ_DB.batch.bind(env.QUIZ_DB);
+  const failDb={...env.QUIZ_DB, batch:async statements=>{
+    const poisoned=[...statements];
+    poisoned[4]={run:async()=>{throw new Error('simulated write failure');}};
+    return originalBatch(poisoned);
+  }};
+  const r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody('/moon/phases/','wrong')}),{
+    ...env,QUIZ_DB:failDb,LEGACY_EVENTS_ENABLED:'false',
+  });
+  assert.equal(r.status,503);
+  assert.deepEqual(env.QUIZ_DB.rows,beforeRows);
+  assert.deepEqual(env.QUIZ_DB.pageRows,beforePages);
+});
+
+test('collection off suppresses BOTH question and page summaries, plus rate limit fail closed',async()=>{
+  const e={...env,COLLECTION_ENABLED:'false',LEGACY_EVENTS_ENABLED:'false'};
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody()}),e)).status,503);
+  assert.deepEqual(await (await worker.fetch(req(`/v1/quiz/summary?path=${encodeURIComponent(path)}&question=${question}`),e)).json(),{available:false,minimum:100});
+  assert.deepEqual(await (await worker.fetch(req(`/v1/quiz/page-summary?path=${encodeURIComponent(path)}&version=${version}`),e)).json(),{available:false,minimum:10});
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody()}),{
+    ...env,LEGACY_EVENTS_ENABLED:'false',EVENT_RATE_LIMIT:{limit:async()=>({success:false})}})).status,429);
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:runBody()}),{
+    ...env,LEGACY_EVENTS_ENABLED:'false',QUIZ_DB:{prepare:env.QUIZ_DB.prepare.bind(env.QUIZ_DB)}})).status,503);
 });

@@ -108,7 +108,7 @@ export function initQuiz(bank, ids = {}) {
     scoreEl.setAttribute('tabindex','-1');
     scoreEl.focus?.({preventScroll:true});
     scoreEl.scrollIntoView?.({block:'nearest',behavior:'instant'});
-    pageTelemetry.complete(correctFirst);
+    pageTelemetry.complete(records);
     pageTelemetry.summary(comparison,correctFirst);
   };
 

@@ -7,7 +7,7 @@ if (questionCatalog.schemaVersion !== 2 || !questionCatalog.pageVersions) throw 
 const ORIGIN = 'https://spaceatlasedu.org';
 const allowedQuestion = /^\d{1,2}-[0-9a-f]{16}$/;
 const DAY = 24 * 60 * 60 * 1000;
-const MAX_EVENT_BYTES = 512;
+const MAX_EVENT_BYTES = 1400;
 const MIN_PUBLIC_FIRST = 100;
 const MIN_PAGE_RUN_EVENTS = 10; // provisional mean only; not unique visitors
 const MAX_AGE_DAYS = 90;
@@ -34,6 +34,29 @@ function pruneCutoff(now) {
 function validBody(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return false;
   if (!validPath(body.path)) return false;
+  if (body.event === 'quiz_run') {
+    if (Object.keys(body).sort().join(',') !== 'answers,event,path,version' ||
+        body.version !== questionCatalog.pageVersions[body.path] ||
+        !Array.isArray(body.answers)) return false;
+    const questions = Object.keys(questionCatalog.questions[body.path]);
+    if (body.answers.length !== questions.length || questions.length !== 6) return false;
+    return body.answers.every((answer, i) => {
+      if (!answer || typeof answer !== 'object' || Array.isArray(answer) ||
+          Object.keys(answer).sort().join(',') !== 'attempts,choice,question,solved' ||
+          answer.question !== questions[i]) return false;
+      const spec = itemSpec(body.path, answer.question);
+      if (!Number.isInteger(answer.choice) || answer.choice < 0 || answer.choice >= spec.optionCount ||
+          !Number.isInteger(answer.attempts) || answer.attempts < 1 || answer.attempts > spec.optionCount ||
+          typeof answer.solved !== 'boolean') return false;
+      // Reject logically impossible attempt/result combinations. This is a
+      // consistency guard, not proof the responder was human or answered honestly.
+      const firstCorrect = answer.choice === spec.correctIndex;
+      if (firstCorrect) return answer.solved && answer.attempts === 1;
+      return answer.solved ? answer.attempts >= 2 : answer.attempts < spec.optionCount;
+    });
+  }
+  // Legacy individual events are only recognized in explicitly isolated test
+  // environments; deployed Cloudflare config contains no such opt-in.
   if (body.event === 'page_complete') {
     return Object.keys(body).sort().join(',') === 'event,firstCorrect,path,questionCount,version'
       && typeof body.version === 'string' && body.version === questionCatalog.pageVersions[body.path]
@@ -79,6 +102,8 @@ export default {
       let event;
       try { event = JSON.parse(text); } catch { return reply({error:'malformed'},400,origin); }
       if (!validBody(event)) return reply({error:'schema'},400,origin);
+      if (event.event !== 'quiz_run' && env.LEGACY_EVENTS_ENABLED !== 'true')
+        return reply({error:'deprecated_event'},410,origin);
       // An ephemeral per-IP rate limit is maintained by Cloudflare, not in D1.
       // Origin headers are spoofable, so enforce a platform-side throttle.
       const ip=request.headers.get('CF-Connecting-IP');
@@ -94,7 +119,39 @@ export default {
       const attempts = event.event === 'outcome' ? event.attempts : 0;
       const solved = event.event === 'outcome' ? (event.solved ? 1 : 0) : -1;
       try {
-        if (event.event === 'page_complete') {
+        if (event.event === 'quiz_run') {
+          if (!env.QUIZ_DB.batch) throw new Error('D1 atomic batch unavailable');
+          // A full 6-question run is a single D1 atomic batch, so first-choice
+          // cells, outcome cells and page-level aggregates cannot diverge due
+          // to a partially failed HTTP request / insert sequence.
+          const statements=[];
+          let firstCorrect=0;
+          for (const answer of event.answers) {
+            const spec=itemSpec(event.path,answer.question);
+            if (answer.choice===spec.correctIndex) firstCorrect++;
+            statements.push(env.QUIZ_DB.prepare(`INSERT INTO quiz_counts
+              (day_utc, page_path, question_id, event_kind, choice_index, attempts, solved, event_count)
+              VALUES (?, ?, ?, 'first', ?, 0, -1, 1)
+              ON CONFLICT(day_utc,page_path,question_id,event_kind,choice_index,attempts,solved)
+              DO UPDATE SET event_count=event_count+1`)
+              .bind(day,event.path,answer.question,answer.choice));
+            statements.push(env.QUIZ_DB.prepare(`INSERT INTO quiz_counts
+              (day_utc, page_path, question_id, event_kind, choice_index, attempts, solved, event_count)
+              VALUES (?, ?, ?, 'outcome', -1, ?, ?, 1)
+              ON CONFLICT(day_utc,page_path,question_id,event_kind,choice_index,attempts,solved)
+              DO UPDATE SET event_count=event_count+1`)
+              .bind(day,event.path,answer.question,answer.attempts,answer.solved?1:0));
+          }
+          statements.push(env.QUIZ_DB.prepare(`INSERT INTO quiz_page_counts
+            (day_utc,page_path,bank_version,first_correct,question_count,event_count)
+            VALUES (?,?,?,?,?,1)
+            ON CONFLICT(day_utc,page_path,bank_version,first_correct,question_count)
+            DO UPDATE SET event_count=event_count+1`)
+            .bind(day,event.path,event.version,firstCorrect,event.answers.length));
+          const receipts=await env.QUIZ_DB.batch(statements);
+          if (!Array.isArray(receipts) || receipts.length !== statements.length ||
+              receipts.some(item=>item?.success!==true)) throw new Error('Incomplete D1 batch');
+        } else if (event.event === 'page_complete') {
           await env.QUIZ_DB.prepare(`INSERT INTO quiz_page_counts
             (day_utc, page_path, bank_version, first_correct, question_count, event_count)
             VALUES (?, ?, ?, ?, ?, 1)
@@ -143,6 +200,7 @@ export default {
       } catch { return reply({error:'storage_unavailable'},503,origin); }
     }
     if (url.pathname === '/v1/quiz/summary' && request.method === 'GET') {
+      if (env.COLLECTION_ENABLED !== 'true') return reply({available:false,minimum:MIN_PUBLIC_FIRST},200,origin);
       const path = url.searchParams.get('path');
       const question = url.searchParams.get('question');
       if (!validPath(path) || !validQuestion(path,question)) return reply({error:'invalid_query'},400,origin);

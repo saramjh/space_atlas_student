@@ -11,12 +11,13 @@ function hash64(value) {
   for (const byte of bytes) n = BigInt.asUintN(64, (n ^ BigInt(byte)) * 0x100000001b3n);
   return n.toString(16).padStart(16, '0');
 }
-function fingerprint(question, labels, index) {
-  return `${index}-${hash64([question, labels])}`;
+function fingerprint(item, index) {
+  // Include the answer key: corrections must start a new statistical version.
+  return `${index}-${hash64([item.q, item.options.map(o => [o.label, o.correct === true])])}`;
 }
 
 export function quizPageVersion(bank) {
-  return `p-${hash64(bank.map((item, index) => fingerprint(item.q, item.options.map(o => o.label), index)))}`;
+  return `p-${hash64(bank.map((item, index) => fingerprint(item, index)))}`;
 }
 
 function send(event) {
@@ -66,11 +67,14 @@ function createSummary(box, item, stats) {
 export function quizInsights(item, index, statsEl) {
   const path = window.location.pathname;
   // No public route makes requests unless an explicitly reviewed deployment sets the meta tag.
-  const question = fingerprint(item.q, item.options.map(o => o.label), index);
+  const question = fingerprint(item, index);
   const base = {path, question};
   return {
-    first(choice) { send({...base, event: 'first', choice}); },
-    outcome(attempts, solved) { send({...base, event: 'outcome', attempts, solved}); },
+    // Event capture happens only on an entire six-question quiz completion.
+    // A first choice or a reveal stays in memory until that point; no partial
+    // network rows and no D1 first-vs-outcome discrepancy after a failed POST.
+    first() {},
+    outcome() {},
     summary() {
       if (!endpoint || !statsEl) return;
       fetch(`${endpoint}/v1/quiz/summary?path=${encodeURIComponent(path)}&question=${encodeURIComponent(question)}`, {
@@ -91,8 +95,20 @@ export function pageQuizInsights(bank) {
   const questionCount = bank.length;
   let submitted = Promise.resolve(null);
   return {
-    complete(firstCorrect) {
-      submitted = send({event:'page_complete',path,version,firstCorrect,questionCount});
+    complete(records) {
+      if (!Array.isArray(records) || records.length !== questionCount ||
+          !records.every((record, index) => record.index === index &&
+            Number.isInteger(record.firstChoice) && record.firstChoice >= 0 &&
+            record.firstChoice < bank[index].options.length &&
+            Number.isInteger(record.attempts) && record.attempts >= 1 &&
+            record.attempts <= bank[index].options.length &&
+            typeof record.solved === 'boolean')) return;
+      // No name, address, session ID, timestamp or per-visitor row is created.
+      const answers = records.map((record, index) => ({
+        question:fingerprint(bank[index], index),choice:record.firstChoice,
+        attempts:record.attempts,solved:record.solved,
+      }));
+      submitted = send({event:'quiz_run',path,version,answers});
     },
     summary(node, personalFirstCorrect) {
       if (!endpoint || !node) return;

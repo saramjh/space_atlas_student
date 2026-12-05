@@ -6,67 +6,88 @@ const file=pathToFileURL(resolve('assets/js/quiz-insights.js')).href;
 const originalDoc=globalThis.document;
 const originalWindow=globalThis.window;
 const originalFetch=globalThis.fetch;
-const sample={q:'Why do phases happen?',options:[{label:'Shadow'},{label:'Sunlit part',correct:true},{label:'Changing color'},{label:'Distance'}]};
 const calls=[];
+const sample={q:'Why do phases happen?',options:[{label:'Shadow'},{label:'Sunlit part',correct:true},{label:'Changing color'},{label:'Distance'}]};
+const bank=Array.from({length:6},(_,i)=>({...sample,q:`${sample.q} ${i}`}));
 function setup(api,summaryResponse={available:false}){
   calls.length=0;
-  globalThis.document={querySelector:()=>api?{content:api}:null,createElement:(tag)=>({tag,textContent:'',className:'',children:[],append(...x){this.children.push(...x)},set hidden(value){this._hidden=value}})};
+  globalThis.document={querySelector:()=>api?{content:api}:null};
   globalThis.window={location:{pathname:'/moon/phases/'}};
-  globalThis.fetch=async (url, init)=>{calls.push({url,init});return {ok:true,json:async()=>summaryResponse}};
+  globalThis.fetch=async(url,init)=>{calls.push({url,init});return {ok:true,json:async()=>summaryResponse}};
 }
+const results=bank.map((_,i)=>({index:i,firstChoice:i%2?0:1,attempts:i%2?2:1,solved:true}));
 try {
-  test('disabled-by-default sends nothing',async()=>{
-    setup('');const {quizInsights}=await import(file+'?disabled');const q=quizInsights(sample,0,null);
-    q.first(1);q.outcome(2,true);q.summary();await Promise.resolve();
+  test('disabled-by-default sends nothing for any quiz activity or completion',async()=>{
+    setup('');const {quizInsights,pageQuizInsights}=await import(file+'?off');
+    const q=quizInsights(bank[0],0,null);
+    q.first(0);q.outcome(2,true);q.summary();
+    const page=pageQuizInsights(bank);
+    page.complete(results);
+    page.summary({textContent:'Keep private'},3);
+    await Promise.resolve();
     assert.equal(calls.length,0);
   });
-  test('configured client sends only anonymized counts',async()=>{
+  test('partial question activity does not send first/outcome network events',async()=>{
     setup('https://insights.spaceatlasedu.org');
-    const {quizInsights}=await import(file+'?enabled');const q=quizInsights(sample,0,null);
-    q.first(2);q.outcome(3,true);await Promise.resolve();
-    assert.equal(calls.length,2);
-    const events=calls.map(c=>JSON.parse(c.init.body));
-    assert.deepEqual(events.map(e=>e.event),['first','outcome']);
-    assert.deepEqual(Object.keys(events[0]).sort(),['choice','event','path','question']);
-    assert.deepEqual(Object.keys(events[1]).sort(),['attempts','event','path','question','solved']);
-    assert.equal(events[0].choice,2);assert.equal(events[1].attempts,3);
-    assert.match(events[0].question,/^0-[0-9a-f]{16}$/);
-    assert.ok(calls.every(c=>c.init.credentials==='omit'&&c.init.referrerPolicy==='no-referrer'));
-    assert.ok(calls.every(c=>c.url.startsWith('https://insights.spaceatlasedu.org/v1/quiz/event')));
+    const {quizInsights}=await import(file+'?on');
+    for(let i=0;i<6;i++){
+      const q=quizInsights(bank[i],i,null);
+      q.first(i%2);q.outcome(i%2?2:1,true);
+    }
+    await Promise.resolve();
+    assert.equal(calls.length,0,'partial quiz must never be transmitted');
   });
-  test('page completion is a versioned, anonymous single aggregate event',async()=>{
+  test('complete six questions results in ONE anonymous versioned POST plus summary GET',async()=>{
     setup('https://insights.spaceatlasedu.org',{
       available:true,sampleBand:'10–29',roundedMeanFirstAccuracy:50,experimental:true,
     });
-    const {pageQuizInsights,quizPageVersion}=await import(file+'?enabled');
-    const bank=[sample,{q:'Which phase follows?',options:[
-      {label:'Option 1'},{label:'Option 2',correct:true},{label:'Option 3'},{label:'Option 4'}]}];
-    const comparison={textContent:''};
+    const {pageQuizInsights,quizPageVersion}=await import(file+'?on');
+    const node={textContent:''};
     const quiz=pageQuizInsights(bank);
-    quiz.complete(1);
-    quiz.summary(comparison,1);
+    quiz.complete(results);
+    quiz.summary(node,3);
     await new Promise(resolve=>setTimeout(resolve,0));
     assert.equal(calls.length,2);
-    const event=JSON.parse(calls[0].init.body);
-    assert.deepEqual(Object.keys(event).sort(),['event','firstCorrect','path','questionCount','version']);
-    assert.deepEqual(event,{event:'page_complete',path:'/moon/phases/',version:quizPageVersion(bank),firstCorrect:1,questionCount:2});
-    assert.match(event.version,/^p-[0-9a-f]{16}$/);
-    assert.ok(calls[0].init.credentials==='omit'&&calls[0].init.referrerPolicy==='no-referrer');
-    assert.ok(calls[1].url.includes('/v1/quiz/page-summary?'));
-    assert.match(comparison.textContent,/10–29 events/);
-    assert.match(comparison.textContent,/not unique people/);
-    assert.match(comparison.textContent,/provisional sample/);
-    assert.match(comparison.textContent,/not a learning-gain or percentile ranking/);
+    const [post,get]=calls;
+    const data=JSON.parse(post.init.body);
+    assert.deepEqual(Object.keys(data).sort(),['answers','event','path','version']);
+    assert.equal(data.event,'quiz_run');
+    assert.equal(data.version,quizPageVersion(bank));
+    assert.match(data.version,/^p-[0-9a-f]{16}$/);
+    assert.equal(data.path,'/moon/phases/');
+    assert.equal(data.answers.length,6);
+    data.answers.forEach((answer,i)=>{
+      assert.deepEqual(Object.keys(answer).sort(),['attempts','choice','question','solved']);
+      assert.match(answer.question,new RegExp(`^${i}-[0-9a-f]{16}$`));
+      assert.equal(answer.choice,results[i].firstChoice);
+      assert.equal(answer.attempts,results[i].attempts);
+      assert.equal(answer.solved,true);
+    });
+    assert.equal(post.init.method,'POST');
+    assert.equal(post.init.credentials,'omit');
+    assert.equal(post.init.referrerPolicy,'no-referrer');
+    assert.ok(post.url.endsWith('/v1/quiz/event'));
+    assert.equal(get.init.credentials,'omit');
+    assert.ok(get.url.includes('/v1/quiz/page-summary?'));
+    assert.match(node.textContent,/10–29 events/);
+    assert.match(node.textContent,/not unique people/);
+    assert.match(node.textContent,/not a learning-gain or percentile ranking/);
   });
-  test('no page aggregates are sent without the explicit browser collection gate',async()=>{
+  test('answer key corrections change item and page versions',async()=>{
     setup('');
-    const {pageQuizInsights}=await import(file+'?disabled');
-    const node={textContent:'No comparison yet'};
-    const q=pageQuizInsights([sample]);
-    q.complete(0);q.summary(node,0);
+    const {quizPageVersion}=await import(file+'?on');
+    const old=quizPageVersion(bank);
+    const changed=bank.map((x,i)=>i?x:{...x,options:x.options.map((option,j)=>({...option,correct:j===0}))});
+    assert.notEqual(quizPageVersion(changed),old);
+  });
+  test('malformed or incomplete run emits no network call',async()=>{
+    setup('https://insights.spaceatlasedu.org');
+    const {pageQuizInsights}=await import(file+'?on');
+    const quiz=pageQuizInsights(bank);
+    quiz.complete(results.slice(1));
+    quiz.complete(results.map((x,i)=>({...x,index:i,firstChoice:99})));
     await Promise.resolve();
     assert.equal(calls.length,0);
-    assert.equal(node.textContent,'No comparison yet');
   });
 } finally {
   globalThis.document=originalDoc;globalThis.window=originalWindow;globalThis.fetch=originalFetch;

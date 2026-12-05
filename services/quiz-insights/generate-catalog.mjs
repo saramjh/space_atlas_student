@@ -38,7 +38,7 @@ function hash64(data) {
   for(const c of bytes)h=BigInt.asUintN(64,(h^BigInt(c))*0x100000001b3n);
   return h.toString(16).padStart(16,'0');
 }
-function id(item,index){ return `${index}-${hash64([item.q,item.options.map(o=>o.label)])}`; }
+function id(item,index){ return `${index}-${hash64([item.q,item.options.map(o=>[o.label,o.correct===true])])}`; }
 const catalog={schemaVersion:2,questions:{},pageVersions:{}};
 const all=walk(pages).map(f=>JSON.parse(readFileSync(f,'utf8')))
   .filter(meta=>readFileSync(resolve(pages,meta.path==='/'?'index/content.html':meta.path.slice(1)+'content.html'),'utf8').includes('id="quizOptions"'));
