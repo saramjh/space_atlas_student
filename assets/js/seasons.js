@@ -7,6 +7,7 @@ import { createSceneBase, orbitRing } from './three-base.js';
 import {seasonSunlight} from './season-sunlight.js';
 import { getPlanetTexture } from './textures.js';
 import { initTeacherDistribution } from './teacher-distribution.js';
+import { initQuiz } from './quiz-widget.js';
 
 const ORBIT_RADIUS = 10;
 // Real tilt is 23.5°; kept close to real here (unlike the eclipse page's
@@ -165,4 +166,28 @@ applyAngle(Number(slider.value));
 // A learner changes discrete states using range/presets: no idle WebGL loop.
 new ResizeObserver(()=>requestAnimationFrame(()=>renderer.render(scene,camera)))
   .observe(document.querySelector('#seasonShell'));
+initQuiz([
+  {
+    q: 'What primarily causes opposite seasons in Earth\'s northern and southern hemispheres?',
+    options: [
+      { label: 'Earth is closer to the Sun during northern summer' },
+      { label: 'Earth\'s tilted axis changes sunlight angle and daylight length', correct: true },
+      { label: 'Earth spins faster in the summer' },
+      { label: 'The Sun itself gets hotter in summer' },
+    ],
+    right: 'Earth\'s axial tilt of about 23.5° changes the angle of sunlight and hours of daylight. The hemispheres experience opposite seasons at the same time.',
+    wrong: 'The main cause is Earth\'s axial tilt, not changing Sun–Earth distance or a seasonal change in the Sun. Compare the 23.5° and 0° controls in the model.',
+  },
+  {
+    q: 'In this circular-orbit model, what happens to seasonal daylight at midlatitudes if Earth has zero axial tilt?',
+    options: [
+      { label: 'Summer days would become even longer' },
+      { label: 'Every latitude would have six months of darkness' },
+      { label: 'Daylight length would stay close to 12 hours across the year', correct: true },
+      { label: 'Only the Southern Hemisphere would lose seasons' },
+    ],
+    right: 'Without tilt, the Sun\'s declination stays near 0°. In the idealized model both midlatitude hemispheres have close to 12 hours of daylight year-round. This model does not predict actual weather.',
+    wrong: 'Zero tilt removes the main seasonal change in the Sun\'s noon elevation and daylight length. Use the 0° axis control to check both hemispheres.',
+  },
+]);
 initTeacherDistribution('seasons');
