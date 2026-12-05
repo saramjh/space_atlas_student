@@ -124,15 +124,15 @@ if (scrollEl.scrollWidth <= scrollEl.clientWidth + 2) {
 
 initQuiz([
   {
-    q: "Why is a shared size-and-distance scale easier to read for the Earth-Moon system than for the whole solar system?",
+    q: "What does the Earth–Moon true-scale ruler preserve at the same time?",
     options: [
-      { label: 'The Moon is not actually that far from Earth' },
-      { label: "The size difference and distance are both small enough to fit on one readable diagram", correct: true },
-      { label: 'It actually can\'t — this page also compresses something' },
-      { label: 'Because the Moon has no size at all' },
+      { label: 'Both body diameters and their center-to-center gap on one proportional ruler', correct: true },
+      { label: 'Only the planet names, without a distance scale' },
+      { label: 'The 12.5-second animation speed as real spacecraft travel time' },
+      { label: 'A photo of the Earth and Moon taken at the same instant' },
     ],
-    right: "The mean center-to-center distance is about 30 Earth diameters, and the Moon is about 27% of Earth's diameter. Both are readable on one scrollable strip. The whole solar system can also use one scale, but a compact overview makes planet disks much harder to see.",
-    wrong: "The Earth-Moon distance and diameter ratio are easier to display on a compact diagram. A true-scale solar system is possible too, but typically needs much more space or zoom.",
+    right: "The true-scale ruler uses one physical scale for Earth and Moon diameters as well as their center-to-center separation. The camera journey is illustrative, but the ruler preserves the physical ratios.",
+    wrong: "The page's separate linear ruler keeps both diameters and the Earth–Moon center-to-center gap proportional. The camera playback is not a measured spacecraft flight.",
   },
   {
     q: 'Roughly how many Earth diameters equal the mean center-to-center Earth-Moon distance?',

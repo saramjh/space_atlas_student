@@ -211,24 +211,24 @@
       "skill": "application"
     },
     {
-      "q": "If the orbit is highly elongated, what can be true about Sun distance during one revolution?",
+      "q": "Why does the page distinguish ED138's 43.09 AU semimajor axis from its roughly 46 AU discovery distance?",
       "options": [
         {
-          "label": "It stays exactly equal to the semimajor axis"
+          "label": "Because astronomical units change size each month"
         },
         {
-          "label": "It becomes independent of gravity"
+          "label": "Because it cannot orbit the Sun while in the Kuiper Belt"
         },
         {
-          "label": "It changes substantially between perihelion and aphelion",
+          "label": "Because one of these figures is the object's diameter"
+        },
+        {
+          "label": "The average orbital scale is different from its position on one observation date",
           "correct": true
-        },
-        {
-          "label": "It is always shorter than the object's diameter"
         }
       ],
-      "right": "Elliptical orbit distance varies, with a closest and a farthest point from the Sun.",
-      "wrong": "Elliptical orbit distance varies, with a closest and a farthest point from the Sun.",
+      "right": "The ED138 lesson distinguishes the 43.09 AU semimajor axis as orbit scale from its approximately 46 AU instantaneous discovery distance.",
+      "wrong": "The ED138 lesson distinguishes the 43.09 AU semimajor axis as orbit scale from its approximately 46 AU instantaneous discovery distance.",
       "skill": "concept"
     },
     {
@@ -274,24 +274,24 @@
       "skill": "model"
     },
     {
-      "q": "Why is it responsible to label a distant-world illustration as an artist's impression?",
+      "q": "Which feature of the ED138 discovery mosaic should a student NOT interpret as a close-up image of its surface?",
       "options": [
         {
-          "label": "All telescope observations are artistic rather than scientific"
+          "label": "The discovery comes from Rubin observations"
         },
         {
-          "label": "The illustration supplies an exact surface temperature"
-        },
-        {
-          "label": "The object has no measurable orbit"
-        },
-        {
-          "label": "Unknown surface details are being visualized rather than photographed",
+          "label": "The faint object appears only as a moving point against background stars",
           "correct": true
+        },
+        {
+          "label": "The source image identifies telescope observations"
+        },
+        {
+          "label": "The object has a recorded sky position"
         }
       ],
-      "right": "Artist's impressions show a plausible scene when direct surface imaging is not available.",
-      "wrong": "Artist's impressions show a plausible scene when direct surface imaging is not available.",
+      "right": "The page explicitly labels the Rubin evidence a moving point source, not a photographed surface; the illustrated size discs are model estimates.",
+      "wrong": "The page explicitly labels the Rubin evidence a moving point source, not a photographed surface; the illustrated size discs are model estimates.",
       "skill": "misconception"
     }
   ],
@@ -486,24 +486,24 @@
       "skill": "misconception"
     },
     {
-      "q": "Can one astronomical unit be used for distances outside the Solar System?",
+      "q": "Which statement is true about the AU marker positions on the lesson's crowded planet diagram?",
       "options": [
         {
-          "label": "Only for distances smaller than Mercury's orbit"
+          "label": "All eight planets are exactly one AU apart"
         },
         {
-          "label": "No, it is legally limited to planetary orbits"
+          "label": "The diagram gives each planet its true displayed diameter"
         },
         {
-          "label": "Only if the object emits radio waves"
+          "label": "Every marker is equally far from the model Sun"
         },
         {
-          "label": "Yes, it is a general distance unit",
+          "label": "They use logarithmic display spacing but the printed distances are linear model values",
           "correct": true
         }
       ],
-      "right": "An au is a standardized distance unit usable wherever a convenient length scale is needed.",
-      "wrong": "An au is a standardized distance unit usable wherever a convenient length scale is needed.",
+      "right": "The AU lesson says dot positions use a logarithmic display to keep all planets visible, while the printed metres are derived from true linear AU ratios.",
+      "wrong": "The AU lesson says dot positions use a logarithmic display to keep all planets visible, while the printed metres are derived from true linear AU ratios.",
       "skill": "application"
     },
     {
@@ -973,24 +973,24 @@
       "skill": "model"
     },
     {
-      "q": "A 10 cm drawn Earth and 1 cm drawn Moon are used in a classroom. What should be checked?",
+      "q": "In the guide's linear diameter comparison, Jupiter appears about how many times wider than Earth?",
       "options": [
         {
-          "label": "Whether every shadow is black"
-        },
-        {
-          "label": "Whether the Moon is always to the right"
-        },
-        {
-          "label": "Whether both are the same color"
-        },
-        {
-          "label": "Whether their diameter ratio matches reality",
+          "label": "About 11 times as wide",
           "correct": true
+        },
+        {
+          "label": "Exactly equal to Earth in width"
+        },
+        {
+          "label": "About twice as wide"
+        },
+        {
+          "label": "About 100 times as wide"
         }
       ],
-      "right": "A size model is accurate only if its illustrated diameter ratio corresponds to the real objects.",
-      "wrong": "A size model is accurate only if its illustrated diameter ratio corresponds to the real objects.",
+      "right": "The guide labels the Earth-versus-Jupiter diameter ratio as approximately 11.21 on one linear scale.",
+      "wrong": "The guide labels the Earth-versus-Jupiter diameter ratio as approximately 11.21 on one linear scale.",
       "skill": "application"
     },
     {
@@ -1353,45 +1353,45 @@
       "skill": "model"
     },
     {
-      "q": "If the same object receives four times the sunlight per unit area, what happens to its ideal equilibrium temperature in kelvin?",
+      "q": "What does the lesson's shared −250°C to +500°C ruler help a student compare?",
       "options": [
         {
-          "label": "It quadruples"
+          "label": "The orbit radius of Mercury in astronomical units"
         },
         {
-          "label": "It rises by about a factor of 1.41",
+          "label": "NASA planetary mean temperatures using one linear Celsius axis",
           "correct": true
         },
         {
-          "label": "It halves"
+          "label": "Exact hour-by-hour weather on every planet"
         },
         {
-          "label": "It remains exactly unchanged"
+          "label": "A gas giant's solid surface at all pressures"
         }
       ],
-      "right": "For a simple blackbody, equilibrium temperature scales with the fourth root of absorbed sunlight; fourth root of four is about 1.41.",
-      "wrong": "For a simple blackbody, equilibrium temperature scales with the fourth root of absorbed sunlight; fourth root of four is about 1.41.",
+      "right": "The temperature chart uses a fixed linear Celsius scale to compare planetary averages without mixing graphical scales.",
+      "wrong": "The temperature chart uses a fixed linear Celsius scale to compare planetary averages without mixing graphical scales.",
       "skill": "misconception"
     },
     {
-      "q": "What does an infrared thermal observation help estimate?",
+      "q": "Which two different types of numbers appear in the Venus–Mercury evidence graph?",
       "options": [
         {
-          "label": "The speed of the planet around the Sun alone"
+          "label": "Only two gas-giant 1-bar measurements"
         },
         {
-          "label": "The number of moons in its orbit"
+          "label": "One live weather reading from each planet"
         },
         {
-          "label": "A planet's exact chemical age"
-        },
-        {
-          "label": "Radiant temperature or emitted heat patterns",
+          "label": "NASA global means and Mercury's local day/night extremes",
           "correct": true
+        },
+        {
+          "label": "Mean orbital distances measured in kilometres"
         }
       ],
-      "right": "Infrared measurements trace thermal radiation and can constrain temperatures under a model.",
-      "wrong": "Infrared measurements trace thermal radiation and can constrain temperatures under a model.",
+      "right": "The lesson separates Venus and Mercury global means from the local Mercury night minimum and day maximum, which are not comparable averages.",
+      "wrong": "The lesson separates Venus and Mercury global means from the local Mercury night minimum and day maximum, which are not comparable averages.",
       "skill": "application"
     },
     {
@@ -1458,24 +1458,24 @@
       "skill": "model"
     },
     {
-      "q": "What temperature unit is appropriate for a physics equation requiring absolute temperature?",
+      "q": "Why is a single mean temperature inadequate for describing Mercury's surface conditions?",
       "options": [
         {
-          "label": "Degrees of longitude"
+          "label": "Mercury never receives sunlight during an orbit"
         },
         {
-          "label": "Kelvin",
+          "label": "Its atmosphere maintains a uniform surface temperature"
+        },
+        {
+          "label": "The NASA figure is measured only on Jupiter"
+        },
+        {
+          "label": "It hides roughly −180°C nights and +430°C daytime extremes",
           "correct": true
-        },
-        {
-          "label": "Degrees Fahrenheit used without conversion"
-        },
-        {
-          "label": "Degrees Celsius used without conversion"
         }
       ],
-      "right": "Thermodynamic equations involving absolute temperature require kelvins, not an unconverted offset scale.",
-      "wrong": "Thermodynamic equations involving absolute temperature require kelvins, not an unconverted offset scale.",
+      "right": "The page gives Mercury an illustrative mean of 167°C but notes that local night and day values vary from roughly −180°C to +430°C.",
+      "wrong": "The page gives Mercury an illustrative mean of 167°C but notes that local night and day values vary from roughly −180°C to +430°C.",
       "skill": "misconception"
     }
   ],
@@ -1649,24 +1649,24 @@
       "skill": "model"
     },
     {
-      "q": "If Earth's axis were tilted by 90 degrees rather than about 23.4, what would be exaggerated?",
+      "q": "What happens to opposing Northern and Southern Hemisphere seasonal contrasts when the tilt slider is set to 0°?",
       "options": [
         {
-          "label": "The seasonal distribution of sunlight",
+          "label": "The Sun stops supplying any light"
+        },
+        {
+          "label": "Earth doubles its distance from the Sun"
+        },
+        {
+          "label": "The major tilt-driven contrast largely disappears",
           "correct": true
         },
         {
-          "label": "The Moon's physical radius"
-        },
-        {
-          "label": "The planet's mass and diameter"
-        },
-        {
-          "label": "The length of one astronomical unit"
+          "label": "The Southern Hemisphere remains in permanent winter"
         }
       ],
-      "right": "A much larger axial tilt would produce a much stronger contrast in seasonal sunlight patterns.",
-      "wrong": "A much larger axial tilt would produce a much stronger contrast in seasonal sunlight patterns.",
+      "right": "The page directly compares 23.5° and 0° tilt; without tilt the strong opposing seasonal sunlight patterns largely disappear.",
+      "wrong": "The page directly compares 23.5° and 0° tilt; without tilt the strong opposing seasonal sunlight patterns largely disappear.",
       "skill": "misconception"
     },
     {
@@ -1733,24 +1733,24 @@
       "skill": "evidence"
     },
     {
-      "q": "Where is the Sun directly overhead near the June solstice?",
+      "q": "At the June solstice, what happens to daylight around 40° north compared with 40° south?",
       "options": [
         {
-          "label": "Near the Antarctic Circle"
-        },
-        {
-          "label": "Near the Tropic of Cancer",
+          "label": "The northern location has more hours of daylight",
           "correct": true
         },
         {
-          "label": "Near the South Pole"
+          "label": "Both have exactly the same daylight year-round"
         },
         {
-          "label": "At all longitudes on the equator simultaneously"
+          "label": "Both locations have 24 hours of daylight"
+        },
+        {
+          "label": "The southern location has more hours of daylight"
         }
       ],
-      "right": "Around the June solstice the subsolar latitude reaches roughly 23.4° north.",
-      "wrong": "Around the June solstice the subsolar latitude reaches roughly 23.4° north.",
+      "right": "The 40° north/south slider comparison shows longer June daylight in the Northern Hemisphere due to axial tilt.",
+      "wrong": "The 40° north/south slider comparison shows longer June daylight in the Northern Hemisphere due to axial tilt.",
       "skill": "model"
     },
     {
@@ -1882,24 +1882,24 @@
       "skill": "application"
     },
     {
-      "q": "Which other well-known dwarf planet lies in the main asteroid belt?",
+      "q": "Which other object in the lesson's classification table also passes the roundness test but fails orbital clearing?",
       "options": [
         {
-          "label": "Phobos"
+          "label": "Earth"
         },
         {
           "label": "Ceres",
           "correct": true
         },
         {
-          "label": "Io"
+          "label": "The Sun"
         },
         {
-          "label": "Mercury"
+          "label": "Neptune"
         }
       ],
-      "right": "Ceres is a dwarf planet in the asteroid belt between Mars and Jupiter.",
-      "wrong": "Ceres is a dwarf planet in the asteroid belt between Mars and Jupiter.",
+      "right": "The table shows Ceres and Pluto as examples of Sun-orbiting near-round dwarf planets that do not dominate their orbital neighborhoods.",
+      "wrong": "The table shows Ceres and Pluto as examples of Sun-orbiting near-round dwarf planets that do not dominate their orbital neighborhoods.",
       "skill": "concept"
     },
     {
@@ -1924,24 +1924,24 @@
       "skill": "evidence"
     },
     {
-      "q": "What did New Horizons help scientists observe at Pluto in 2015?",
+      "q": "Which orbital relationship is shown by the Pluto–Neptune 3:2 resonance control?",
       "options": [
         {
-          "label": "Pluto's solid surface from inside its core"
+          "label": "The planets must collide once every 495 years"
         },
         {
-          "label": "An Earth-sized ocean surrounding Pluto"
+          "label": "Pluto circles the Sun three times per Neptune year"
         },
         {
-          "label": "Its surface features and geology at close range",
+          "label": "Two Pluto orbits take about as long as three Neptune orbits",
           "correct": true
         },
         {
-          "label": "Pluto turning into a star"
+          "label": "They have identical orbital periods"
         }
       ],
-      "right": "The New Horizons flyby obtained close-up imaging and measurements of Pluto's varied surface.",
-      "wrong": "The New Horizons flyby obtained close-up imaging and measurements of Pluto's varied surface.",
+      "right": "The lesson animates a simplified 495–496-year interval: Pluto completes about two orbits while Neptune completes about three.",
+      "wrong": "The lesson animates a simplified 495–496-year interval: Pluto completes about two orbits while Neptune completes about three.",
       "skill": "model"
     },
     {
@@ -2029,24 +2029,24 @@
       "skill": "evidence"
     },
     {
-      "q": "Which observation best helps determine if a small distant world is approximately round?",
+      "q": "What classification does this Pluto lesson assign to the newly announced 2026 ED138?",
       "options": [
         {
-          "label": "Only the color of its artist rendering"
-        },
-        {
-          "label": "The number of vowels in its name"
-        },
-        {
-          "label": "Measurements that constrain its shape and size",
+          "label": "A dwarf-planet candidate, not an officially confirmed sixth dwarf planet",
           "correct": true
         },
         {
-          "label": "The labels on a search result"
+          "label": "One of the eight IAU major planets"
+        },
+        {
+          "label": "A known moon of Pluto"
+        },
+        {
+          "label": "A confirmed sixth dwarf planet in the IAU list"
         }
       ],
-      "right": "Shape constraints may come from imaging, stellar occultations or other size/shape observations.",
-      "wrong": "Shape constraints may come from imaging, stellar occultations or other size/shape observations.",
+      "right": "The Pluto lesson explicitly introduces 2026 ED138 as a dwarf-planet candidate and notes it is not a confirmed sixth IAU dwarf planet.",
+      "wrong": "The Pluto lesson explicitly introduces 2026 ED138 as a dwarf-planet candidate and notes it is not a confirmed sixth IAU dwarf planet.",
       "skill": "model"
     },
     {
@@ -2157,24 +2157,24 @@
       "skill": "misconception"
     },
     {
-      "q": "For a circular orbit at fixed central mass, what happens to required orbital speed farther out?",
+      "q": "What does the blue arrow represent in Newton's cannonball simulator?",
       "options": [
         {
-          "label": "It generally decreases with orbital radius",
+          "label": "The direction of gravitational acceleration"
+        },
+        {
+          "label": "Earth's magnetic field intensity"
+        },
+        {
+          "label": "Instantaneous sideways velocity",
           "correct": true
         },
         {
-          "label": "It becomes independent of gravity"
-        },
-        {
-          "label": "It always remains exactly the same"
-        },
-        {
-          "label": "It must increase without limit"
+          "label": "A real spacecraft exhaust plume"
         }
       ],
-      "right": "The ideal circular orbital speed follows the square root of GM divided by orbital radius.",
-      "wrong": "The ideal circular orbital speed follows the square root of GM divided by orbital radius.",
+      "right": "The Newton cannonball lab marks instantaneous velocity in blue and gravitational acceleration toward the central mass in gold.",
+      "wrong": "The Newton cannonball lab marks instantaneous velocity in blue and gravitational acceleration toward the central mass in gold.",
       "skill": "application"
     },
     {
@@ -2199,45 +2199,45 @@
       "skill": "concept"
     },
     {
-      "q": "If a small spacecraft fires a brief engine burn, what can change?",
+      "q": "Why does leaving the edge of the simulator drawing NOT prove that a projectile has escaped gravity?",
       "options": [
         {
-          "label": "Earth's physical mass doubles"
-        },
-        {
-          "label": "The speed of light changes"
-        },
-        {
-          "label": "The Sun's position becomes fixed"
-        },
-        {
-          "label": "Its orbital energy and trajectory",
+          "label": "Escape depends on orbital energy, not whether its path leaves the screen",
           "correct": true
+        },
+        {
+          "label": "Gravity vanishes when the marker touches the frame"
+        },
+        {
+          "label": "Every offscreen orbit must be a closed circle"
+        },
+        {
+          "label": "The diagram directly measures infinite travel distance"
         }
       ],
-      "right": "A velocity change can shift the spacecraft to a different orbit or escape trajectory.",
-      "wrong": "A velocity change can shift the spacecraft to a different orbit or escape trajectory.",
+      "right": "The orbit lesson explicitly says a path leaving the drawing range can still be gravitationally bound; the escape condition is energetic.",
+      "wrong": "The orbit lesson explicitly says a path leaving the drawing range can still be gravitationally bound; the escape condition is energetic.",
       "skill": "evidence"
     },
     {
-      "q": "Which idealized orbit is a closed oval with the central body at one focus?",
+      "q": "Which launch condition is closest to an approximately circular orbit in this sandbox?",
       "options": [
         {
-          "label": "An ellipse",
+          "label": "Speed 1.0 model units"
+        },
+        {
+          "label": "Speed 2.6 model units",
           "correct": true
         },
         {
-          "label": "A straight line"
+          "label": "Zero launch speed with drag"
         },
         {
-          "label": "A hyperbola that is closed"
-        },
-        {
-          "label": "A circle with the body outside its plane"
+          "label": "Speed 4.1 model units"
         }
       ],
-      "right": "Bound two-body orbits can be elliptical, with the gravitational center at one focus.",
-      "wrong": "Bound two-body orbits can be elliptical, with the gravitational center at one focus.",
+      "right": "The sandbox labels 2.6 as its ideal circular reference speed; 1.0 impacts and 4.1 exceeds its escape threshold.",
+      "wrong": "The sandbox labels 2.6 as its ideal circular reference speed; 1.0 impacts and 4.1 exceeds its escape threshold.",
       "skill": "model"
     },
     {
@@ -2262,66 +2262,66 @@
       "skill": "misconception"
     },
     {
-      "q": "Why is gravity still important to astronauts on the ISS?",
+      "q": "Why does Newton's idealized cannonball comparison ignore Earth's air?",
       "options": [
         {
-          "label": "Spacecraft have no measurable mass"
-        },
-        {
-          "label": "They and the station are continuously falling in orbit",
+          "label": "Air drag would slow a real cannonball before it could complete such an orbit",
           "correct": true
         },
         {
-          "label": "Only the Moon pulls on the station"
+          "label": "Real cannonballs can orbit at 1 metre per second"
         },
         {
-          "label": "Earth's gravity ends above 100 kilometres"
+          "label": "Air drag accelerates every object away from Earth"
+        },
+        {
+          "label": "Earth has no atmosphere near mountains"
         }
       ],
-      "right": "Microgravity is largely a free-fall condition, not the absence of Earth's gravitational pull.",
-      "wrong": "Microgravity is largely a free-fall condition, not the absence of Earth's gravitational pull.",
+      "right": "The lesson explains that Newton pictured a launch above the atmosphere; drag would otherwise slow a real projectile too quickly.",
+      "wrong": "The lesson explains that Newton pictured a launch above the atmosphere; drag would otherwise slow a real projectile too quickly.",
       "skill": "application"
     },
     {
-      "q": "What does the orbital period measure for a satellite?",
+      "q": "What does the 4.1 launch-speed preset demonstrate in the comparison view?",
       "options": [
         {
-          "label": "Time for a single spin of the telescope"
-        },
-        {
-          "label": "Time for one complete revolution",
+          "label": "A trajectory above the simplified escape-speed threshold",
           "correct": true
         },
         {
-          "label": "Time until the next launch"
+          "label": "A straight line with no gravity"
         },
         {
-          "label": "Time to transmit one radio signal"
+          "label": "A satellite that starts at rest and never moves"
+        },
+        {
+          "label": "A stable circular orbit at all distances"
         }
       ],
-      "right": "The orbital period is how long an orbiting body takes to complete its path around the central body.",
-      "wrong": "The orbital period is how long an orbiting body takes to complete its path around the central body.",
+      "right": "The page presents speeds 1.0, 2.6 and 4.1 as impact, circular reference orbit and above-escape outcomes.",
+      "wrong": "The page presents speeds 1.0, 2.6 and 4.1 as impact, circular reference orbit and above-escape outcomes.",
       "skill": "concept"
     },
     {
-      "q": "If the central mass were greater and the orbital radius unchanged, what would happen to ideal circular speed?",
+      "q": "Why can't the model's arbitrary speed 2.6 be read as 2.6 kilometres per second?",
       "options": [
         {
-          "label": "It would remain unchanged"
+          "label": "All real planets move at the same speed"
         },
         {
-          "label": "It would increase",
+          "label": "The Sun's mass is exactly 2.6 kg"
+        },
+        {
+          "label": "The page defines launch speeds in invented model units, not real km/s",
           "correct": true
         },
         {
-          "label": "It would necessarily halve"
-        },
-        {
-          "label": "It would become zero"
+          "label": "The slider is measuring distance rather than speed"
         }
       ],
-      "right": "Required circular speed rises with the square root of central gravitating mass.",
-      "wrong": "Required circular speed rises with the square root of central gravitating mass.",
+      "right": "The sandbox states that its launch-speed scale is arbitrary model units and lists independent real orbital and escape velocities.",
+      "wrong": "The sandbox states that its launch-speed scale is arbitrary model units and lists independent real orbital and escape velocities.",
       "skill": "evidence"
     },
     {
@@ -2346,24 +2346,24 @@
       "skill": "model"
     },
     {
-      "q": "What does a spacecraft's periapsis represent?",
+      "q": "Which approximate speed is listed for a low Earth orbit in the reference facts?",
       "options": [
         {
-          "label": "Its closest point to the central body in an orbit",
+          "label": "About 0.3 km/s"
+        },
+        {
+          "label": "About 7.8 km/s",
           "correct": true
         },
         {
-          "label": "Its average orbital speed"
+          "label": "About 30 m/s"
         },
         {
-          "label": "Its largest distance from the central body"
-        },
-        {
-          "label": "The point where gravity vanishes"
+          "label": "About 300,000 km/s"
         }
       ],
-      "right": "Periapsis is the point of closest approach in an orbital trajectory.",
-      "wrong": "Periapsis is the point of closest approach in an orbital trajectory.",
+      "right": "The reference section distinguishes a ~7.8 km/s low Earth orbital speed from ~11.2 km/s approximate escape speed.",
+      "wrong": "The reference section distinguishes a ~7.8 km/s low Earth orbital speed from ~11.2 km/s approximate escape speed.",
       "skill": "misconception"
     }
   ],
@@ -2665,24 +2665,24 @@
   ],
   "/solar-system/orbital-periods/": [
     {
-      "q": "Why does Neptune have a much longer year than Earth?",
+      "q": "What is misleading about playing 100 simulated Earth years in 12 seconds in the orbit viewer?",
       "options": [
         {
-          "label": "It orbits much farther from the Sun",
+          "label": "All planets must complete exactly one real orbit during the sequence"
+        },
+        {
+          "label": "The animation deliberately compresses time; it does not make real planetary years shorter",
           "correct": true
         },
         {
-          "label": "It rotates much faster"
+          "label": "The planets move at actual physical speed in the browser"
         },
         {
-          "label": "Its atmosphere has more methane"
-        },
-        {
-          "label": "It has no natural satellites"
+          "label": "The slider changes the real orbit of Neptune"
         }
       ],
-      "right": "Its large orbit and lower orbital speed give Neptune a much longer revolution period.",
-      "wrong": "Its large orbit and lower orbital speed give Neptune a much longer revolution period.",
+      "right": "The orbital period lesson explicitly compresses 1, 10 or 100 simulated Earth years into a 12-second display, not a measurement of physical orbital speed.",
+      "wrong": "The orbital period lesson explicitly compresses 1, 10 or 100 simulated Earth years into a 12-second display, not a measurement of physical orbital speed.",
       "skill": "concept"
     },
     {
@@ -2938,24 +2938,24 @@
       "skill": "model"
     },
     {
-      "q": "What is a limitation of using a single planet-year figure for a highly elliptical orbit?",
+      "q": "What does the animated planet-orbit diagram simplify compared with real planetary orbits?",
       "options": [
         {
-          "label": "It proves orbital speed is always constant"
+          "label": "It includes every orbit's inclination and eccentricity"
         },
         {
-          "label": "It records the radius at every second"
-        },
-        {
-          "label": "It gives the planet's exact temperature"
-        },
-        {
-          "label": "The reported period is a full-cycle average, not current travel speed",
+          "label": "It draws circular orbits with compressed radii and an arbitrary starting epoch",
           "correct": true
+        },
+        {
+          "label": "It measures actual spacecraft flight duration"
+        },
+        {
+          "label": "It exactly displays the planets' current real sky positions"
         }
       ],
-      "right": "An orbital period describes time for one cycle even though instantaneous orbital speed can vary along an ellipse.",
-      "wrong": "An orbital period describes time for one cycle even though instantaneous orbital speed can vary along an ellipse.",
+      "right": "The lesson explicitly labels its top-down orbital map schematic, circular and log-compressed, with real eccentricities/inclinations omitted.",
+      "wrong": "The lesson explicitly labels its top-down orbital map schematic, circular and log-compressed, with real eccentricities/inclinations omitted.",
       "skill": "misconception"
     }
   ],
@@ -3129,87 +3129,87 @@
       "skill": "model"
     },
     {
-      "q": "Can you estimate spacecraft travel time directly from an orbital distance diagram?",
+      "q": "What does the 12-second animation across eight planets in the distance-scale lesson actually represent?",
       "options": [
         {
-          "label": "Yes, every spacecraft moves at one au per day"
+          "label": "The planet's true orbital period in twelve seconds"
         },
         {
-          "label": "Only from the color of a planet"
+          "label": "A measured 12-second spacecraft trip to Neptune"
         },
         {
-          "label": "Yes, the farthest planet is always the slowest spacecraft destination"
-        },
-        {
-          "label": "Not without a trajectory and speed model",
+          "label": "A guided comparison of the same planet across two different distance rulers",
           "correct": true
+        },
+        {
+          "label": "A telescope observation of current planetary positions"
         }
       ],
-      "right": "Distance alone does not determine travel time because trajectories and velocities matter.",
-      "wrong": "Distance alone does not determine travel time because trajectories and velocities matter.",
+      "right": "The lesson describes an eight-stop illustrative comparison, not a spacecraft mission or observed orbital position; each ruler uses different coordinates.",
+      "wrong": "The lesson describes an eight-stop illustrative comparison, not a spacecraft mission or observed orbital position; each ruler uses different coordinates.",
       "skill": "misconception"
     },
     {
-      "q": "Which interpretation is safe for a chart labeled 'logarithmic distance axis'?",
+      "q": "What does the homepage's 50-unit orbit ruler represent compared with the real 30.05 AU distance ruler?",
       "options": [
         {
-          "label": "Each planet has identical physical dimensions"
-        },
-        {
-          "label": "A logarithmic axis cancels orbital motion"
-        },
-        {
-          "label": "Every point is equally far from the Sun"
-        },
-        {
-          "label": "Equal chart gaps represent ratios, not equal extra kilometres",
+          "label": "An illustrative clickable scene scale rather than true AU values",
           "correct": true
+        },
+        {
+          "label": "Exactly fifty astronomical units to Neptune"
+        },
+        {
+          "label": "A true linear distance ruler with no distortion"
+        },
+        {
+          "label": "Measured distances converted from NASA in kilometres"
         }
       ],
-      "right": "On a logarithmic scale, equal spacing represents equal multiplicative factors.",
-      "wrong": "On a logarithmic scale, equal spacing represents equal multiplicative factors.",
+      "right": "The lesson compares an illustrative scene radius from 0 to 50 units against a real 0–30.05 AU linear ruler; the scene units are not physical AU.",
+      "wrong": "The lesson compares an illustrative scene radius from 0 to 50 units against a real 0–30.05 AU linear ruler; the scene units are not physical AU.",
       "skill": "application"
     },
     {
-      "q": "If a model is 1:1,000,000 and two points are 2 cm apart, what is their represented separation?",
+      "q": "On the lesson's two rulers, Earth is about 3.33% along the real AU scale. Where is it in the home-scene ruler?",
       "options": [
         {
-          "label": "About 2,000 kilometres"
-        },
-        {
-          "label": "About 200 metres"
-        },
-        {
-          "label": "About 20 kilometres",
+          "label": "About 28% along the illustrative scene ruler",
           "correct": true
         },
         {
-          "label": "About 2 kilometres"
+          "label": "At the real position of the Moon"
+        },
+        {
+          "label": "About 3.33% along the scene ruler as well"
+        },
+        {
+          "label": "Exactly at Neptune's far end"
         }
       ],
-      "right": "Two centimetres times one million equals 20,000 metres, or 20 kilometres.",
-      "wrong": "Two centimetres times one million equals 20,000 metres, or 20 kilometres.",
+      "right": "The page gives Earth at 1.00 AU as 3.33% of a 30.05 AU physical scale but 14 of 50 scene units, or 28%, on the home model.",
+      "wrong": "The page gives Earth at 1.00 AU as 3.33% of a 30.05 AU physical scale but 14 of 50 scene units, or 28%, on the home model.",
       "skill": "concept"
     },
     {
-      "q": "What is wrong with treating the apparent gaps in a schematic as measured distances?",
+      "q": "What is the key difference between the 1 AU Earth marker and 14 scene-unit Earth marker?",
       "options": [
         {
-          "label": "Planetary distance is never measurable"
+          "label": "One is a measured orbital period in seconds"
         },
         {
-          "label": "Orbits have no mathematical geometry"
+          "label": "Both are the size of Earth measured in kilometres"
         },
         {
-          "label": "A schematic may deliberately distort spacing",
+          "label": "Both are independent measurements from two spacecraft"
+        },
+        {
+          "label": "One represents physical orbital-distance units and the other is a visual layout coordinate",
           "correct": true
-        },
-        {
-          "label": "Every planet lies on a straight line"
         }
       ],
-      "right": "A schematic generally prioritizes relationships and clarity over exact distances.",
-      "wrong": "A schematic generally prioritizes relationships and clarity over exact distances.",
+      "right": "The comparison says AU-based physical orbit radii and the clickable home 3D scene units are different coordinate systems, not two astronomical observations.",
+      "wrong": "The comparison says AU-based physical orbit radii and the clickable home 3D scene units are different coordinate systems, not two astronomical observations.",
       "skill": "evidence"
     },
     {
@@ -3425,24 +3425,24 @@
       "skill": "model"
     },
     {
-      "q": "When comparing a gas giant with a rocky planet, what is important about the quoted diameter?",
+      "q": "Why does this planet-size comparison use equatorial diameter for circles but mean radius for volume estimates?",
       "options": [
         {
-          "label": "Both have identical solid surfaces"
+          "label": "The measured Jupiter volume equals its equatorial radius"
         },
         {
-          "label": "Every gas giant's core is visible"
+          "label": "Every planet is a perfect sphere with identical diameters"
         },
         {
-          "label": "It is measured only from the planet's magnetic field"
+          "label": "The diameter axis uses orbital distance instead of width"
         },
         {
-          "label": "It may use a reference pressure level for the gas giant",
+          "label": "Flattened giants would have misleading volumes if equatorial width alone were cubed",
           "correct": true
         }
       ],
-      "right": "Gas giants lack a sharp rocky outer surface, so reported diameters use reference levels.",
-      "wrong": "Gas giants lack a sharp rocky outer surface, so reported diameters use reference levels.",
+      "right": "The lesson explicitly uses equatorial diameter for visual width and mean-radius measurements for volume to account for flattened planets.",
+      "wrong": "The lesson explicitly uses equatorial diameter for visual width and mean-radius measurements for volume to account for flattened planets.",
       "skill": "misconception"
     },
     {
@@ -3488,45 +3488,45 @@
       "skill": "concept"
     },
     {
-      "q": "Why is comparing only apparent diameter in telescope images misleading?",
+      "q": "What happens to the actual Jupiter-to-Earth diameter ratio as the same camera zooms out?",
       "options": [
         {
-          "label": "All planets have identical true diameter"
+          "label": "It falls from 11.21 to 1.00 as the camera moves"
         },
         {
-          "label": "Telescope zoom changes the planet's true radius"
-        },
-        {
-          "label": "Closer objects always have lower mass"
-        },
-        {
-          "label": "Distance from the observer affects apparent size",
+          "label": "The physical ratio stays constant while both appear smaller on screen",
           "correct": true
+        },
+        {
+          "label": "It changes with the time of day on Earth"
+        },
+        {
+          "label": "It depends only on the gap drawn between the planets"
         }
       ],
-      "right": "Angular apparent diameter combines intrinsic diameter with the object's distance.",
-      "wrong": "Angular apparent diameter combines intrinsic diameter with the object's distance.",
+      "right": "The page's shared-camera study changes apparent display sizes while preserving the sourced 11.21-to-1 Jupiter/Earth diameter ratio.",
+      "wrong": "The page's shared-camera study changes apparent display sizes while preserving the sourced 11.21-to-1 Jupiter/Earth diameter ratio.",
       "skill": "evidence"
     },
     {
-      "q": "If Jupiter's diameter is about 11 Earth diameters, its cross-sectional area is about how many times Earth's?",
+      "q": "The Earth–Jupiter comparison shows 11.21× diameter and about 1,321× volume. What does this demonstrate?",
       "options": [
         {
-          "label": "About 22 times"
+          "label": "The visual bars show volume instead of diameter"
         },
         {
-          "label": "About 121 times",
+          "label": "The two planets have equal volumes by definition"
+        },
+        {
+          "label": "Volume does not scale linearly with planetary diameter",
           "correct": true
         },
         {
-          "label": "About 1,331 times"
-        },
-        {
-          "label": "About 11 times"
+          "label": "Jupiter has 1,321 times Earth's surface gravity"
         }
       ],
-      "right": "Areas scale with diameter squared, so an elevenfold width corresponds to about 121 times the disk area.",
-      "wrong": "Areas scale with diameter squared, so an elevenfold width corresponds to about 121 times the disk area.",
+      "right": "The page compares the 11.21× diameter to roughly 1,321× mean-radius-derived volume, illustrating that volume changes much faster than linear width.",
+      "wrong": "The page compares the 11.21× diameter to roughly 1,321× mean-radius-derived volume, illustrating that volume changes much faster than linear width.",
       "skill": "model"
     },
     {
@@ -3763,24 +3763,24 @@
       "skill": "application"
     },
     {
-      "q": "Which inner planet is a terrestrial world with a dense carbon-dioxide atmosphere?",
+      "q": "Which of these planets is included in the rocky group on the lesson's cross-section cards?",
       "options": [
+        {
+          "label": "Venus",
+          "correct": true
+        },
+        {
+          "label": "Uranus"
+        },
         {
           "label": "Neptune"
         },
         {
-          "label": "Jupiter"
-        },
-        {
           "label": "Saturn"
-        },
-        {
-          "label": "Venus",
-          "correct": true
         }
       ],
-      "right": "Venus is a rocky terrestrial planet with a very dense CO₂-rich atmosphere.",
-      "wrong": "Venus is a rocky terrestrial planet with a very dense CO₂-rich atmosphere.",
+      "right": "The rocky group in the lesson includes Mercury, Venus, Earth and Mars, which have solid outer surfaces.",
+      "wrong": "The rocky group in the lesson includes Mercury, Venus, Earth and Mars, which have solid outer surfaces.",
       "skill": "concept"
     },
     {
@@ -3805,24 +3805,24 @@
       "skill": "evidence"
     },
     {
-      "q": "What evidence is useful for estimating a planet's bulk density?",
+      "q": "What is direct evidence for Earth's hidden interior in this lesson?",
       "options": [
         {
-          "label": "The name of the planet"
+          "label": "A cloud color that reveals the whole core"
         },
         {
-          "label": "The apparent color of its rings"
+          "label": "An artist's 3D texture alone"
         },
         {
-          "label": "Its measured mass and radius",
+          "label": "A photograph of the entire mantle from orbit"
+        },
+        {
+          "label": "The way earthquake P and S waves travel and reflect through layers",
           "correct": true
-        },
-        {
-          "label": "The angle of a classroom illustration"
         }
       ],
-      "right": "Mass together with volume estimated from radius yields average bulk density.",
-      "wrong": "Mass together with volume estimated from radius yields average bulk density.",
+      "right": "The lesson uses recorded seismic wave arrivals, including differences between P and S waves, to infer Earth's internal layers.",
+      "wrong": "The lesson uses recorded seismic wave arrivals, including differences between P and S waves, to infer Earth's internal layers.",
       "skill": "model"
     },
     {
@@ -3975,24 +3975,24 @@
       "skill": "evidence"
     },
     {
-      "q": "A planet's day is 10 hours and its year is 12 Earth years. What describes its day?",
+      "q": "Which two measurements does the homepage recommend checking separately in a Solar System model?",
       "options": [
         {
-          "label": "Its diameter changes in 10 hours"
+          "label": "The weather in two school cities"
         },
         {
-          "label": "Sunlight travels for 10 hours"
-        },
-        {
-          "label": "One rotation takes about 10 hours",
+          "label": "Planet diameters and Sun–planet distances",
           "correct": true
         },
         {
-          "label": "One orbit takes 10 hours"
+          "label": "The hour of sunrise and Moonrise"
+        },
+        {
+          "label": "The number of school days and months"
         }
       ],
-      "right": "A rotation period is a planet's day; an orbital period determines a year.",
-      "wrong": "A rotation period is a planet's day; an orbital period determines a year.",
+      "right": "The homepage explicitly separates planetary diameters from orbital distances because the two scales can be misleading when combined.",
+      "wrong": "The homepage explicitly separates planetary diameters from orbital distances because the two scales can be misleading when combined.",
       "skill": "model"
     },
     {
@@ -4059,45 +4059,45 @@
       "skill": "concept"
     },
     {
-      "q": "What is a useful way to test a claim about the coldest planetary surface?",
+      "q": "What does the homepage Venus–Mercury investigation test about planetary temperatures?",
       "options": [
         {
-          "label": "Ignore how temperature was measured"
+          "label": "All planets have the same atmospheric pressure"
         },
         {
-          "label": "Use a planet's diameter as its temperature"
+          "label": "The nearest planet to the Sun must always be hottest on average"
         },
         {
-          "label": "Rank planets only by color"
-        },
-        {
-          "label": "Check whether day, night and atmosphere are specified",
+          "label": "A thick CO₂ atmosphere can make Venus hotter even though it is farther from the Sun",
           "correct": true
+        },
+        {
+          "label": "A planet's diameter alone sets its temperature"
         }
       ],
-      "right": "Temperature comparisons depend on reference level, timing and atmospheric conditions.",
-      "wrong": "Temperature comparisons depend on reference level, timing and atmospheric conditions.",
+      "right": "The homepage invites learners to compare Venus and Mercury using NASA temperature evidence rather than assuming distance alone determines planetary heat.",
+      "wrong": "The homepage invites learners to compare Venus and Mercury using NASA temperature evidence rather than assuming distance alone determines planetary heat.",
       "skill": "evidence"
     },
     {
-      "q": "Why should a student not infer a planet's density from a picture alone?",
+      "q": "What does a visitor need before treating a dramatic model as a measured observation?",
       "options": [
         {
-          "label": "Color always reveals density precisely"
+          "label": "A large number of decorative stars"
         },
         {
-          "label": "Rotation speed alone fixes density"
-        },
-        {
-          "label": "Distance from Earth is density"
-        },
-        {
-          "label": "Density requires both mass and volume",
+          "label": "A matching scientific source and a clear description of the model limits",
           "correct": true
+        },
+        {
+          "label": "A longer autoplay sequence with no labels"
+        },
+        {
+          "label": "Only bright colors and smooth animation"
         }
       ],
-      "right": "Density is mass divided by volume; an illustration may show neither quantity reliably.",
-      "wrong": "Density is mass divided by volume; an illustration may show neither quantity reliably.",
+      "right": "The homepage asks students to check measurements and NASA/JPL/ESA sources, and identify simplified model variables before drawing conclusions.",
+      "wrong": "The homepage asks students to check measurements and NASA/JPL/ESA sources, and identify simplified model variables before drawing conclusions.",
       "skill": "model"
     },
     {
@@ -4250,24 +4250,24 @@
       "skill": "concept"
     },
     {
-      "q": "Which kind of light can an optical human eye ordinarily detect?",
+      "q": "A 300 MHz wave has a wavelength of about 1 metre. Which band on this lesson contains it?",
       "options": [
         {
-          "label": "Most far-infrared wavelengths"
+          "label": "Ultraviolet"
         },
         {
-          "label": "Visible wavelengths",
+          "label": "Visible"
+        },
+        {
+          "label": "X-ray"
+        },
+        {
+          "label": "Radio",
           "correct": true
-        },
-        {
-          "label": "Most radio wavelengths"
-        },
-        {
-          "label": "Most X-ray wavelengths"
         }
       ],
-      "right": "Human eyes respond to the visible band, not the entire electromagnetic spectrum.",
-      "wrong": "Human eyes respond to the visible band, not the entire electromagnetic spectrum.",
+      "right": "The lesson puts radio wavelengths longer than 0.1 metre, with frequency and wavelength linked by c divided by wavelength.",
+      "wrong": "The lesson puts radio wavelengths longer than 0.1 metre, with frequency and wavelength linked by c divided by wavelength.",
       "skill": "evidence"
     },
     {
@@ -4292,24 +4292,24 @@
       "skill": "model"
     },
     {
-      "q": "Why might a nebula look different in infrared than in visible light?",
+      "q": "Why does the wavelength model show invisible light using assigned colors?",
       "options": [
         {
-          "label": "Its physical shape must change between exposures"
-        },
-        {
-          "label": "Dust and emitters interact differently at each wavelength",
+          "label": "Human eyes cannot directly see most spectral bands",
           "correct": true
         },
         {
-          "label": "A camera rotates the whole nebula each time"
+          "label": "False colors make a photon travel faster"
         },
         {
-          "label": "All infrared images are invented artwork"
+          "label": "Infrared is visible without a detector"
+        },
+        {
+          "label": "All radiation is naturally purple and orange"
         }
       ],
-      "right": "Different wavelength bands reveal different emitting and absorbing material.",
-      "wrong": "Different wavelength bands reveal different emitting and absorbing material.",
+      "right": "The lesson labels colored ultraviolet, radio, infrared, X-ray and gamma-ray effects as illustrative; only the visible band can be seen unaided.",
+      "wrong": "The lesson labels colored ultraviolet, radio, infrared, X-ray and gamma-ray effects as illustrative; only the visible band can be seen unaided.",
       "skill": "misconception"
     },
     {
@@ -4355,24 +4355,24 @@
       "skill": "concept"
     },
     {
-      "q": "Why is radio astronomy still useful through many interstellar dust clouds?",
+      "q": "What does a tenfold step on the electromagnetic ruler represent?",
       "options": [
         {
-          "label": "Radio waves are always brighter than visible light"
+          "label": "Ten equal bands with identical widths in metres"
         },
         {
-          "label": "Longer radio wavelengths can pass through dust better",
+          "label": "Ten seconds of actual photon motion"
+        },
+        {
+          "label": "Ten times the speed of light in vacuum"
+        },
+        {
+          "label": "A wavelength ratio of ten, not a fixed added number of metres",
           "correct": true
-        },
-        {
-          "label": "All dust emits no radio signals"
-        },
-        {
-          "label": "Dust causes radio waves to move faster than light"
         }
       ],
-      "right": "Long radio wavelengths often experience less dust extinction than visible light.",
-      "wrong": "Long radio wavelengths often experience less dust extinction than visible light.",
+      "right": "The spectrum ruler is logarithmic: equal distances represent a factor of ten in wavelength rather than an equal linear gap.",
+      "wrong": "The spectrum ruler is logarithmic: equal distances represent a factor of ten in wavelength rather than an equal linear gap.",
       "skill": "evidence"
     },
     {
@@ -4905,45 +4905,45 @@
       "skill": "misconception"
     },
     {
-      "q": "When a planet crosses near the edge of a star's disk, how can its transit differ?",
+      "q": "Which simplification does the interactive transit graph make about the planet path?",
       "options": [
         {
-          "label": "It has no orbital motion"
+          "label": "It models a different climate for each planet"
         },
         {
-          "label": "It may be shorter than a central transit",
+          "label": "It measures the full range of actual inclination angles"
+        },
+        {
+          "label": "It includes a second star in every orbit"
+        },
+        {
+          "label": "It holds the orbit exactly edge-on, rather than simulating grazing views",
           "correct": true
-        },
-        {
-          "label": "It always lasts an entire year"
-        },
-        {
-          "label": "It must block all stellar light"
         }
       ],
-      "right": "The chord across a star's face is shorter for a grazing transit than for a central one.",
-      "wrong": "The chord across a star's face is shorter for a grazing transit than for a central one.",
+      "right": "The light-curve simulator explicitly assumes an exactly edge-on circular orbit; it does not simulate grazing transits or inclination changes.",
+      "wrong": "The light-curve simulator explicitly assumes an exactly edge-on circular orbit; it does not simulate grazing transits or inclination changes.",
       "skill": "application"
     },
     {
-      "q": "Why can starspots complicate interpretation of transits?",
+      "q": "Why can an eclipsing binary star system cause a false planet transit candidate?",
       "options": [
         {
-          "label": "They stop the planet from orbiting"
+          "label": "It always makes the host star brighter"
         },
         {
-          "label": "They create a solid atmosphere around the star"
+          "label": "Binary stars cannot emit any light"
         },
         {
-          "label": "They make photons travel backward in time"
+          "label": "The planet must have a ring of solid ice"
         },
         {
-          "label": "They also change measured starlight",
+          "label": "One star can eclipse another and produce repeating brightness dips",
           "correct": true
         }
       ],
-      "right": "Dark surface features on stars can cause brightness variations that must be distinguished from planetary transits.",
-      "wrong": "Dark surface features on stars can cause brightness variations that must be distinguished from planetary transits.",
+      "right": "The lesson warns that eclipsing binary stars and instrumental artifacts can mimic a transiting planet and require follow-up evidence.",
+      "wrong": "The lesson warns that eclipsing binary stars and instrumental artifacts can mimic a transiting planet and require follow-up evidence.",
       "skill": "concept"
     },
     {
@@ -4989,24 +4989,24 @@
       "skill": "model"
     },
     {
-      "q": "Why is a planet detected in transit not necessarily habitable?",
+      "q": "Which statement about a repeating transit signal matches the lesson?",
       "options": [
         {
-          "label": "Every transit planet is made of iron"
+          "label": "It directly photographs a planet surface"
         },
         {
-          "label": "A transit signal alone does not establish surface conditions",
+          "label": "It guarantees that every orbit has a transit"
+        },
+        {
+          "label": "It is a planet candidate that still needs validation",
           "correct": true
         },
         {
-          "label": "All stars have the same radiation output"
-        },
-        {
-          "label": "A light dip measures liquid water directly"
+          "label": "It proves the planet supports life"
         }
       ],
-      "right": "Transit geometry and a radius estimate are not enough to establish atmosphere, temperature, or habitability.",
-      "wrong": "Transit geometry and a radius estimate are not enough to establish atmosphere, temperature, or habitability.",
+      "right": "The page states that repeated dips suggest a candidate rather than proving a planet, because false positives are possible.",
+      "wrong": "The page states that repeated dips suggest a candidate rather than proving a planet, because false positives are possible.",
       "skill": "misconception"
     }
   ],
@@ -5138,66 +5138,66 @@
       "skill": "concept"
     },
     {
-      "q": "Why are infrared surveys useful for viewing crowded regions of the Milky Way?",
+      "q": "Why is the 3D Milky Way model labeled as an artist's reconstruction?",
       "options": [
         {
-          "label": "Infrared photons cannot be absorbed by anything"
+          "label": "A telescope followed the camera outside the galaxy"
         },
         {
-          "label": "They stop all stellar radiation"
+          "label": "The Sun is at the exact geometric center"
         },
         {
-          "label": "They can reduce visible-light dust obscuration",
+          "label": "Its arm shapes and individual star positions are not a directly photographed external map",
           "correct": true
         },
         {
-          "label": "They measure every star's age with one pixel"
+          "label": "Every modeled star has a measured 3D position"
         }
       ],
-      "right": "Infrared wavelengths penetrate some interstellar dust more effectively than visible light.",
-      "wrong": "Infrared wavelengths penetrate some interstellar dust more effectively than visible light.",
+      "right": "The page labels the 3D arms, dust, stars and camera distances illustrative because astronomers observe the galaxy from inside its disk.",
+      "wrong": "The page labels the 3D arms, dust, stars and camera distances illustrative because astronomers observe the galaxy from inside its disk.",
       "skill": "evidence"
     },
     {
-      "q": "What does a rotation curve plot for a galaxy?",
+      "q": "Where should you move the hypothetical radial marker to match the Sun's approximate galactic distance?",
       "options": [
         {
-          "label": "The rate of telescope camera rotation"
+          "label": "About 50 light-years from the center"
         },
         {
-          "label": "The speed of Earth's daily rotation"
-        },
-        {
-          "label": "Orbital speed against distance from the galactic center",
+          "label": "About 26,000 light-years from the center",
           "correct": true
         },
         {
-          "label": "A galaxy's change in visible color every hour"
+          "label": "Exactly zero light-years from the center"
+        },
+        {
+          "label": "About 2.5 million light-years from the center"
         }
       ],
-      "right": "Rotation curves compare orbital motions at different galactic radii.",
-      "wrong": "Rotation curves compare orbital motions at different galactic radii.",
+      "right": "The lesson gives the Sun an approximate radial position of 26,000 light-years, within the Orion Spur.",
+      "wrong": "The lesson gives the Sun an approximate radial position of 26,000 light-years, within the Orion Spur.",
       "skill": "model"
     },
     {
-      "q": "Why can a radio telescope map some gas clouds obscured by visible dust?",
+      "q": "Why are the Milky Way's spiral-arm boundaries shown as fuzzy regions?",
       "options": [
         {
-          "label": "Every star emits identical radio wavelengths"
+          "label": "All arms are exactly the same distance from Earth"
         },
         {
-          "label": "Dust absorbs all radio waves equally"
+          "label": "The arms are rigid walls enclosing the Sun"
         },
         {
-          "label": "Certain radio emissions can pass through dust clouds",
+          "label": "The arms are solid rings in one plane"
+        },
+        {
+          "label": "The arms contain higher star densities without sharp edges",
           "correct": true
-        },
-        {
-          "label": "Radio telescopes can touch distant clouds"
         }
       ],
-      "right": "Radio observations can trace hydrogen and other gas even where optical light is strongly obscured.",
-      "wrong": "Radio observations can trace hydrogen and other gas even where optical light is strongly obscured.",
+      "right": "The limitations section says spiral arms are areas with increased star density and do not have hard physical walls.",
+      "wrong": "The limitations section says spiral arms are areas with increased star density and do not have hard physical walls.",
       "skill": "misconception"
     },
     {
@@ -5222,24 +5222,24 @@
       "skill": "application"
     },
     {
-      "q": "What do star clusters help astronomers trace in a galactic model?",
+      "q": "What remains fixed when the student moves a hypothetical point on the galactic distance ruler?",
       "options": [
         {
-          "label": "The exact number of black holes in the universe"
-        },
-        {
-          "label": "Some stellar populations and their spatial distribution",
+          "label": "The Sun reference at approximately 26,000 light-years",
           "correct": true
         },
         {
-          "label": "The physical location of every exoplanet"
+          "label": "The drawn arm boundaries become direct measurements"
         },
         {
-          "label": "Only the Earth's weather patterns"
+          "label": "The hypothetical point at the galactic center"
+        },
+        {
+          "label": "The disk must remain exactly 20,000 light-years across"
         }
       ],
-      "right": "Clusters provide observable locations and shared populations relevant to galactic structure.",
-      "wrong": "Clusters provide observable locations and shared populations relevant to galactic structure.",
+      "right": "The page lets visitors move a hypothetical radial marker, while the Sun's grounded 26,000-light-year reference stays fixed.",
+      "wrong": "The page lets visitors move a hypothetical radial marker, while the Sun's grounded 26,000-light-year reference stays fixed.",
       "skill": "concept"
     },
     {
@@ -5264,24 +5264,24 @@
       "skill": "evidence"
     },
     {
-      "q": "What is a galactic bar in the Milky Way model?",
+      "q": "What does the nominal 50,000-light-year disk radius in the Milky Way view mean?",
       "options": [
         {
-          "label": "The edge of the observable universe"
+          "label": "A photographed solid wall around the Milky Way"
         },
         {
-          "label": "A boundary that no star can cross"
+          "label": "The distance from Earth to the Andromeda Galaxy"
         },
         {
-          "label": "An elongated concentration of stars near the center",
+          "label": "The exact measured distance from the Sun to the galaxy center"
+        },
+        {
+          "label": "An illustrative reference radius, not a measured hard physical boundary",
           "correct": true
-        },
-        {
-          "label": "A solid metal rod across the whole galaxy"
         }
       ],
-      "right": "The Galactic bar is a large central stellar structure inferred from observations.",
-      "wrong": "The Galactic bar is a large central stellar structure inferred from observations.",
+      "right": "The page labels the 50,000-light-year disk radius nominal and says the Milky Way has no sharply measured outer physical edge.",
+      "wrong": "The page labels the 50,000-light-year disk radius nominal and says the Milky Way has no sharply measured outer physical edge.",
       "skill": "model"
     },
     {
@@ -5371,24 +5371,24 @@
       "skill": "evidence"
     },
     {
-      "q": "Does an irregular label prove a galaxy was formed only yesterday?",
+      "q": "Which pair of galaxies does the lesson name as examples of irregular dwarf galaxies?",
       "options": [
         {
-          "label": "Yes, irregular galaxies lack gravity"
+          "label": "The Sun and Jupiter"
         },
         {
-          "label": "Yes, all irregular galaxies are young"
-        },
-        {
-          "label": "No, shape alone cannot give a precise age or history",
+          "label": "The Large and Small Magellanic Clouds",
           "correct": true
         },
         {
-          "label": "No, irregular means it contains no stars"
+          "label": "The Earth and Moon"
+        },
+        {
+          "label": "Venus and Mars"
         }
       ],
-      "right": "Morphology is one clue, not a direct age measurement. Interactions and other processes affect appearance.",
-      "wrong": "Morphology is one clue, not a direct age measurement. Interactions and other processes affect appearance.",
+      "right": "The irregular-galaxy card names the Large and Small Magellanic Clouds as nearby irregular dwarf galaxies.",
+      "wrong": "The irregular-galaxy card names the Large and Small Magellanic Clouds as nearby irregular dwarf galaxies.",
       "skill": "misconception"
     },
     {
@@ -5455,108 +5455,108 @@
       "skill": "evidence"
     },
     {
-      "q": "A smooth oval galaxy is photographed at low resolution. What caution applies?",
+      "q": "What does the edge-on viewing-angle slider hide in the same spiral galaxy model?",
       "options": [
         {
-          "label": "All smooth galaxies have exactly the same mass"
-        },
-        {
-          "label": "Color proves its merger history"
-        },
-        {
-          "label": "Appearance may hide faint structures at that resolution",
+          "label": "The curved spiral arms become harder to identify",
           "correct": true
         },
         {
-          "label": "The galaxy must contain no stars"
+          "label": "It permanently changes to an elliptical galaxy"
+        },
+        {
+          "label": "Its stars instantly turn into rocks"
+        },
+        {
+          "label": "The galaxy stops containing stars"
         }
       ],
-      "right": "Limited resolution and sensitivity can obscure faint disks, arms, or disturbed features.",
-      "wrong": "Limited resolution and sensitivity can obscure faint disks, arms, or disturbed features.",
+      "right": "The lesson rotates one illustrative spiral disk from face-on toward edge-on to show how its arms become difficult to recognize.",
+      "wrong": "The lesson rotates one illustrative spiral disk from face-on toward edge-on to show how its arms become difficult to recognize.",
       "skill": "model"
     },
     {
-      "q": "Why would a star-forming spiral arm often appear blue in visible images?",
+      "q": "Which of the three pictured categories is described as having spiral arms and young stars?",
       "options": [
         {
-          "label": "The galaxy has no older stars"
-        },
-        {
-          "label": "Every star in the arm is the same age"
-        },
-        {
-          "label": "Bright young stars contribute blue light",
+          "label": "Spiral galaxies",
           "correct": true
         },
         {
-          "label": "Interstellar space has a blue paint layer"
+          "label": "A dwarf planet"
+        },
+        {
+          "label": "A single isolated star"
+        },
+        {
+          "label": "Elliptical galaxies"
         }
       ],
-      "right": "Young, massive, hot stars make some actively star-forming regions appear blue.",
-      "wrong": "Young, massive, hot stars make some actively star-forming regions appear blue.",
+      "right": "The lesson's spiral card says a disk contains curved arms of young stars and gas.",
+      "wrong": "The lesson's spiral card says a disk contains curved arms of young stars and gas.",
       "skill": "misconception"
     },
     {
-      "q": "Can a barred spiral still have curved arms?",
+      "q": "Which named large galaxy is presented as another spiral example alongside the Milky Way?",
       "options": [
         {
-          "label": "No, bars prevent any disk structure"
-        },
-        {
-          "label": "Only if it contains no central bulge"
-        },
-        {
-          "label": "Only when the galaxy is viewed through radio waves"
-        },
-        {
-          "label": "Yes, arms may extend from the ends of the bar",
+          "label": "Andromeda (M31)",
           "correct": true
+        },
+        {
+          "label": "M87"
+        },
+        {
+          "label": "Mercury"
+        },
+        {
+          "label": "The Small Magellanic Cloud"
         }
       ],
-      "right": "Many barred spirals show stellar arms connected to or extending beyond a central bar.",
-      "wrong": "Many barred spirals show stellar arms connected to or extending beyond a central bar.",
+      "right": "The lesson identifies Andromeda, also called M31, as another spiral galaxy and compares it with the Milky Way.",
+      "wrong": "The lesson identifies Andromeda, also called M31, as another spiral galaxy and compares it with the Milky Way.",
       "skill": "application"
     },
     {
-      "q": "Why might two different views of the same spiral be classified differently?",
+      "q": "Why can one disk galaxy appear as a thin line even though its actual shape stays the same?",
       "options": [
         {
-          "label": "Inclination and dust hide features at some angles",
+          "label": "It must lose all gravitational attraction"
+        },
+        {
+          "label": "Its star population instantly collapses"
+        },
+        {
+          "label": "An almost edge-on viewpoint compresses the disk in projection",
           "correct": true
         },
         {
-          "label": "A galaxy has only one possible wavelength"
-        },
-        {
-          "label": "The telescope changes gravity inside the galaxy"
-        },
-        {
-          "label": "The galaxy physically changes type with each photo"
+          "label": "The galaxy no longer has a disk"
         }
       ],
-      "right": "Viewing geometry and observing wavelengths affect which morphological details are visible.",
-      "wrong": "Viewing geometry and observing wavelengths affect which morphological details are visible.",
+      "right": "The galaxy viewing-angle lab explicitly rotates the same disk between face-on and edge-on projections without changing its classification.",
+      "wrong": "The galaxy viewing-angle lab explicitly rotates the same disk between face-on and edge-on projections without changing its classification.",
       "skill": "concept"
     },
     {
-      "q": "Which telescope observation helps identify ongoing star formation in a distant galaxy?",
+      "q": "Which description matches the elliptical galaxy example in the lesson?",
       "options": [
         {
-          "label": "Emission associated with young hot stars and gas",
+          "label": "An artist's reconstructed Solar System orbit"
+        },
+        {
+          "label": "A mostly smooth stellar glow with little gas for new-star formation",
           "correct": true
         },
         {
-          "label": "The location of Earth's Moon"
+          "label": "A disk displaying strong curving spiral arms"
         },
         {
-          "label": "Only the numerical file size"
-        },
-        {
-          "label": "The exact number of image colors"
+          "label": "A set of planets moving around one star"
         }
       ],
-      "right": "Young stellar populations and ionized gas provide evidence of active star formation.",
-      "wrong": "Young stellar populations and ionized gas provide evidence of active star formation.",
+      "right": "The elliptical card describes a smooth, rounded collection of mostly old stars with relatively little gas for new star formation.",
+      "wrong": "The elliptical card describes a smooth, rounded collection of mostly old stars with relatively little gas for new star formation.",
       "skill": "evidence"
     },
     {
@@ -5581,24 +5581,24 @@
       "skill": "model"
     },
     {
-      "q": "Why can galaxy classification be uncertain at high redshift?",
+      "q": "Does rotating a spiral model toward an edge-on view actually convert the galaxy into a different type?",
       "options": [
         {
-          "label": "Light travels faster from distant galaxies"
+          "label": "Yes, it converts its stars to gas giants"
         },
         {
-          "label": "Every galaxy becomes elliptical after one year"
+          "label": "Yes, it physically removes the spiral arms"
         },
         {
-          "label": "Galaxies stop producing radiation when distant"
+          "label": "Yes, it halves the real galaxy diameter"
         },
         {
-          "label": "Faint, small, redshifted images can hide morphology",
+          "label": "No, it changes only the projected appearance",
           "correct": true
         }
       ],
-      "right": "Resolution, surface brightness and wavelength shifting can limit the visible structural information.",
-      "wrong": "Resolution, surface brightness and wavelength shifting can limit the visible structural information.",
+      "right": "The interactive lesson distinguishes observation angle from actual intrinsic structure: projection does not change galaxy type.",
+      "wrong": "The interactive lesson distinguishes observation angle from actual intrinsic structure: projection does not change galaxy type.",
       "skill": "misconception"
     }
   ],
@@ -5688,45 +5688,45 @@
       "skill": "application"
     },
     {
-      "q": "A nebula image has three colors assigned to oxygen, hydrogen and sulfur emission. What is it?",
+      "q": "What do the blue, green and red display colors in Hubble's processed Pillars image represent?",
       "options": [
         {
-          "label": "A measurement of nebula mass from color alone"
+          "label": "The direction every dust particle is moving"
         },
         {
-          "label": "A time-lapse of planet rotation"
+          "label": "A single unfiltered natural-color exposure"
         },
         {
-          "label": "A scientifically mapped emission-line composite",
+          "label": "The actual temperatures of every star"
+        },
+        {
+          "label": "Different telescope filters mapped into visible display colors",
           "correct": true
-        },
-        {
-          "label": "An unaided-eye color photograph"
         }
       ],
-      "right": "Emission-line imagery can map separately measured bands onto visible display colors.",
-      "wrong": "Emission-line imagery can map separately measured bands onto visible display colors.",
+      "right": "The lesson lists Hubble filters F502N, F657N and F673N mapped to blue, green and red for a processed composite.",
+      "wrong": "The lesson lists Hubble filters F502N, F657N and F673N mapped to blue, green and red for a processed composite.",
       "skill": "application"
     },
     {
-      "q": "What does a scale bar provide in a telescope image?",
+      "q": "What should a learner compare before treating differences in Hubble and Webb images as real change over time?",
       "options": [
         {
-          "label": "A count of every atom in the image"
+          "label": "Only which photo was posted first online"
         },
         {
-          "label": "A proof that every color is natural"
-        },
-        {
-          "label": "A guarantee that objects have equal mass"
-        },
-        {
-          "label": "A way to relate image distances to a stated angular or physical scale",
+          "label": "Instruments, wavelengths, filters, exposure and processing",
           "correct": true
+        },
+        {
+          "label": "Only the color of the browser background"
+        },
+        {
+          "label": "Only the file type of the downloaded pictures"
         }
       ],
-      "right": "A scale bar lets viewers estimate apparent or physical separations under the stated assumptions.",
-      "wrong": "A scale bar lets viewers estimate apparent or physical separations under the stated assumptions.",
+      "right": "The Hubble/Webb lab warns that different instruments, filters, cropping and image processing affect the view, so differences are not evidence of growth over eight years.",
+      "wrong": "The Hubble/Webb lab warns that different instruments, filters, cropping and image processing affect the view, so differences are not evidence of growth over eight years.",
       "skill": "concept"
     },
     {
@@ -5772,24 +5772,24 @@
       "skill": "model"
     },
     {
-      "q": "If an image is cropped tightly around a galaxy, what can be lost?",
+      "q": "Why does cropping the Hubble and Webb Pillars images require caution?",
       "options": [
         {
-          "label": "The photons already recorded in the original"
+          "label": "Both crops must show exactly the same pixels"
         },
         {
-          "label": "The telescope's physical orbit"
-        },
-        {
-          "label": "The galaxy's intrinsic gravitational mass"
-        },
-        {
-          "label": "Its broader environment and nearby companions",
+          "label": "The two crops are not pixel-registered, so apparent shifts are not measured motions",
           "correct": true
+        },
+        {
+          "label": "A crop proves the nebula changed between observations"
+        },
+        {
+          "label": "Cropping reveals the exact orbital speed of every star"
         }
       ],
-      "right": "Cropping changes context and apparent composition, not the underlying astronomical source.",
-      "wrong": "Cropping changes context and apparent composition, not the underlying astronomical source.",
+      "right": "The page explicitly says the independently cropped Hubble and Webb halves are not aligned pixel-for-pixel and shifts are not evidence of motions.",
+      "wrong": "The page explicitly says the independently cropped Hubble and Webb halves are not aligned pixel-for-pixel and shifts are not evidence of motions.",
       "skill": "misconception"
     },
     {
@@ -5814,24 +5814,24 @@
       "skill": "application"
     },
     {
-      "q": "Why can an astronomical object appear brighter in a longer exposure?",
+      "q": "Why can the Webb near-infrared Pillars view show more stars through dusty regions than the Hubble visible view?",
       "options": [
         {
-          "label": "Its surface becomes hotter by definition"
-        },
-        {
-          "label": "More light is accumulated by the detector",
+          "label": "The two telescopes observe different wavelengths and filters",
           "correct": true
         },
         {
-          "label": "Its mass always doubles during the exposure"
+          "label": "The 2014 image was deliberately drawn by an artist"
         },
         {
-          "label": "It physically moves closer to Earth"
+          "label": "Hubble pictures contain no actual observation data"
+        },
+        {
+          "label": "The stars were all created during the eight-year gap"
         }
       ],
-      "right": "Longer integration can reveal fainter signals without any intrinsic change in the observed object.",
-      "wrong": "Longer integration can reveal fainter signals without any intrinsic change in the observed object.",
+      "right": "The page explains that Webb near-infrared observations reveal more embedded stars and dust details than Hubble visible-light observations; it is not a time-lapse.",
+      "wrong": "The page explains that Webb near-infrared observations reveal more embedded stars and dust details than Hubble visible-light observations; it is not a time-lapse.",
       "skill": "concept"
     },
     {
@@ -5856,24 +5856,24 @@
       "skill": "evidence"
     },
     {
-      "q": "Can two images of the same galaxy have different apparent size because of field of view?",
+      "q": "What should a student avoid concluding from the independent Hubble and Webb crops of the Pillars?",
       "options": [
         {
-          "label": "No, image scale is always identical between telescopes"
+          "label": "That both crops come from observations"
         },
         {
-          "label": "No, galaxies can be photographed only once"
-        },
-        {
-          "label": "Yes, different crops and pixel scales change its displayed extent",
+          "label": "That apparent shifts are direct measurements of stars moving during eight years",
           "correct": true
         },
         {
-          "label": "Only if the galaxy stops rotating"
+          "label": "That color layers were processed for display"
+        },
+        {
+          "label": "That the instruments use different wavelength filters"
         }
       ],
-      "right": "Visual size on the screen depends on zoom and field of view rather than only physical dimensions.",
-      "wrong": "Visual size on the screen depends on zoom and field of view rather than only physical dimensions.",
+      "right": "The two crops are not pixel-registered; apparent motion and one-to-one star correspondence cannot be inferred from their different framing.",
+      "wrong": "The two crops are not pixel-registered; apparent motion and one-to-one star correspondence cannot be inferred from their different framing.",
       "skill": "model"
     },
     {
@@ -5900,24 +5900,24 @@
   ],
   "/moon/earth-moon-scale/": [
     {
-      "q": "About how many Earth diameters fit into the average center-to-center Earth–Moon distance?",
+      "q": "What changes when the model switches from the mean to the closer Earth–Moon separation?",
       "options": [
         {
-          "label": "About 300"
+          "label": "The Earth's radius becomes zero"
         },
         {
-          "label": "About 30",
+          "label": "The Moon doubles its physical diameter"
+        },
+        {
+          "label": "The center-to-center gap decreases, while both body diameters stay the same",
           "correct": true
         },
         {
-          "label": "About 10"
-        },
-        {
-          "label": "About 3"
+          "label": "Both bodies move farther apart by a full astronomical unit"
         }
       ],
-      "right": "The typical Earth–Moon distance is roughly 30 Earth diameters.",
-      "wrong": "The typical Earth–Moon distance is roughly 30 Earth diameters.",
+      "right": "The Earth–Moon distance control compares roughly 363,300 km, 384,400 km and 405,500 km center separations while keeping the two body diameters and ruler unchanged.",
+      "wrong": "The Earth–Moon distance control compares roughly 363,300 km, 384,400 km and 405,500 km center separations while keeping the two body diameters and ruler unchanged.",
       "skill": "application"
     },
     {
@@ -5963,24 +5963,24 @@
       "skill": "model"
     },
     {
-      "q": "Why is the Earth–Moon true-scale layout easier to see than the full Solar System on a phone?",
+      "q": "Why does the page include a separate true-scale ruler below the perspective camera journey?",
       "options": [
         {
-          "label": "Both objects are larger than Jupiter"
+          "label": "To hide the distance between the bodies"
         },
         {
-          "label": "The Moon is made of reflected sunlight"
+          "label": "To model an exact spacecraft journey time"
         },
         {
-          "label": "All their orbits are perfectly circular"
+          "label": "To show the Moon at twice its true diameter"
         },
         {
-          "label": "Its separation relative to object sizes is much smaller",
+          "label": "To preserve both body size ratios and the real Earth–Moon center gap without perspective distortion",
           "correct": true
         }
       ],
-      "right": "The Solar System’s interplanetary separations span far larger size ratios than the Earth–Moon pair.",
-      "wrong": "The Solar System’s interplanetary separations span far larger size ratios than the Earth–Moon pair.",
+      "right": "The lesson states the separate ruler shows Earth and Moon at proportional diameters with their real center-to-center gap, unlike the illustrative perspective journey.",
+      "wrong": "The lesson states the separate ruler shows Earth and Moon at proportional diameters with their real center-to-center gap, unlike the illustrative perspective journey.",
       "skill": "evidence"
     },
     {
@@ -6173,24 +6173,24 @@
       "skill": "model"
     },
     {
-      "q": "Why is the Moon's apparent disk size almost unchanged during a short night despite its orbit?",
+      "q": "What does the 12.5-second Earth-to-Moon perspective journey NOT represent?",
       "options": [
         {
-          "label": "It has no orbital motion"
+          "label": "A model using proportional body sizes"
         },
         {
-          "label": "The Moon is farther away than every planet"
+          "label": "A conceptual viewpoint moving between objects"
         },
         {
-          "label": "Its distance changes slowly relative to the length of one night",
+          "label": "Actual spacecraft travel time or the Moon's present position",
           "correct": true
         },
         {
-          "label": "Its diameter doubles and halves hourly"
+          "label": "An illustrated shift in how large Earth and Moon appear"
         }
       ],
-      "right": "The Moon's orbital distance changes on multi-day timescales rather than abruptly each hour.",
-      "wrong": "The Moon's orbital distance changes on multi-day timescales rather than abruptly each hour.",
+      "right": "The journey is a 12.5-second conceptual visualization; the page says its playback duration is not a real spacecraft speed or live lunar position.",
+      "wrong": "The journey is a 12.5-second conceptual visualization; the page says its playback duration is not a real spacecraft speed or live lunar position.",
       "skill": "misconception"
     }
   ],
@@ -6322,66 +6322,66 @@
       "skill": "concept"
     },
     {
-      "q": "What does the umbra represent during an eclipse?",
+      "q": "At what locations does the tilted Moon orbit intersect Earth's orbital plane?",
       "options": [
         {
-          "label": "The portion of space containing no gravity"
+          "label": "At exactly the Sun's center each month"
         },
         {
-          "label": "The brightest point in the atmosphere"
+          "label": "At every new and full Moon regardless of geometry"
         },
         {
-          "label": "The darkest region of a body's shadow",
+          "label": "At two orbital nodes",
           "correct": true
         },
         {
-          "label": "A ring of reflected infrared light"
+          "label": "Only inside Earth's atmosphere"
         }
       ],
-      "right": "An umbra is the central shadow region where the light source is blocked completely.",
-      "wrong": "An umbra is the central shadow region where the light source is blocked completely.",
+      "right": "The eclipse lesson defines the two nodes where the Moon's tilted orbital plane intersects Earth's orbital plane.",
+      "wrong": "The eclipse lesson defines the two nodes where the Moon's tilted orbital plane intersects Earth's orbital plane.",
       "skill": "evidence"
     },
     {
-      "q": "Why can a partial solar eclipse be visible outside the narrow path of totality?",
+      "q": "In the orbital-node simulator, what does rotating the node line toward the Sun–Earth direction change?",
       "options": [
         {
-          "label": "The Moon covers the entire Earth"
-        },
-        {
-          "label": "The Moon's penumbra reaches a wider region",
+          "label": "Whether the Moon's new/full positions can line up near the plane",
           "correct": true
         },
         {
-          "label": "Earth has no atmosphere"
+          "label": "The real Moon's average diameter"
         },
         {
-          "label": "The Sun's light stops travelling outside the path"
+          "label": "The length of an astronomical unit"
+        },
+        {
+          "label": "The Sun's true mass and lifetime"
         }
       ],
-      "right": "The penumbral shadow covers a wider area than the narrow umbral track.",
-      "wrong": "The penumbral shadow covers a wider area than the narrow umbral track.",
+      "right": "Node direction is a model control for whether new/full Moon positions coincide with orbital-plane crossings; it does not predict an actual eclipse.",
+      "wrong": "Node direction is a model control for whether new/full Moon positions coincide with orbital-plane crossings; it does not predict an actual eclipse.",
       "skill": "model"
     },
     {
-      "q": "Why can the eclipsed Moon appear reddish during total lunar eclipse?",
+      "q": "Why does the lesson draw the lunar orbital tilt as 15° rather than its real approximately 5.1°?",
       "options": [
         {
-          "label": "Earth's atmosphere bends and scatters sunlight into the shadow",
+          "label": "To show the Sun physically moving below the orbit"
+        },
+        {
+          "label": "Because the Moon's inclination triples during eclipses"
+        },
+        {
+          "label": "To make the inclined orbit easier to see",
           "correct": true
         },
         {
-          "label": "The Moon heats into a glowing red star"
-        },
-        {
-          "label": "The Moon turns toward its permanently red far side"
-        },
-        {
-          "label": "Mars shines directly through the Moon"
+          "label": "Because NASA reports a permanent 15° tilt"
         }
       ],
-      "right": "Sunlight filtered through Earth's atmosphere can illuminate the Moon with reddish light.",
-      "wrong": "Sunlight filtered through Earth's atmosphere can illuminate the Moon with reddish light.",
+      "right": "The page states that the 3D teaching diagram exaggerates inclination to 15° to make the real ~5.1° tilt visible.",
+      "wrong": "The page states that the 3D teaching diagram exaggerates inclination to 15° to make the real ~5.1° tilt visible.",
       "skill": "misconception"
     },
     {
@@ -6406,66 +6406,66 @@
       "skill": "application"
     },
     {
-      "q": "During totality of a solar eclipse, what is completely covered from the viewer's location?",
+      "q": "What does the eclipse lab deliberately NOT calculate?",
       "options": [
         {
-          "label": "Every layer of the solar corona"
+          "label": "A comparison of new-Moon and full-Moon alignment"
         },
         {
-          "label": "The Moon's far-side hemisphere"
+          "label": "A side view of the tilted lunar orbit"
         },
         {
-          "label": "Earth's entire night sky"
-        },
-        {
-          "label": "The Sun's bright photosphere",
+          "label": "The exact timing and shadow path of a future eclipse",
           "correct": true
+        },
+        {
+          "label": "A simplified node-line orientation"
         }
       ],
-      "right": "The lunar disk can hide the bright photosphere while the solar corona remains visible.",
-      "wrong": "The lunar disk can hide the bright photosphere while the solar corona remains visible.",
+      "right": "The eclipse model explicitly states it is not a forecast; it demonstrates geometry but does not solve exact node timing or shadow sizes.",
+      "wrong": "The eclipse model explicitly states it is not a forecast; it demonstrates geometry but does not solve exact node timing or shadow sizes.",
       "skill": "concept"
     },
     {
-      "q": "Which factor determines whether a particular city sees a total rather than partial solar eclipse?",
+      "q": "Which two conditions must both hold for the lesson's simple eclipse alignment?",
       "options": [
         {
-          "label": "The local calendar language"
+          "label": "A new Moon and permanently zero gravity"
         },
         {
-          "label": "The name of the city's time zone"
-        },
-        {
-          "label": "The number of nighttime streetlights"
-        },
-        {
-          "label": "Its position within or outside the narrow umbral path",
+          "label": "A new/full phase and the Moon close to an orbital node",
           "correct": true
+        },
+        {
+          "label": "A quarter Moon and an eclipse every week"
+        },
+        {
+          "label": "Any full Moon and a fixed 90° node direction"
         }
       ],
-      "right": "Totality requires the observer to be within the Moon's umbral shadow track.",
-      "wrong": "Totality requires the observer to be within the Moon's umbral shadow track.",
+      "right": "The page explains that new or full phase alone is insufficient: the Moon must be near a node of its tilted orbit.",
+      "wrong": "The page explains that new or full phase alone is insufficient: the Moon must be near a node of its tilted orbit.",
       "skill": "evidence"
     },
     {
-      "q": "Why can observers on Earth's night side watch a lunar eclipse together over a wide region?",
+      "q": "If a new Moon passes above the ecliptic plane in the model, why is there no solar eclipse?",
       "options": [
         {
-          "label": "A solar-eclipse umbra covers that whole hemisphere"
+          "label": "Its physical diameter becomes zero"
         },
         {
-          "label": "They share a view of Earth-shadowed Moon",
+          "label": "It misses the necessary Sun–Earth–Moon alignment",
           "correct": true
         },
         {
-          "label": "The Moon is visible equally from every point on Earth"
+          "label": "Earth moves instantly outside the Solar System"
         },
         {
-          "label": "The Sun is directly overhead at midnight"
+          "label": "The Moon stops receiving sunlight"
         }
       ],
-      "right": "A lunar eclipse is visible from the night side wherever the eclipsed Moon is above the horizon.",
-      "wrong": "A lunar eclipse is visible from the night side wherever the eclipsed Moon is above the horizon.",
+      "right": "With tilt active and nodes turned away, the Moon passes above/below Earth's orbital plane at new Moon, so the three bodies are not aligned.",
+      "wrong": "With tilt active and nodes turned away, the Moon passes above/below Earth's orbital plane at new Moon, so the three bodies are not aligned.",
       "skill": "model"
     },
     {
@@ -6830,24 +6830,24 @@
       "skill": "evidence"
     },
     {
-      "q": "Does the lunar “far side” mean it always remains dark?",
+      "q": "What fraction of the Moon's surface can we see from Earth over time because of small librations?",
       "options": [
         {
-          "label": "No, it is lit only by Earth"
+          "label": "Only 10%"
         },
         {
-          "label": "No, it receives sunlight during each lunar orbit",
+          "label": "Exactly 25% of the surface"
+        },
+        {
+          "label": "Exactly 100% every day"
+        },
+        {
+          "label": "About 59%",
           "correct": true
-        },
-        {
-          "label": "Yes, no sunlight ever reaches it"
-        },
-        {
-          "label": "Only during solar eclipses"
         }
       ],
-      "right": "The far side receives sunlight; “far” describes which side faces away from Earth, not permanent darkness.",
-      "wrong": "The far side receives sunlight; “far” describes which side faces away from Earth, not permanent darkness.",
+      "right": "The tidal-locking page states that librations let us see about 59 percent of the lunar surface over time, though the same hemisphere usually faces Earth.",
+      "wrong": "The tidal-locking page states that librations let us see about 59 percent of the lunar surface over time, though the same hemisphere usually faces Earth.",
       "skill": "application"
     },
     {
@@ -6914,45 +6914,45 @@
       "skill": "evidence"
     },
     {
-      "q": "Does the Moon's near side receive a full sunlight cycle?",
+      "q": "In the lesson, what change creates the hypothetical non-locked Moon comparison?",
       "options": [
         {
-          "label": "Yes, over roughly one synodic month",
+          "label": "The surface marker no longer remains pointed toward Earth over an orbit",
           "correct": true
         },
         {
-          "label": "Only when all stars turn off"
+          "label": "The orbit takes exactly one Earth day"
         },
         {
-          "label": "Only if Earth stops rotating"
+          "label": "Earth loses its gravitational attraction"
         },
         {
-          "label": "No, it always faces the Sun"
+          "label": "The Moon becomes physically twice as large"
         }
       ],
-      "right": "The near side faces Earth, not the Sun; the Sun illuminates it across the lunar month.",
-      "wrong": "The near side faces Earth, not the Sun; the Sun illuminates it across the lunar month.",
+      "right": "Switching from tidally locked to the hypothetical non-locked state shows that lunar surface orientation would change as the Moon orbits.",
+      "wrong": "Switching from tidally locked to the hypothetical non-locked state shows that lunar surface orientation would change as the Moon orbits.",
       "skill": "model"
     },
     {
-      "q": "What does a tidal bulge do to a rotating moon over very long periods?",
+      "q": "How does the page explain the original cause of the Moon slowing into tidal locking?",
       "options": [
         {
-          "label": "It prevents any gravitational pull"
+          "label": "The Moon stopped being affected by Earth's gravity"
         },
         {
-          "label": "It can create torques that change the spin rate",
+          "label": "Sunlight permanently blocked the near side"
+        },
+        {
+          "label": "The Moon suddenly doubled its orbital period overnight"
+        },
+        {
+          "label": "Tidal forces from Earth dissipated energy in the Moon over long times",
           "correct": true
-        },
-        {
-          "label": "It makes the moon a perfectly rigid sphere instantly"
-        },
-        {
-          "label": "It increases the speed of light"
         }
       ],
-      "right": "Gravitational tides exchange angular momentum and can evolve rotation toward synchronous states.",
-      "wrong": "Gravitational tides exchange angular momentum and can evolve rotation toward synchronous states.",
+      "right": "The lesson explicitly says Earth's tidal forces dissipated lunar rotational energy and gradually slowed the Moon into synchronous rotation.",
+      "wrong": "The lesson explicitly says Earth's tidal forces dissipated lunar rotational energy and gradually slowed the Moon into synchronous rotation.",
       "skill": "misconception"
     },
     {
@@ -6998,24 +6998,24 @@
       "skill": "concept"
     },
     {
-      "q": "What is the far side of the Moon?",
+      "q": "Which physical effects does the simple 12-second tidal-locking orbit leave out?",
       "options": [
         {
-          "label": "The hemisphere that never sees the Sun"
-        },
-        {
-          "label": "The hemisphere usually facing away from Earth",
+          "label": "Lunar orbital tilt, eccentricity and libration",
           "correct": true
         },
         {
-          "label": "The side below the lunar south pole only"
+          "label": "An idealized 1:1 rotation-to-orbit relationship"
         },
         {
-          "label": "The hemisphere containing no craters"
+          "label": "The fact that the Moon orbits Earth"
+        },
+        {
+          "label": "The Moon's physical rotation in space"
         }
       ],
-      "right": "Far side names orientation relative to Earth; it does not mean permanently unlit.",
-      "wrong": "Far side names orientation relative to Earth; it does not mean permanently unlit.",
+      "right": "The page labels its 12-second model idealized, omitting lunar tilt, eccentricity and libration while illustrating synchronous spin.",
+      "wrong": "The page labels its 12-second model idealized, omitting lunar tilt, eccentricity and libration while illustrating synchronous spin.",
       "skill": "evidence"
     },
     {
@@ -7040,24 +7040,24 @@
       "skill": "model"
     },
     {
-      "q": "Why might a tidally locked exoplanet have a persistent day and night side?",
+      "q": "Which model setting makes the red surface marker remain Earth-facing during the whole teaching orbit?",
       "options": [
         {
-          "label": "It must have an atmosphere of pure oxygen"
+          "label": "Replace the Moon with a distant galaxy"
         },
         {
-          "label": "Its rotation is synchronized to its orbit around the star",
+          "label": "Tidally locked (real)",
           "correct": true
         },
         {
-          "label": "All planets have no rotation"
+          "label": "Pause after one-quarter of an orbit"
         },
         {
-          "label": "It is closer to the Sun than Earth"
+          "label": "Not locked (hypothetical)"
         }
       ],
-      "right": "In a simple 1:1 star-planet spin–orbit resonance, one hemisphere faces the star while the other faces away.",
-      "wrong": "In a simple 1:1 star-planet spin–orbit resonance, one hemisphere faces the star while the other faces away.",
+      "right": "The tidal-locking control compares the real synchronous Moon, where the marker stays Earth-facing, with a hypothetical non-locked example.",
+      "wrong": "The tidal-locking control compares the real synchronous Moon, where the marker stays Earth-facing, with a hypothetical non-locked example.",
       "skill": "misconception"
     }
   ],
@@ -7189,24 +7189,24 @@
       "skill": "concept"
     },
     {
-      "q": "Why do high tides generally shift later each civil day in many locations?",
+      "q": "What is the 12-second observer rotation in the tidal lab intended to represent?",
       "options": [
         {
-          "label": "Earth's diameter shrinks each night"
+          "label": "The speed of the Moon around the Sun"
         },
         {
-          "label": "The Moon moves along its orbit as Earth rotates",
+          "label": "A real ocean-level forecast for a named coast"
+        },
+        {
+          "label": "The exact time between two real high tides"
+        },
+        {
+          "label": "A compressed conceptual movement across two tidal bulges",
           "correct": true
-        },
-        {
-          "label": "The Sun stops rising for an hour"
-        },
-        {
-          "label": "Ocean depth becomes constant everywhere"
         }
       ],
-      "right": "The Moon's changing orbital position shifts the approximate lunar tide cycle relative to the solar clock.",
-      "wrong": "The Moon's changing orbital position shifts the approximate lunar tide cycle relative to the solar clock.",
+      "right": "The page labels its 12-second observer cycle illustrative rather than a real lunar day, coast-specific timing or measured high-tide series.",
+      "wrong": "The page labels its 12-second observer cycle illustrative rather than a real lunar day, coast-specific timing or measured high-tide series.",
       "skill": "evidence"
     },
     {
@@ -7336,24 +7336,24 @@
       "skill": "model"
     },
     {
-      "q": "What is the difference between a spring tide and a storm surge?",
+      "q": "Why should the translucent 3D water shell not be read as an actual coastline tide-height forecast?",
       "options": [
         {
-          "label": "A storm surge is caused by the lunar phases alone"
+          "label": "It models real-time satellite measurements"
         },
         {
-          "label": "A spring tide is always a tsunami"
+          "label": "It includes all ocean currents and local resonance"
         },
         {
-          "label": "A spring tide follows gravitational alignment; a surge follows weather",
+          "label": "It measures exact sea-level rise at every shore"
+        },
+        {
+          "label": "It exaggerates static equilibrium bulges and omits basin and continental effects",
           "correct": true
-        },
-        {
-          "label": "Both refer only to the season of spring"
         }
       ],
-      "right": "Storm surge is driven by wind and atmospheric pressure; astronomical spring tides relate to Sun–Moon geometry.",
-      "wrong": "Storm surge is driven by wind and atmospheric pressure; astronomical spring tides relate to Sun–Moon geometry.",
+      "right": "The lesson explicitly labels its water shell a static, greatly exaggerated equilibrium tide-force model that omits continents, basin resonance and local delays.",
+      "wrong": "The lesson explicitly labels its water shell a static, greatly exaggerated equilibrium tide-force model that omits continents, basin resonance and local delays.",
       "skill": "misconception"
     }
   ],
@@ -7422,45 +7422,45 @@
       "skill": "model"
     },
     {
-      "q": "Why do more massive stars tend to use their nuclear fuel faster despite having more fuel?",
+      "q": "Why does the 1.55-second stage animation not tell you how long each real stellar stage lasts?",
       "options": [
         {
-          "label": "They contain no hydrogen"
-        },
-        {
-          "label": "They are closer to the Sun"
-        },
-        {
-          "label": "Their cores typically run at much higher luminosity and fusion rates",
+          "label": "The teaching sequence is not time-proportional to billions or millions of real years",
           "correct": true
         },
         {
-          "label": "They stop using gravity"
+          "label": "Massive and Sun-like stars have identical lifetimes"
+        },
+        {
+          "label": "Every star actually evolves in 1.55 seconds"
+        },
+        {
+          "label": "The animation measures each star's true orbital period"
         }
       ],
-      "right": "Massive stars often burn fuel much faster and have shorter lifetimes than lower-mass stars.",
-      "wrong": "Massive stars often burn fuel much faster and have shorter lifetimes than lower-mass stars.",
+      "right": "The star-cycle page labels the step-through duration illustrative and not proportional to stellar lifetimes, which vary enormously by mass and stage.",
+      "wrong": "The star-cycle page labels the step-through duration illustrative and not proportional to stellar lifetimes, which vary enormously by mass and stage.",
       "skill": "misconception"
     },
     {
-      "q": "Why do lower-mass red dwarf stars typically live longer than very massive stars?",
+      "q": "What does the main-sequence duration comparison show for a Sun-like versus a very massive star?",
       "options": [
         {
-          "label": "They have no nuclear reactions"
+          "label": "Main-sequence duration is identical regardless of mass"
         },
         {
-          "label": "They consume fuel much more slowly",
+          "label": "Both classes spend exactly 12 seconds on the main sequence"
+        },
+        {
+          "label": "A Sun-like star burns hydrogen for billions of years; a very massive star may take only millions",
           "correct": true
         },
         {
-          "label": "They always contain less hydrogen than any giant star"
-        },
-        {
-          "label": "They cannot emit visible light"
+          "label": "A very massive star always has a longer main sequence than the Sun"
         }
       ],
-      "right": "Small stars can have lower fusion rates and long lifetimes despite smaller total fuel stores.",
-      "wrong": "Small stars can have lower fusion rates and long lifetimes despite smaller total fuel stores.",
+      "right": "The lesson gives about ten billion years for the Sun's main sequence but only a few million years for some very massive stars; animation timing is not physical.",
+      "wrong": "The lesson gives about ten billion years for the Sun's main sequence but only a few million years for some very massive stars; animation timing is not physical.",
       "skill": "application"
     },
     {
@@ -7781,24 +7781,24 @@
       "skill": "concept"
     },
     {
-      "q": "If a spaceship travels one tenth of light speed, how long would an ideal 1 light-year trip take ignoring acceleration?",
+      "q": "Which nearby star in the lesson's distance ladder is about 4.25 light-years away?",
       "options": [
         {
-          "label": "About one year"
+          "label": "The Sun"
         },
         {
-          "label": "About ten years",
+          "label": "The center of the Milky Way"
+        },
+        {
+          "label": "Proxima Centauri",
           "correct": true
         },
         {
-          "label": "About one hundred years"
-        },
-        {
-          "label": "About one tenth of a year"
+          "label": "Polaris"
         }
       ],
-      "right": "Travel time is distance divided by speed, so one light-year at 0.1c takes about ten years in this simple frame.",
-      "wrong": "Travel time is distance divided by speed, so one light-year at 0.1c takes about ten years in this simple frame.",
+      "right": "The page lists Proxima Centauri at about 4.25 light-years, while sunlight takes roughly 8.3 minutes and Polaris is hundreds of light-years away.",
+      "wrong": "The page lists Proxima Centauri at about 4.25 light-years, while sunlight takes roughly 8.3 minutes and Polaris is hundreds of light-years away.",
       "skill": "evidence"
     },
     {
@@ -7823,45 +7823,45 @@
       "skill": "model"
     },
     {
-      "q": "Why can we see a supernova that exploded long before humans existed?",
+      "q": "About how old is the starlight reaching us from Polaris in the lesson's representative distance ladder?",
       "options": [
         {
-          "label": "The event happened only when our telescope was switched on"
+          "label": "About eight minutes"
         },
         {
-          "label": "The explosion can send information backward in time"
+          "label": "About 2.5 million years"
         },
         {
-          "label": "Light travels instantly between stars"
-        },
-        {
-          "label": "Its light took a long time to reach us",
+          "label": "About 433 years",
           "correct": true
+        },
+        {
+          "label": "About 1.3 seconds"
         }
       ],
-      "right": "Distant objects are observed as they were when their light began the journey toward us.",
-      "wrong": "Distant objects are observed as they were when their light began the journey toward us.",
+      "right": "The light-year lesson gives Polaris an approximate distance of 433 light-years, so the light seen now left roughly 433 years earlier.",
+      "wrong": "The light-year lesson gives Polaris an approximate distance of 433 light-years, so the light seen now left roughly 433 years earlier.",
       "skill": "misconception"
     },
     {
-      "q": "If light from a galaxy has travelled 100 million years, which is a fair statement in a simple static-distance approximation?",
+      "q": "If Andromeda is about 2.5 million light-years away, what is the observation showing?",
       "options": [
         {
-          "label": "Its stars stopped aging after sending light"
+          "label": "A picture from a telescope outside our galaxy that observed no light"
         },
         {
-          "label": "We view events from roughly 100 million years ago",
+          "label": "Light that left the galaxy roughly 2.5 million years before reaching us",
           "correct": true
         },
         {
-          "label": "The galaxy is always exactly 100 million light-years away today"
+          "label": "How the galaxy looks at exactly this instant"
         },
         {
-          "label": "The galaxy must be only 100 million years old"
+          "label": "A journey completed by a spacecraft in ten seconds"
         }
       ],
-      "right": "Lookback time describes when observed light was emitted; cosmic expansion complicates current-distance conversion.",
-      "wrong": "Lookback time describes when observed light was emitted; cosmic expansion complicates current-distance conversion.",
+      "right": "The distance ladder gives Andromeda roughly 2.5 million light-years, so its arriving light records the past rather than the galaxy's present state.",
+      "wrong": "The distance ladder gives Andromeda roughly 2.5 million light-years, so its arriving light records the past rather than the galaxy's present state.",
       "skill": "application"
     },
     {
@@ -8182,24 +8182,24 @@
       "skill": "concept"
     },
     {
-      "q": "Why is an atom-to-galaxy illustration necessarily a simplified comparison?",
+      "q": "Why does this page warn against treating all eight scale chapters as one true-scale photograph?",
       "options": [
         {
-          "label": "Every intermediate object can be represented at life size"
+          "label": "The listed measurement types all mean exactly the same thing"
         },
         {
-          "label": "Atoms and galaxies have identical shapes and dimensions"
+          "label": "NASA photographed the whole observable universe in one frame"
         },
         {
-          "label": "The physical size range spans extraordinarily many powers of ten",
+          "label": "Each uses a different reference such as height, diameter, span or separation",
           "correct": true
         },
         {
-          "label": "Photons cannot travel across different scales"
+          "label": "Each scene uses a continuous physical spacecraft flythrough"
         }
       ],
-      "right": "One compact image cannot show every dimension from atomic to galactic size at the same true scale.",
-      "wrong": "One compact image cannot show every dimension from atomic to galactic size at the same true scale.",
+      "right": "The lesson's eight-step montage mixes human height, planet diameters, orbital span and distances; the 27-decade ruler supplies the numerical comparison.",
+      "wrong": "The lesson's eight-step montage mixes human height, planet diameters, orbital span and distances; the 27-decade ruler supplies the numerical comparison.",
       "skill": "evidence"
     },
     {

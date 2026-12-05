@@ -49,6 +49,8 @@ jobs:
           python3 ci/verify_user_flows.py
           python3 ci/verify_classroom_preview.py
           python3 ci/verify_quiz_item_quality.py
+          python3 ci/verify_quiz_lesson_alignment.py
+          python3 ci/test_quiz_lesson_alignment.py
           node services/quiz-insights/generate-catalog.mjs --check
           python3 ci/verify_quiz_insights.py
           python3 ci/verify_learning_quiz_coverage.py

@@ -1,0 +1,1854 @@
+{
+  "schemaVersion": 1,
+  "source": "pre_quiz_page_content_html",
+  "pages": {
+    "/": [
+      {
+        "questionId": "0-5696f4094487ef7d",
+        "evidenceQuote": "01 / True distance Could you walk to Neptune in a school hallway? Explore a 30 AU ruler"
+      },
+      {
+        "questionId": "1-70829aa5c72bb2c3",
+        "evidenceQuote": "The drawn planetary diameters share one linear scale (Earth = 14px; Jupiter = 11.21×). Orbital gaps do not. Select a planet for actual diameter and volume ratios."
+      },
+      {
+        "questionId": "2-8c6aea4be6bba09d",
+        "evidenceQuote": "pproximate planetary diameters relative to Earth. Orbital distances are intentionally not represented here; mixing both scales on one compact graphic would be misleading — see why, in detail ↗ , or check the real distance scale ↗ separately"
+      },
+      {
+        "questionId": "3-e7c87f7f2dddcc00",
+        "evidenceQuote": "The drawn planetary diameters share one linear scale (Earth = 14px; Jupiter = 11.21×). Orbital gaps do not. Select a planet for actual diameter and volume ratios."
+      },
+      {
+        "questionId": "4-2156ff8f61d2d04a",
+        "evidenceQuote": "Source: NASA Science, planet sizes ↗ · checked 2026"
+      },
+      {
+        "questionId": "5-d449e398a176b434",
+        "evidenceQuote": "The drawn planetary diameters share one linear scale (Earth = 14px; Jupiter = 11.21×). Orbital gaps do not. Select a planet for actual diameter and volume ratios."
+      },
+      {
+        "questionId": "6-94970a3e0bbfd370",
+        "evidenceQuote": "01 / True distance Could you walk to Neptune in a school hallway? Explore a 30 AU ruler"
+      },
+      {
+        "questionId": "7-5d275f521c5dcae9",
+        "evidenceQuote": "Model rule Planet size and orbital distance can share one scale, but on a small screen the planets become hard to see. Our models identify which quantities are proportional and which are simplified. Interactive model DISTANCES & SIZES NOT T"
+      },
+      {
+        "questionId": "8-dcc436167e0765b6",
+        "evidenceQuote": "Model rule Planet size and orbital distance can share one scale, but on a small screen the planets become hard to see. Our models identify which quantities are proportional and which are simplified. Interactive model DISTANCES & SIZES NOT T"
+      },
+      {
+        "questionId": "9-0769ea6fef4d2847",
+        "evidenceQuote": "The row below compares approximate planetary diameters relative to Earth. Orbital distances are intentionally not represented here; mixing both scales on one compact graphic would be misleading — see why, in detail ↗ , or check the real dis"
+      },
+      {
+        "questionId": "10-1e14ed53b38a647e",
+        "evidenceQuote": "Walk the real-distance model Compare compressed distances"
+      },
+      {
+        "questionId": "11-af0045e6766798b8",
+        "evidenceQuote": "The drawn planetary diameters share one linear scale (Earth = 14px; Jupiter = 11.21×). Orbital gaps do not. Select a planet for actual diameter and volume ratios."
+      },
+      {
+        "questionId": "12-f21a252726619b2d",
+        "evidenceQuote": "Model rule Planet size and orbital distance can share one scale, but on a small screen the planets become hard to see. Our models identify which quantities are proportional and which are simplified. Interactive model DISTANCES & SIZES NOT T"
+      },
+      {
+        "questionId": "13-ac66c562a03ea622",
+        "evidenceQuote": "02 / Heat and atmosphere Why is Venus hotter than Mercury? Compare NASA temperatures"
+      },
+      {
+        "questionId": "14-d7bcebbae7dbfbfa",
+        "evidenceQuote": "Start with a model. Check it against the evidence."
+      },
+      {
+        "questionId": "15-ead07cab6b196146",
+        "evidenceQuote": "Start with a model. Check it against the evidence."
+      }
+    ],
+    "/astronomy/electromagnetic-spectrum/": [
+      {
+        "questionId": "0-55a115e96d94cae2",
+        "evidenceQuote": "The narrow band your eyes detect — the only part of this whole spectrum humans can see without an instrument."
+      },
+      {
+        "questionId": "1-7cc15924f2c3bc0a",
+        "evidenceQuote": "Earth's atmosphere blocks most X-rays, gamma rays, and much infrared — a major reason telescopes like Hubble, Chandra, and JWST are in space."
+      },
+      {
+        "questionId": "2-2c33c456787b33e3",
+        "evidenceQuote": "Radio Microwave Infrared Visible UV X-ray Gamma 10 m 1 mm 100 nm 0.01 nm 0.1 pm Explore wavelength: longer / lower energy → shorter / higher energy Wavelength 550 nm Frequency 546 THz Photon energy 2.26 eV"
+      },
+      {
+        "questionId": "3-6c0aac6f6646365e",
+        "evidenceQuote": "Explore all 14 wavelength decades at a steady speed along the logarithmic ruler. This is an illustration, not light physically speeding up."
+      },
+      {
+        "questionId": "4-115b9a4349e3e584",
+        "evidenceQuote": "Earth's atmosphere blocks most X-rays, gamma rays, and much infrared — a major reason telescopes like Hubble, Chandra, and JWST are in space."
+      },
+      {
+        "questionId": "5-c6a1e61a66133dc4",
+        "evidenceQuote": "Illustrative ray effect: invisible radio, microwave, infrared, ultraviolet, X-rays and gamma rays are shown in assigned false colors . Brightness, particle count and speed here are not measured intensity, photon density or physical wave cyc"
+      },
+      {
+        "questionId": "6-b630bc69e30380ac",
+        "evidenceQuote": "NASA's reference ranges are approximate; band boundaries are conventions, not physical walls. Radio extends beyond the left edge and gamma rays beyond the right."
+      },
+      {
+        "questionId": "7-2668886892d9e36e",
+        "evidenceQuote": "Wavelength changes smoothly — \"infrared\" fades into \"visible\" fades into \"ultraviolet\" with no sharp line, these are just useful labels."
+      },
+      {
+        "questionId": "8-25492a91e5184c71",
+        "evidenceQuote": "Radio Microwave Infrared Visible UV X-ray Gamma 10 m 1 mm 100 nm 0.01 nm 0.1 pm Explore wavelength: longer / lower energy → shorter / higher energy Wavelength 550 nm Frequency 546 THz Photon energy 2.26 eV"
+      },
+      {
+        "questionId": "9-c991ed6b0d4e424d",
+        "evidenceQuote": "Illustrative wave only — cycle count is not to scale . Numeric values above use the physical wavelength, with frequency = c / λ and photon energy = h × frequency."
+      },
+      {
+        "questionId": "10-cdff8e7f29e611d9",
+        "evidenceQuote": "Illustrative ray effect: invisible radio, microwave, infrared, ultraviolet, X-rays and gamma rays are shown in assigned false colors . Brightness, particle count and speed here are not measured intensity, photon density or physical wave cyc"
+      },
+      {
+        "questionId": "11-6c3263accfe3c950",
+        "evidenceQuote": "Visible light: approximate hue of the selected wavelength; the display color is not photometrically calibrated."
+      },
+      {
+        "questionId": "12-8063c44d826a6887",
+        "evidenceQuote": "The electromagnetic spectrum includes all wavelengths of light: radio, microwave, infrared, visible, ultraviolet, X-ray and gamma-ray. Shorter wavelengths have higher frequencies and higher photon energies. Explore how astronomers use these"
+      },
+      {
+        "questionId": "13-e871310200007f2b",
+        "evidenceQuote": "Choose a band or move through wavelengths. This ruler is logarithmic : equal distances represent equal factors of ten, not equal wavelength differences."
+      },
+      {
+        "questionId": "14-e95289d0c15226cf",
+        "evidenceQuote": "The narrow band your eyes detect — the only part of this whole spectrum humans can see without an instrument."
+      },
+      {
+        "questionId": "15-ede4f9303c55c9a3",
+        "evidenceQuote": "Visible light: approximate hue of the selected wavelength; the display color is not photometrically calibrated."
+      }
+    ],
+    "/black-holes/": [
+      {
+        "questionId": "0-36d6104752cb5e54",
+        "evidenceQuote": "04 Accretion disk Hot gas and plasma orbiting outside the event horizon. Its light is bent by gravity, so the far side can appear wrapped above and below the black hole."
+      },
+      {
+        "questionId": "1-6af98d55d7b74014",
+        "evidenceQuote": "No. At the same distance, an object feels the same gravitational pull from a black hole as it would from any other object with the same mass. The extreme one-way behavior appears at the event horizon."
+      },
+      {
+        "questionId": "2-16fecd0e71d112f1",
+        "evidenceQuote": "The causal boundary beyond which signals cannot return to the outside universe."
+      },
+      {
+        "questionId": "3-9ff8779bc38cc3b4",
+        "evidenceQuote": "04 Accretion disk Hot gas and plasma orbiting outside the event horizon. Its light is bent by gravity, so the far side can appear wrapped above and below the black hole."
+      },
+      {
+        "questionId": "4-023bd1375c08299c",
+        "evidenceQuote": "The EHT reconstructed radio emission around M87* and Sagittarius A*. The images show a bright ring surrounding a central black-hole shadow consistent with general relativity; they are not direct photographs of a solid event horizon or the s"
+      },
+      {
+        "questionId": "5-09255d157f967816",
+        "evidenceQuote": "No. At the same distance, an object feels the same gravitational pull from a black hole as it would from any other object with the same mass. The extreme one-way behavior appears at the event horizon."
+      },
+      {
+        "questionId": "6-3fd170a66c33929d",
+        "evidenceQuote": "For a Schwarzschild black hole, radius r s = 2GM/c²."
+      },
+      {
+        "questionId": "7-cafa6fa057d62d10",
+        "evidenceQuote": "04 Accretion disk Hot gas and plasma orbiting outside the event horizon. Its light is bent by gravity, so the far side can appear wrapped above and below the black hole."
+      },
+      {
+        "questionId": "8-bada08cc6e6cd2a2",
+        "evidenceQuote": "Home / Deep Space / Black Hole Diagram — Event Horizon, Disk & Shadow Black holes · Question"
+      },
+      {
+        "questionId": "9-3114a543da56229d",
+        "evidenceQuote": "The EHT reconstructed radio emission around M87* and Sagittarius A*. The images show a bright ring surrounding a central black-hole shadow consistent with general relativity; they are not direct photographs of a solid event horizon or the s"
+      },
+      {
+        "questionId": "10-ac603eccd4cf4cb0",
+        "evidenceQuote": "04 Accretion disk Hot gas and plasma orbiting outside the event horizon. Its light is bent by gravity, so the far side can appear wrapped above and below the black hole."
+      },
+      {
+        "questionId": "11-6ad836225f63fae6",
+        "evidenceQuote": "be difficult to detect directly. Astronomers can infer its presence from the motion of nearby objects or from gravitational microlensing, when its gravity bends light from a more distant star. See NASA's microlensing explanation ."
+      },
+      {
+        "questionId": "12-6be78e41c3d5c58b",
+        "evidenceQuote": "This labeled diagram separates features that are often blended together: the event horizon is a boundary, the black-hole shadow is an apparent dark region, and the glowing accretion disk is matter outside the hole. The singularity is a pred"
+      },
+      {
+        "questionId": "13-6b63d3fc3bd9832a",
+        "evidenceQuote": "04 Accretion disk Hot gas and plasma orbiting outside the event horizon. Its light is bent by gravity, so the far side can appear wrapped above and below the black hole."
+      },
+      {
+        "questionId": "14-6414a166d0d16085",
+        "evidenceQuote": "e compressed illustrative patterns, not predicted accretion rates or time. The gas colors, glowing light-bending guide and rotation are illustrative; real gravitational lensing is not ray-traced here: in physical ray-traced images, light fr"
+      },
+      {
+        "questionId": "15-db46c4d6851f4971",
+        "evidenceQuote": "For a Schwarzschild black hole, radius r s = 2GM/c²."
+      }
+    ],
+    "/earth/seasons/": [
+      {
+        "questionId": "0-cd107fa59de8d140",
+        "evidenceQuote": "No — not the familiar opposite seasons of the two hemispheres. Earth's slightly elliptical orbit does change incoming solar energy, but it affects the whole planet at once. Axial tilt changes both sunlight angle and day length in opposite w"
+      },
+      {
+        "questionId": "1-3cbb0a25eb990d7d",
+        "evidenceQuote": "With no axial tilt, the strong seasonal pattern disappears in this model even though Earth's distance from the Sun still changes through the orbit."
+      },
+      {
+        "questionId": "2-5f2c100549cc8182",
+        "evidenceQuote": "Learning objective Explain how axial tilt changes sunlight angle and day length, and distinguish that from Earth–Sun distance. Activity Ask students to predict June versus December, then switch the model to 0° tilt and explain what changed."
+      },
+      {
+        "questionId": "3-705e351cb400453f",
+        "evidenceQuote": "Model limit: With 0° tilt, the strong opposing tilt-driven seasonal effect largely disappears, but Earth's slightly elliptical real orbit still changes incoming sunlight for both hemispheres together. This does not predict constant weather."
+      },
+      {
+        "questionId": "4-39f21fba0790b9e7",
+        "evidenceQuote": "40° North 40° South 40° N in the June model: noon Sun 73.5°, 1-m pole casts about a 0.30-m shadow."
+      },
+      {
+        "questionId": "5-c0ed52db862b2d81",
+        "evidenceQuote": "Prediction. Would northern and southern locations still have opposite summer/winter sunlight patterns if Earth were upright (0° tilt)? Write a claim and reason."
+      },
+      {
+        "questionId": "6-5b4be4992be162c0",
+        "evidenceQuote": "Northern hemisphere Summer Mar Jun Sep Dec Mar March equinox June solstice September equinox December solstice Earth tilt: 23.5° Compare: 0° tilt 23.5° tilt: seasonal contrast changes as Earth orbits the Sun."
+      },
+      {
+        "questionId": "7-ef17108291ca0981",
+        "evidenceQuote": "Northern hemisphere Summer Mar Jun Sep Dec Mar March equinox June solstice September equinox December solstice Earth tilt: 23.5° Compare: 0° tilt 23.5° tilt: seasonal contrast changes as Earth orbits the Sun."
+      },
+      {
+        "questionId": "8-70b555c5a0b6f3a0",
+        "evidenceQuote": "Neither hemisphere is tilted strongly toward the Sun; day and night are roughly equal in length."
+      },
+      {
+        "questionId": "9-3a1c2972728ad659",
+        "evidenceQuote": "Jump between the two solstices. Earth's axis keeps pointing in the same direction in space while the Northern Hemisphere alternately leans toward and away from the Sun."
+      },
+      {
+        "questionId": "10-79141cc6579d178f",
+        "evidenceQuote": "Model limit: With 0° tilt, the strong opposing tilt-driven seasonal effect largely disappears, but Earth's slightly elliptical real orbit still changes incoming sunlight for both hemispheres together. This does not predict constant weather."
+      },
+      {
+        "questionId": "11-df4dc7f10ba0bc88",
+        "evidenceQuote": "No — not the familiar opposite seasons of the two hemispheres. Earth's slightly elliptical orbit does change incoming solar energy, but it affects the whole planet at once. Axial tilt changes both sunlight angle and day length in opposite w"
+      },
+      {
+        "questionId": "12-7d07c8f20409cac8",
+        "evidenceQuote": "Jump between the two solstices. Earth's axis keeps pointing in the same direction in space while the Northern Hemisphere alternately leans toward and away from the Sun."
+      },
+      {
+        "questionId": "13-8f2c25b3bfdb4737",
+        "evidenceQuote": "Does Earth's distance from the Sun cause the seasons?"
+      },
+      {
+        "questionId": "14-bc8e8f50dccbc7ca",
+        "evidenceQuote": "40° North 40° South 40° N in the June model: noon Sun 73.5°, 1-m pole casts about a 0.30-m shadow."
+      },
+      {
+        "questionId": "15-6577d566959ada22",
+        "evidenceQuote": "With no axial tilt, the strong seasonal pattern disappears in this model even though Earth's distance from the Sun still changes through the orbit."
+      }
+    ],
+    "/exoplanets/transit-method/": [
+      {
+        "questionId": "0-97f16e98ea200bb7",
+        "evidenceQuote": "For a fully overlapping transit of a uniformly bright stellar disk, a deeper dip indicates a larger planet-to-star radius ratio. Actual dip depth also depends on the transit path and stellar brightness distribution. An Earth-size planet cro"
+      },
+      {
+        "questionId": "1-6bf322d4a529b0cc",
+        "evidenceQuote": "Astronomers look for the same dip repeating on a precise, regular schedule — a single dip could be measurement noise; a repeating dip is a planet candidate, not proof by itself. Eclipsing binary stars or instrumental artifacts can mimic tra"
+      },
+      {
+        "questionId": "2-4f0e3c4509699767",
+        "evidenceQuote": "nsit of a uniformly bright stellar disk, a deeper dip indicates a larger planet-to-star radius ratio. Actual dip depth also depends on the transit path and stellar brightness distribution. An Earth-size planet crossing a Sun-like star produ"
+      },
+      {
+        "questionId": "3-c99986df80413207",
+        "evidenceQuote": "For a fully overlapping transit of a uniformly bright stellar disk, a deeper dip indicates a larger planet-to-star radius ratio. Actual dip depth also depends on the transit path and stellar brightness distribution. An Earth-size planet cro"
+      },
+      {
+        "questionId": "4-c570a9cfc3262f06",
+        "evidenceQuote": "Transits require a nearly edge-on view from Earth; many orbit inclinations never cross the visible disk. This model fixes an exactly edge-on orbit; grazing-transit paths and orbital inclination are not simulated."
+      },
+      {
+        "questionId": "5-ceb7b17b814f10b1",
+        "evidenceQuote": "Astronomers look for the same dip repeating on a precise, regular schedule — a single dip could be measurement noise; a repeating dip is a planet candidate, not proof by itself. Eclipsing binary stars or instrumental artifacts can mimic tra"
+      },
+      {
+        "questionId": "6-70ce5e5021f8fb16",
+        "evidenceQuote": "The flat part of a light curve is the star's usual brightness when no planet is crossing its visible disk."
+      },
+      {
+        "questionId": "7-c6d33012fe6975bf",
+        "evidenceQuote": "The interval from one matching transit to the next gives the planet's orbital period — its year around that star."
+      },
+      {
+        "questionId": "8-b38fc4d005abe049",
+        "evidenceQuote": "For a fully overlapping transit of a uniformly bright stellar disk, a deeper dip indicates a larger planet-to-star radius ratio. Actual dip depth also depends on the transit path and stellar brightness distribution. An Earth-size planet cro"
+      },
+      {
+        "questionId": "9-1b91c0ec5f018af1",
+        "evidenceQuote": "Astronomers look for the same dip repeating on a precise, regular schedule — a single dip could be measurement noise; a repeating dip is a planet candidate, not proof by itself. Eclipsing binary stars or instrumental artifacts can mimic tra"
+      },
+      {
+        "questionId": "10-900fcbc607a867b6",
+        "evidenceQuote": "The flat part of a light curve is the star's usual brightness when no planet is crossing its visible disk."
+      },
+      {
+        "questionId": "11-1fba0a734ca9d9ab",
+        "evidenceQuote": "Transits require a nearly edge-on view from Earth; many orbit inclinations never cross the visible disk. This model fixes an exactly edge-on orbit; grazing-transit paths and orbital inclination are not simulated."
+      },
+      {
+        "questionId": "12-1842d9de79f6916b",
+        "evidenceQuote": "Astronomers look for the same dip repeating on a precise, regular schedule — a single dip could be measurement noise; a repeating dip is a planet candidate, not proof by itself. Eclipsing binary stars or instrumental artifacts can mimic tra"
+      },
+      {
+        "questionId": "13-da089e0ddfc94640",
+        "evidenceQuote": "Try phase 90° and compare 10% to 20% planet radii: blocked light increases from 1% to 4% . At 270°, the planet is behind the star and causes no dip."
+      },
+      {
+        "questionId": "14-352f15de922db139",
+        "evidenceQuote": "overlapping transit of a uniformly bright stellar disk, a deeper dip indicates a larger planet-to-star radius ratio. Actual dip depth also depends on the transit path and stellar brightness distribution. An Earth-size planet crossing a Sun-"
+      },
+      {
+        "questionId": "15-ad48d835586a1324",
+        "evidenceQuote": "Astronomers look for the same dip repeating on a precise, regular schedule — a single dip could be measurement noise; a repeating dip is a planet candidate, not proof by itself. Eclipsing binary stars or instrumental artifacts can mimic tra"
+      }
+    ],
+    "/galaxies/milky-way/": [
+      {
+        "questionId": "0-9de027b13d702918",
+        "evidenceQuote": "Earth and the Sun are in the Orion Spur, between the Sagittarius and Perseus spiral arms, approximately 26,000 light-years from the galactic center."
+      },
+      {
+        "questionId": "1-d35ac0cc3001c405",
+        "evidenceQuote": "Earth and the Sun are in the Orion Spur, between the Sagittarius and Perseus spiral arms, approximately 26,000 light-years from the galactic center."
+      },
+      {
+        "questionId": "2-9a27eb8dd9fe06db",
+        "evidenceQuote": "Reference: NASA Goddard — Our Milky Way . NASA explains that its structure is inferred from measurements made while we are inside the disk."
+      },
+      {
+        "questionId": "3-dc1dd0c08ed5aef6",
+        "evidenceQuote": "We're inside the Milky Way's disc, so its overall spiral shape is mapped indirectly — through star positions, motions, and radio surveys — not photographed from outside."
+      },
+      {
+        "questionId": "4-5089f62672b4a72a",
+        "evidenceQuote": "otograph or a measured 3D star map . Spiral arms, dust, stars, viewing direction and camera distances are illustrative; the Sun's approximate 26,000-light-year distance from the galactic center is grounded in NASA references. The nominal 50"
+      },
+      {
+        "questionId": "5-1dcb801c389479c0",
+        "evidenceQuote": "A spatial artist's reconstruction of a barred spiral galaxy. Locate the Sun's radial position, then move your viewpoint into its neighborhood."
+      },
+      {
+        "questionId": "6-328fab1c2348a87e",
+        "evidenceQuote": "radial ruler , not an observed photograph of the Milky Way. The circle is a nominal 100,000-light-year disk and the directions, arm positions and hard outer boundary are not measured here. The 26,000-light-year Sun distance is approximate."
+      },
+      {
+        "questionId": "7-18608dcf1e9d87e7",
+        "evidenceQuote": "A spatial artist's reconstruction of a barred spiral galaxy. Locate the Sun's radial position, then move your viewpoint into its neighborhood."
+      },
+      {
+        "questionId": "8-70e9fa673a24271b",
+        "evidenceQuote": "is is not a telescope photograph or a measured 3D star map . Spiral arms, dust, stars, viewing direction and camera distances are illustrative; the Sun's approximate 26,000-light-year distance from the galactic center is grounded in NASA re"
+      },
+      {
+        "questionId": "9-be0f0d6907628336",
+        "evidenceQuote": "Explore a hypothetical position from the center Center · 0 Nominal disk edge · 50,000 ly Hypothetical distance: 0 light-years · 0% of a nominal galactic disk radius. Move marker to the Sun's distance (≈ 26,000 ly)"
+      },
+      {
+        "questionId": "10-ccbcc86ba9a5b664",
+        "evidenceQuote": "Spiral arms are regions of higher star density, not walls — where one arm ends and another begins is not a sharp line."
+      },
+      {
+        "questionId": "11-943e863556cdb72d",
+        "evidenceQuote": "Reference: NASA Goddard — Our Milky Way . NASA explains that its structure is inferred from measurements made while we are inside the disk."
+      },
+      {
+        "questionId": "12-76f8d618f34e9fcc",
+        "evidenceQuote": "Move a hypothetical location along a radial line. The Sun's reference position stays fixed at approximately 26,000 light-years from the center, within the Orion Spur."
+      },
+      {
+        "questionId": "13-d82afe4a41fb8b3a",
+        "evidenceQuote": "Home / Deep Space / Where Are We in the Milky Way Galaxy? Galaxies · Question"
+      },
+      {
+        "questionId": "14-070013156d3f6967",
+        "evidenceQuote": "This is not a telescope photograph or a measured 3D star map . Spiral arms, dust, stars, viewing direction and camera distances are illustrative; the Sun's approximate 26,000-light-year distance from the galactic center is grounded in NASA"
+      },
+      {
+        "questionId": "15-06fcd2b9af9173dc",
+        "evidenceQuote": "radial ruler , not an observed photograph of the Milky Way. The circle is a nominal 100,000-light-year disk and the directions, arm positions and hard outer boundary are not measured here. The 26,000-light-year Sun distance is approximate."
+      }
+    ],
+    "/galaxies/types/": [
+      {
+        "questionId": "0-5410e72ecfd4c43c",
+        "evidenceQuote": "A flat, rotating disc with curved arms of young stars and gas — the Milky Way's shape."
+      },
+      {
+        "questionId": "1-22de0197a7ddc562",
+        "evidenceQuote": "Galaxies with no organized structure — often the result of a collision or a close gravitational encounter with another galaxy."
+      },
+      {
+        "questionId": "2-64951264ca8510ea",
+        "evidenceQuote": "Change the viewing angle of the same disk-shaped galaxy . The spiral arms become harder to recognize as the disk turns edge-on. That does not turn it into an elliptical galaxy."
+      },
+      {
+        "questionId": "3-b810f8ef5c01f941",
+        "evidenceQuote": "Change the viewing angle of the same disk-shaped galaxy . The spiral arms become harder to recognize as the disk turns edge-on. That does not turn it into an elliptical galaxy."
+      },
+      {
+        "questionId": "4-56897ea17e16ea73",
+        "evidenceQuote": "Galaxy encounters and mergers can transform galaxy shapes over billions of years. A Milky Way–Andromeda merger is possible, not certain: a 2025 Hubble/Gaia-based study estimated roughly a 50% chance of a merger in the next 10 billion years."
+      },
+      {
+        "questionId": "5-7c4bb2e61512d9f1",
+        "evidenceQuote": "Example: the Large and Small Magellanic Clouds, irregular dwarf galaxies visible to the naked eye from the Southern Hemisphere."
+      },
+      {
+        "questionId": "6-5d5d90f36bc1ddcf",
+        "evidenceQuote": "0° — Face-on. Curved arms are easier to recognize."
+      },
+      {
+        "questionId": "7-3da94d841ab0c277",
+        "evidenceQuote": "nerated stars in spiral arms with an illustrative central bulge — not a telescope photo or a reconstruction of real star positions . The disk does not physically change type when your viewing angle changes. Optional stellar drift is dramati"
+      },
+      {
+        "questionId": "8-6aff6f0c3350a302",
+        "evidenceQuote": "Galaxies with no organized structure — often the result of a collision or a close gravitational encounter with another galaxy."
+      },
+      {
+        "questionId": "9-2175079640befea9",
+        "evidenceQuote": "Change the viewing angle of the same disk-shaped galaxy . The spiral arms become harder to recognize as the disk turns edge-on. That does not turn it into an elliptical galaxy."
+      },
+      {
+        "questionId": "10-f0b22e78b19fb24d",
+        "evidenceQuote": "A flat, rotating disc with curved arms of young stars and gas — the Milky Way's shape."
+      },
+      {
+        "questionId": "11-fa7cc8ae8bf3deae",
+        "evidenceQuote": "Example: the Andromeda Galaxy (M31), our nearest large galactic neighbor, is also a spiral — larger than the Milky Way. ELLIPTICAL"
+      },
+      {
+        "questionId": "12-8d864774e7d9659d",
+        "evidenceQuote": "Viewing angle to the galaxy disk 0° · Face-on 80° · Nearly edge-on"
+      },
+      {
+        "questionId": "13-2812936da54dbe92",
+        "evidenceQuote": "A rounded, football-shaped collection of mostly old stars with little gas left to form new ones — no spiral arms."
+      },
+      {
+        "questionId": "14-def3f66cfa7c4c66",
+        "evidenceQuote": "Change the viewing angle of the same disk-shaped galaxy . The spiral arms become harder to recognize as the disk turns edge-on. That does not turn it into an elliptical galaxy."
+      },
+      {
+        "questionId": "15-50094edccd3d2a7a",
+        "evidenceQuote": "Change the viewing angle of the same disk-shaped galaxy . The spiral arms become harder to recognize as the disk turns edge-on. That does not turn it into an elliptical galaxy."
+      }
+    ],
+    "/learn/not-to-scale/": [
+      {
+        "questionId": "0-ea0929a3b5597ad7",
+        "evidenceQuote": "Planet sizes and orbital distances can share one exact scale , but the planets become almost invisible when the whole solar system fits on a typical screen. Compare the two diagram styles and explore the shared-scale model below."
+      },
+      {
+        "questionId": "1-ef8e2b8bb629a1c3",
+        "evidenceQuote": "Diameter · linear scale Distance · logarithmic scale"
+      },
+      {
+        "questionId": "2-dc87b7f2915642f9",
+        "evidenceQuote": "Average Sun–planet distances are plotted on a logarithmic axis here (not on a linear physical-distance scale). Every planet is drawn as the same small marker. At a single shared physical size-and-distance scale fitting Neptune’s orbit in th"
+      },
+      {
+        "questionId": "3-da84c8c5cec8645a",
+        "evidenceQuote": "ay be invisible at this scale. Camera zoom itself changes logarithmically; the underlying distances stay linear. No physical flight time or spacecraft velocity is implied. The original linear size and logarithmic distance comparison below r"
+      },
+      {
+        "questionId": "4-94fe7fa4909a9169",
+        "evidenceQuote": "Planet sizes and orbital distances can share one exact scale , but the planets become almost invisible when the whole solar system fits on a typical screen. Compare the two diagram styles and explore the shared-scale model below."
+      },
+      {
+        "questionId": "5-b5c520d67ea63407",
+        "evidenceQuote": "Real orbits are ellipses, and this simplification (like most diagrams) treats distance as a single number rather than a range."
+      },
+      {
+        "questionId": "6-1220e20fa13be656",
+        "evidenceQuote": "Planetary diameters use one linear scale here (Earth = 14 pixels). The gaps between planets are arbitrary, and tiny planets may be only a few pixels wide. Jupiter really is about 11× Earth's diameter."
+      },
+      {
+        "questionId": "7-b1d3cb654dd2eac6",
+        "evidenceQuote": "Average Sun–planet distances are plotted on a logarithmic axis here (not on a linear physical-distance scale). Every planet is drawn as the same small marker. At a single shared physical size-and-distance scale fitting Neptune’s orbit in th"
+      },
+      {
+        "questionId": "8-0b2c83d3f618782f",
+        "evidenceQuote": "ived representative map). Maps are projected onto schematic spheres; directional shading is illustrative. Other planets are shown as conceptual color disks, not photographs. One CSS pixel is a display sampling reference, not a physical ligh"
+      },
+      {
+        "questionId": "9-d98a0668d62fc1b8",
+        "evidenceQuote": "Planets don't orbit in exactly the same plane. This diagram, like almost every solar system diagram, flattens that out."
+      },
+      {
+        "questionId": "10-2c4942a99a4cfdeb",
+        "evidenceQuote": "Diameter · linear scale Distance · logarithmic scale"
+      },
+      {
+        "questionId": "11-666c258ea77c81d0",
+        "evidenceQuote": "Planet sizes and orbital distances can share one exact scale , but the planets become almost invisible when the whole solar system fits on a typical screen. Compare the two diagram styles and explore the shared-scale model below."
+      },
+      {
+        "questionId": "12-c6e6674cae3fec16",
+        "evidenceQuote": "Sun–planet distances are plotted on a logarithmic axis here (not on a linear physical-distance scale). Every planet is drawn as the same small marker. At a single shared physical size-and-distance scale fitting Neptune’s orbit in this compa"
+      },
+      {
+        "questionId": "13-13f97b4ebe18dcc3",
+        "evidenceQuote": "Planet sizes and orbital distances can share one exact scale , but the planets become almost invisible when the whole solar system fits on a typical screen. Compare the two diagram styles and explore the shared-scale model below."
+      },
+      {
+        "questionId": "14-6ca809f051ee76dc",
+        "evidenceQuote": "Planet sizes and orbital distances can share one exact scale , but the planets become almost invisible when the whole solar system fits on a typical screen. Compare the two diagram styles and explore the shared-scale model below."
+      },
+      {
+        "questionId": "15-902bcde9df80191a",
+        "evidenceQuote": "Planets don't orbit in exactly the same plane. This diagram, like almost every solar system diagram, flattens that out."
+      }
+    ],
+    "/learn/read-space-images/": [
+      {
+        "questionId": "0-011b85acf4be68c5",
+        "evidenceQuote": "Many NASA images use \"false color\" — mapping infrared, X-ray, or radio data onto colors human eyes can see. The colors are not what your eye would see."
+      },
+      {
+        "questionId": "1-36f624d45e9432b1",
+        "evidenceQuote": "A detailed landscape on a distant exoplanet is not a photograph of its surface. Such views may be informed by scientific measurements, but depicted terrain is not observed detail."
+      },
+      {
+        "questionId": "2-20eb41ef97dc0476",
+        "evidenceQuote": "Many NASA images use \"false color\" — mapping infrared, X-ray, or radio data onto colors human eyes can see. The colors are not what your eye would see."
+      },
+      {
+        "questionId": "3-1d5a67a8bb914d52",
+        "evidenceQuote": "Left: Hubble WFC3/UVIS, visible wavelengths, 2014. Right: Webb NIRCam, near infrared, 2022. Cropped and optimized from NASA's official side-by-side composite. Both images use assigned display colors."
+      },
+      {
+        "questionId": "4-22e80ddedd8171fc",
+        "evidenceQuote": "A detailed landscape on a distant exoplanet is not a photograph of its surface. Such views may be informed by scientific measurements, but depicted terrain is not observed detail."
+      },
+      {
+        "questionId": "5-2f8fe625c89d3f99",
+        "evidenceQuote": "Orbit animations calculate a simplified model. An appealing 3D representation does not mean planet sizes, distances, or speeds are shown to scale."
+      },
+      {
+        "questionId": "6-2b3e12e7c929bf42",
+        "evidenceQuote": "The telescope detectors record light through filters. Image processors assign visible display colors to those data layers, register them, and combine them. A color assignment is not evidence that the object emits that visible color to human"
+      },
+      {
+        "questionId": "7-94a067da89619728",
+        "evidenceQuote": "On the left, Hubble emphasizes dusty pillars. On the right, Webb's near-infrared data reveals more stars and details within the dust. The difference is about wavelength and instruments — not a before-and-after change over eight years ."
+      },
+      {
+        "questionId": "8-d85d93c3204a21ef",
+        "evidenceQuote": "The telescope detectors record light through filters. Image processors assign visible display colors to those data layers, register them, and combine them. A color assignment is not evidence that the object emits that visible color to human"
+      },
+      {
+        "questionId": "9-dc647015bdfe59da",
+        "evidenceQuote": "03 · ARTIST'S CONCEPT An interpretation, not a resolved photo"
+      },
+      {
+        "questionId": "10-6cd09a3f4bc0b034",
+        "evidenceQuote": "Whole fields: the original Hubble and Webb halves. The field crops are independent, not accurately co-registered pixel-by-pixel."
+      },
+      {
+        "questionId": "11-6bfcc9aada0e4acb",
+        "evidenceQuote": "Many NASA images use \"false color\" — mapping infrared, X-ray, or radio data onto colors human eyes can see. The colors are not what your eye would see."
+      },
+      {
+        "questionId": "12-3644c43f16d910aa",
+        "evidenceQuote": "On the left, Hubble emphasizes dusty pillars. On the right, Webb's near-infrared data reveals more stars and details within the dust. The difference is about wavelength and instruments — not a before-and-after change over eight years ."
+      },
+      {
+        "questionId": "13-aa3a424e993f10ce",
+        "evidenceQuote": ", ESA, CSA, STScI, Hubble Heritage Project. Image processing: Joseph DePasquale (STScI), Anton Koekemoer (STScI), Alyssa Pagan (STScI). Space Atlas optimized the official composite for delivery; NASA and its partners do not endorse Space At"
+      },
+      {
+        "questionId": "14-332d6290e403f59e",
+        "evidenceQuote": "Zoom into either half of NASA's published comparison to inspect dust or stars. These halves are not pixel-registered: apparent shifts are not motions over eight years or proof of one-to-one star correspondence."
+      },
+      {
+        "questionId": "15-2238d25311735485",
+        "evidenceQuote": "a simulation can use observations, and an illustration can be scientifically informed. These labels describe how evidence supports the image , not a ranking of visual quality. Read the original caption and source before drawing conclusions."
+      }
+    ],
+    "/moon/earth-moon-scale/": [
+      {
+        "questionId": "0-64853d4e316cc550",
+        "evidenceQuote": "Open the exact-scale distance ruler Earth and Moon at proportional diameters, with the real gap"
+      },
+      {
+        "questionId": "1-99f6972a9352d301",
+        "evidenceQuote": "The Moon is on average 384,400 km from Earth, measured center to center — about 30 Earth diameters. Its diameter is about 27% of Earth’s. Explore the perspective journey, then check both size and distance on a shared linear scale."
+      },
+      {
+        "questionId": "2-13e65ec8663d1ed3",
+        "evidenceQuote": "Mean center-to-center separation: 384,400 km (30.13 Earth diameters). One pixel ≈ 213 km. Earth is 60px across; Moon is 16px across."
+      },
+      {
+        "questionId": "3-4d1b8fc3f4cbb476",
+        "evidenceQuote": "Earths That distance in Earth-diameters. 27% The Moon's diameter compared to Earth's — unusually large for a moon. A near match The other seven planets' mean diameters total roughly 380,000 km — comparable to the 384,400 km center-to-cente"
+      },
+      {
+        "questionId": "4-f1d6ac8ba8f38afc",
+        "evidenceQuote": "Open the exact-scale distance ruler Earth and Moon at proportional diameters, with the real gap"
+      },
+      {
+        "questionId": "5-2c3726cd7eaddc78",
+        "evidenceQuote": "Open the exact-scale distance ruler Earth and Moon at proportional diameters, with the real gap"
+      },
+      {
+        "questionId": "6-c1a4729bd85bdbec",
+        "evidenceQuote": "384,400 km Average Earth-Moon distance, center to center. 30.1 Earths That distance in Earth-diameters. 27% The Moon's diameter compared to Earth's — unusually large for a moon. A near match The other seven planets' mean diameters total rou"
+      },
+      {
+        "questionId": "7-955a27d64cc92347",
+        "evidenceQuote": "Earths That distance in Earth-diameters. 27% The Moon's diameter compared to Earth's — unusually large for a moon. A near match The other seven planets' mean diameters total roughly 380,000 km — comparable to the 384,400 km center-to-cente"
+      },
+      {
+        "questionId": "8-61f9a724254aa389",
+        "evidenceQuote": "Open the exact-scale distance ruler Earth and Moon at proportional diameters, with the real gap"
+      },
+      {
+        "questionId": "9-86bd0623c2630159",
+        "evidenceQuote": "Home / Earth & Moon / Earth and the Moon, Drawn to True Scale Moon · Question"
+      },
+      {
+        "questionId": "10-f892a329d663e2b9",
+        "evidenceQuote": "Open the exact-scale distance ruler Earth and Moon at proportional diameters, with the real gap"
+      },
+      {
+        "questionId": "11-e1ca4020c0e5d1d0",
+        "evidenceQuote": "The spheres' relative radii and center-to-center separation use one physical scale. Perspective, camera route, travel duration, lighting and Moon surface styling are illustrative. The 12.5-second playback does not represent a spacecraft spe"
+      },
+      {
+        "questionId": "12-991d29f6d0eefe8a",
+        "evidenceQuote": "Open the exact-scale distance ruler Earth and Moon at proportional diameters, with the real gap"
+      },
+      {
+        "questionId": "13-784e128fcf451197",
+        "evidenceQuote": "The Moon is on average 384,400 km from Earth, measured center to center — about 30 Earth diameters. Its diameter is about 27% of Earth’s. Explore the perspective journey, then check both size and distance on a shared linear scale."
+      },
+      {
+        "questionId": "14-bc32b47f41fc617d",
+        "evidenceQuote": "The Moon is on average 384,400 km from Earth, measured center to center — about 30 Earth diameters. Its diameter is about 27% of Earth’s. Explore the perspective journey, then check both size and distance on a shared linear scale."
+      },
+      {
+        "questionId": "15-fa05925d2a3051a7",
+        "evidenceQuote": "Launch the perspective journey Earth Play Moon EARTH → MOON · CAMERA JOURNEY 00% · DEPARTURE Position along the conceptual journey 0% Return to Earth Play 12.5-second journey Approach Moon"
+      }
+    ],
+    "/moon/eclipses/": [
+      {
+        "questionId": "0-d935000ac66752e0",
+        "evidenceQuote": "In a solar eclipse , the Moon passes between the Sun and Earth; in a lunar eclipse , Earth lies between the Sun and Moon. Eclipses do not happen every month because the Moon’s orbit is inclined about 5.1°. Explore the model, which exaggerat"
+      },
+      {
+        "questionId": "1-8e597cda1f98e7cb",
+        "evidenceQuote": "Jump to new moon (solar eclipse position) Jump to full moon (lunar eclipse position) Illustrate orbital tilt — drawn as 15° for clarity; real tilt ~5.1° Where the orbit crosses Earth's plane 90° away from Sun–Earth direction 0°: nodes along"
+      },
+      {
+        "questionId": "2-c0829d54e5976cef",
+        "evidenceQuote": "Jump to new moon (solar eclipse position) Jump to full moon (lunar eclipse position) Illustrate orbital tilt — drawn as 15° for clarity; real tilt ~5.1° Where the orbit crosses Earth's plane 90° away from Sun–Earth direction 0°: nodes along"
+      },
+      {
+        "questionId": "3-eba19a6a566bb7b1",
+        "evidenceQuote": "An eclipse needs a new or full Moon sufficiently near one of the two nodes where its orbit intersects Earth's orbital plane. This model illustrates tilt at 15° instead of the real ~5.1° for visibility, but does not calculate the exact node-"
+      },
+      {
+        "questionId": "4-156dc9d4467d4840",
+        "evidenceQuote": "An eclipse needs a new or full Moon sufficiently near one of the two nodes where its orbit intersects Earth's orbital plane. This model illustrates tilt at 15° instead of the real ~5.1° for visibility, but does not calculate the exact node-"
+      },
+      {
+        "questionId": "5-5bcf4c63dcdc6783",
+        "evidenceQuote": "Home / Earth & Moon / Solar vs. Lunar Eclipse: Why They're Rare Moon · Question"
+      },
+      {
+        "questionId": "6-a1bb15979a7301d5",
+        "evidenceQuote": "In a solar eclipse , the Moon passes between the Sun and Earth; in a lunar eclipse , Earth lies between the Sun and Moon. Eclipses do not happen every month because the Moon’s orbit is inclined about 5.1°. Explore the model, which exaggerat"
+      },
+      {
+        "questionId": "7-1006df664e07e86a",
+        "evidenceQuote": "In a solar eclipse , the Moon passes between the Sun and Earth; in a lunar eclipse , Earth lies between the Sun and Moon. Eclipses do not happen every month because the Moon’s orbit is inclined about 5.1°. Explore the model, which exaggerat"
+      },
+      {
+        "questionId": "8-f3378b2edb05330c",
+        "evidenceQuote": "An eclipse needs a new or full Moon sufficiently near one of the two nodes where its orbit intersects Earth's orbital plane. This model illustrates tilt at 15° instead of the real ~5.1° for visibility, but does not calculate the exact node-"
+      },
+      {
+        "questionId": "9-43c00c93437b80c8",
+        "evidenceQuote": "An eclipse requires a new or full moon near the tilted orbit's nodes. Change node orientation to test an alignment versus an orbital-plane miss. Node direction changes are meaningful only with tilt enabled; turn tilt off to compare the imag"
+      },
+      {
+        "questionId": "10-a1537255c76c505c",
+        "evidenceQuote": "moon (solar eclipse position) Jump to full moon (lunar eclipse position) Illustrate orbital tilt — drawn as 15° for clarity; real tilt ~5.1° Where the orbit crosses Earth's plane 90° away from Sun–Earth direction 0°: nodes along Sun–Earth"
+      },
+      {
+        "questionId": "11-b0f1fa1dee5a711b",
+        "evidenceQuote": "moon (solar eclipse position) Jump to full moon (lunar eclipse position) Illustrate orbital tilt — drawn as 15° for clarity; real tilt ~5.1° Where the orbit crosses Earth's plane 90° away from Sun–Earth direction 0°: nodes along Sun–Earth"
+      },
+      {
+        "questionId": "12-1e97da4da34f8d6d",
+        "evidenceQuote": "An eclipse needs a new or full Moon sufficiently near one of the two nodes where its orbit intersects Earth's orbital plane. This model illustrates tilt at 15° instead of the real ~5.1° for visibility, but does not calculate the exact node-"
+      },
+      {
+        "questionId": "13-49650920312848f9",
+        "evidenceQuote": "An eclipse requires a new or full moon near the tilted orbit's nodes. Change node orientation to test an alignment versus an orbital-plane miss. Node direction changes are meaningful only with tilt enabled; turn tilt off to compare the imag"
+      },
+      {
+        "questionId": "14-5829cee82a9a30f8",
+        "evidenceQuote": "Jump to new moon (solar eclipse position) Jump to full moon (lunar eclipse position) Illustrate orbital tilt — drawn as 15° for clarity; real tilt ~5.1° Where the orbit crosses Earth's plane 90° away from Sun–Earth direction 0°: nodes along"
+      },
+      {
+        "questionId": "15-ca0f73d24a7a43c1",
+        "evidenceQuote": "This diagram compresses distances and sizes. Real eclipse geometry also depends on the Moon's and Sun's apparent sizes, which is why some solar eclipses are total and others are annular (a \"ring of fire\")."
+      }
+    ],
+    "/moon/phases/": [
+      {
+        "questionId": "0-50bc4ba708f675e5",
+        "evidenceQuote": "The Sun lights half of the Moon’s entire sphere. As the Moon orbits Earth, we see different portions of that sunlit half. At First Quarter about half the disk looks bright—“quarter” means a quarter of the cycle, not 25% bright. Earth’s shad"
+      },
+      {
+        "questionId": "1-f39b28d3150fab1d",
+        "evidenceQuote": "29.5 days One synodic month — new moon to new moon. 8 Named phases in one cycle. ~5° The Moon's orbit is tilted, so eclipses don't happen every month (not shown here). Same side The Moon is tidally locked, so nearly the same hemisphere face"
+      },
+      {
+        "questionId": "2-d847f82d0045b166",
+        "evidenceQuote": "29.5 days One synodic month — new moon to new moon. 8 Named phases in one cycle. ~5° The Moon's orbit is tilted, so eclipses don't happen every month (not shown here). Same side The Moon is tidally locked, so nearly the same hemisphere face"
+      },
+      {
+        "questionId": "3-1011d3c7600a6f3b",
+        "evidenceQuote": "At First Quarter , approximately half of the disk we see from Earth is illuminated. The word “quarter” refers to the Moon being about one quarter through its roughly 29.5-day phase cycle. The Sun lights half of the Moon’s entire sphere at a"
+      },
+      {
+        "questionId": "4-7c8642aa1b308885",
+        "evidenceQuote": "Waxing Crescent Waxing Gibbous Waning Gibbous Waning Crescent Day 14.8 of 29.5 · 100% illuminated as seen from Earth"
+      },
+      {
+        "questionId": "5-642e3b847429f233",
+        "evidenceQuote": "Sun–Earth–Moon angle: 180°. Sunlight lights half of the Moon’s whole sphere; Earth sees 100% of its disk illuminated. Move the Moon using the slider, phase buttons, or orbit itself; watch the dashed Earth-to-Moon sightline rotate. The Earth"
+      },
+      {
+        "questionId": "6-a750b251c21597bc",
+        "evidenceQuote": "The Moon is roughly between Earth and the Sun."
+      },
+      {
+        "questionId": "7-2473e3ba9b088b10",
+        "evidenceQuote": "The Moon is roughly between Earth and the Sun."
+      },
+      {
+        "questionId": "8-f5894c6bccd0f26e",
+        "evidenceQuote": "Moon facts and the full phase reference table"
+      },
+      {
+        "questionId": "9-5d6e61a91d780367",
+        "evidenceQuote": "New Moon First Quarter Full Moon Last Quarter"
+      },
+      {
+        "questionId": "10-c20ea1991ee546f2",
+        "evidenceQuote": "The Sun lights half of the Moon’s entire sphere. As the Moon orbits Earth, we see different portions of that sunlit half. At First Quarter about half the disk looks bright—“quarter” means a quarter of the cycle, not 25% bright. Earth’s shad"
+      },
+      {
+        "questionId": "11-e87ab4c3a3105c64",
+        "evidenceQuote": "29.5 days One synodic month — new moon to new moon. 8 Named phases in one cycle. ~5° The Moon's orbit is tilted, so eclipses don't happen every month (not shown here). Same side The Moon is tidally locked, so nearly the same hemisphere face"
+      },
+      {
+        "questionId": "12-7bf460d2176fa55f",
+        "evidenceQuote": "New Moon First Quarter Full Moon Last Quarter"
+      },
+      {
+        "questionId": "13-7de9aa3691a4173e",
+        "evidenceQuote": "is illuminated. The word “quarter” refers to the Moon being about one quarter through its roughly 29.5-day phase cycle. The Sun lights half of the Moon’s entire sphere at all ordinary phases; our viewing angle changes. Ordinary phases are"
+      },
+      {
+        "questionId": "14-52cc48983d8baa13",
+        "evidenceQuote": "Home / Earth & Moon / Moon Phase Simulator Moon · Question"
+      },
+      {
+        "questionId": "15-435ec0e697e87262",
+        "evidenceQuote": "is illuminated. The word “quarter” refers to the Moon being about one quarter through its roughly 29.5-day phase cycle. The Sun lights half of the Moon’s entire sphere at all ordinary phases; our viewing angle changes. Ordinary phases are"
+      }
+    ],
+    "/moon/tidal-locking/": [
+      {
+        "questionId": "0-de9dcbbba33c8e86",
+        "evidenceQuote": "From space, the Moon turns once on its axis during each orbit around Earth. If it did not rotate, we would see different lunar faces during the month."
+      },
+      {
+        "questionId": "1-736da7eb5f308c4b",
+        "evidenceQuote": "Earth’s tidal forces gradually dissipated energy within the Moon, slowing its rotation until it reached synchronous rotation. See NASA’s explanation of tidal locking ."
+      },
+      {
+        "questionId": "2-5f0c5df356c40640",
+        "evidenceQuote": "From space, the Moon turns once on its axis during each orbit around Earth. If it did not rotate, we would see different lunar faces during the month."
+      },
+      {
+        "questionId": "3-07f61cb01223d9d8",
+        "evidenceQuote": "The matching periods keep nearly the same lunar hemisphere pointed toward Earth. Small librations let us see about 59% over time."
+      },
+      {
+        "questionId": "4-57642e56ca9bf08a",
+        "evidenceQuote": "Earth’s tidal forces gradually dissipated energy within the Moon, slowing its rotation until it reached synchronous rotation. See NASA’s explanation of tidal locking ."
+      },
+      {
+        "questionId": "5-8cc32b9d81b01612",
+        "evidenceQuote": "The matching periods keep nearly the same lunar hemisphere pointed toward Earth. Small librations let us see about 59% over time."
+      },
+      {
+        "questionId": "6-ecfa1fd071c4d57d",
+        "evidenceQuote": "From space, the Moon turns once on its axis during each orbit around Earth. If it did not rotate, we would see different lunar faces during the month."
+      },
+      {
+        "questionId": "7-b357b760e576353b",
+        "evidenceQuote": "Watch one lunar orbit (12 s) Tidally locked Tidally locked (real) Not locked (hypothetical) One complete synchronous rotation in a compressed 12-second teaching cycle. The real orbit takes about 27.3 days; the Moon's tilt, eccentricity and"
+      },
+      {
+        "questionId": "8-0ae899fe4cf4a0b1",
+        "evidenceQuote": "The matching periods keep nearly the same lunar hemisphere pointed toward Earth. Small librations let us see about 59% over time."
+      },
+      {
+        "questionId": "9-41b0d90bbc8db965",
+        "evidenceQuote": "The Moon does rotate — once per orbit. That 1:1 match is synchronous rotation, or tidal locking. Toggle the real locked Moon against a hypothetical non-locked Moon and track the red surface marker."
+      },
+      {
+        "questionId": "10-e8bbcf807b3b35b9",
+        "evidenceQuote": "Earth’s tidal forces gradually dissipated energy within the Moon, slowing its rotation until it reached synchronous rotation. See NASA’s explanation of tidal locking ."
+      },
+      {
+        "questionId": "11-f34cc01170d49e7a",
+        "evidenceQuote": "From space, the Moon turns once on its axis during each orbit around Earth. If it did not rotate, we would see different lunar faces during the month."
+      },
+      {
+        "questionId": "12-e8b2b20cfa571dd1",
+        "evidenceQuote": "From space, the Moon turns once on its axis during each orbit around Earth. If it did not rotate, we would see different lunar faces during the month."
+      },
+      {
+        "questionId": "13-e8f12c80b4aa8dc5",
+        "evidenceQuote": "Watch one lunar orbit (12 s) Tidally locked Tidally locked (real) Not locked (hypothetical) One complete synchronous rotation in a compressed 12-second teaching cycle. The real orbit takes about 27.3 days; the Moon's tilt, eccentricity and"
+      },
+      {
+        "questionId": "14-89573a60e5f7b44b",
+        "evidenceQuote": "Real tidal locking: the marked side faces Earth throughout the orbit. The Moon rotates once per orbit, not zero times. Marker position is a top-down orientation guide, not a view of lunar features from Earth."
+      },
+      {
+        "questionId": "15-373a64eae8914d47",
+        "evidenceQuote": "The Moon does rotate — once per orbit. That 1:1 match is synchronous rotation, or tidal locking. Toggle the real locked Moon against a hypothetical non-locked Moon and track the red surface marker."
+      }
+    ],
+    "/moon/tides/": [
+      {
+        "questionId": "0-980f117e97b263dc",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "1-310b2103fcb62f77",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "2-a081d35dcf4436b9",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "3-48ecbc450ce6bbd2",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "4-e8de40632fed7001",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "5-e947ac412613dc32",
+        "evidenceQuote": "ion using a constant lunar contribution and a solar contribution half as large (NOAA). It excludes continents, ocean-basin resonance, local delays, the Moon's distance changes and unequal high tides. Shape distortion has no sea-level units."
+      },
+      {
+        "questionId": "6-cdeeb1f57198c9d7",
+        "evidenceQuote": "illustrative *moving viewpoint*, not what a real coastal observer sees. The observer takes 12 seconds on-screen to make a conceptually compressed rotation; this is not a real lunar day, global tide timetable or local coastal prediction. Su"
+      },
+      {
+        "questionId": "7-8d3d978316bb9f99",
+        "evidenceQuote": "’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two high tides per lunar day, but local patterns vary."
+      },
+      {
+        "questionId": "8-1ae0c3d1909fc5a0",
+        "evidenceQuote": "ollowing camera visually tracks the golden marker across the equilibrium water shell; this is an illustrative *moving viewpoint*, not what a real coastal observer sees. The observer takes 12 seconds on-screen to make a conceptually compress"
+      },
+      {
+        "questionId": "9-a02bfe849129d2cb",
+        "evidenceQuote": "es near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two high tides per lunar day, but local patterns vary."
+      },
+      {
+        "questionId": "10-64b68d2c7f0cb73e",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "11-9e4fded2c25dbce4",
+        "evidenceQuote": "ion using a constant lunar contribution and a solar contribution half as large (NOAA). It excludes continents, ocean-basin resonance, local delays, the Moon's distance changes and unequal high tides. Shape distortion has no sea-level units."
+      },
+      {
+        "questionId": "12-ba68f3a7f7680d96",
+        "evidenceQuote": "The Sun, Earth and Moon are nearly aligned, so their tide-generating effects reinforce each other — typically a larger difference between high and low tide."
+      },
+      {
+        "questionId": "13-94aef0edeed5a80b",
+        "evidenceQuote": "Tides arise from differences in the Moon’s and Sun’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two"
+      },
+      {
+        "questionId": "14-70d0df73fd067169",
+        "evidenceQuote": "’s gravity across Earth. Spring tides near new and full Moon typically have a larger tidal range; neap tides near first and last quarter have a smaller range. Many coastlines experience two high tides per lunar day, but local patterns vary."
+      },
+      {
+        "questionId": "15-e94584543214c724",
+        "evidenceQuote": "The water shell visualizes a static equilibrium tide-raising potential , not real seawater oscillations or surface waves. Its shape and colors are intentionally exaggerated and are not measured water height . The optional observer-following"
+      }
+    ],
+    "/solar-system/2026-ed138-dwarf-planet-candidate/": [
+      {
+        "questionId": "0-6ab853b18aba0683",
+        "evidenceQuote": "2026 ED138: could it be the sixth dwarf planet?"
+      },
+      {
+        "questionId": "1-47099332cdf9b4d3",
+        "evidenceQuote": "One linear diameter scale · ED138 size depends on assumed reflectivity, not a direct measurement."
+      },
+      {
+        "questionId": "2-d15b153ac6e23944",
+        "evidenceQuote": "A moving point of light, not a surface photograph."
+      },
+      {
+        "questionId": "3-a79d089ec888d168",
+        "evidenceQuote": "Its orbit has a 43.09 AU semimajor axis ; it was roughly 46 AU from the Sun at announcement. A semimajor axis is not an object's instantaneous distance. See what one AU means ."
+      },
+      {
+        "questionId": "4-cf750e9ebe8d1b44",
+        "evidenceQuote": "At 10% reflectivity, an object with H V = 3.19 would be about 967 km wide. A darker surface requires a larger body to reflect the same amount of light."
+      },
+      {
+        "questionId": "5-f40c57f748d800bf",
+        "evidenceQuote": "The Minor Planet Center announces the provisional designation 2026 ED138 ; Rubin publishes its candidate discovery."
+      },
+      {
+        "questionId": "6-8b6c172d9095f9f4",
+        "evidenceQuote": "y announced the discovery of 2026 ED138 , a large object beyond Neptune. It is a dwarf-planet candidate , not an officially recognized sixth dwarf planet. The International Astronomical Union (IAU) still recognizes five: Ceres, Pluto, Haume"
+      },
+      {
+        "questionId": "7-4b4b7c58e8a0d3c1",
+        "evidenceQuote": "The orbit's 43.09 AU semimajor axis measures its average geometric scale, not its location on discovery day. The object was roughly 46 AU from the Sun when announced. These values are not interchangeable. Diameter and inclination are from t"
+      },
+      {
+        "questionId": "8-9f3b3efac0a11ff7",
+        "evidenceQuote": "Which changes the inferred size more: the brightness estimate or the unknown surface reflectivity? Change the assumed albedo to compare three reported V-band magnitude estimates."
+      },
+      {
+        "questionId": "9-8fd9fd890c9d9917",
+        "evidenceQuote": "± 0.035. These studies refine the brightness and orbital evidence without directly measuring the diameter. Neither establishes a directly measured round shape or official dwarf-planet recognition. The calculator above intentionally retains"
+      },
+      {
+        "questionId": "10-eb30f57712c13a26",
+        "evidenceQuote": "How can the same light mean two very different sizes?"
+      },
+      {
+        "questionId": "11-ffb84b05310fa203",
+        "evidenceQuote": "The Minor Planet Center announces the provisional designation 2026 ED138 ; Rubin publishes its candidate discovery."
+      },
+      {
+        "questionId": "12-9329988a8b581551",
+        "evidenceQuote": "Its orbit has a 43.09 AU semimajor axis ; it was roughly 46 AU from the Sun at announcement. A semimajor axis is not an object's instantaneous distance. See what one AU means ."
+      },
+      {
+        "questionId": "13-1672900dd5504daf",
+        "evidenceQuote": "The key unanswered question is whether ED138 is large enough for its own gravity to pull it into a nearly round shape. Brightness alone cannot establish its diameter without knowing how reflective its surface is. Rubin's discovery announcem"
+      },
+      {
+        "questionId": "14-b789e29359681cd6",
+        "evidenceQuote": "MIT reports a separate TESS precovery study using stacked 2019–2026 observations. Those earlier detections help confirm the orbit, not its shape."
+      },
+      {
+        "questionId": "15-15cbde949bd90651",
+        "evidenceQuote": "Rubin tracked the object's movement against a crowded field of Milky Way stars. We have repeated observations of its position and brightness, not a close-up picture of its surface. Learn to distinguish telescope observations from scientific"
+      }
+    ],
+    "/solar-system/astronomical-unit/": [
+      {
+        "questionId": "0-f6e0b0bb30938b33",
+        "evidenceQuote": "An astronomical unit (au) is a defined unit of length: exactly 149,597,870,700 metres (about 150 million km), close to the typical distance between Earth and the Sun. It's a convenient ruler for solar system distances, but hard to picture."
+      },
+      {
+        "questionId": "1-6dc6f586b312042f",
+        "evidenceQuote": "If 1 AU were this long, where would Neptune be?"
+      },
+      {
+        "questionId": "2-e2829af3b1d73884",
+        "evidenceQuote": "149,597,870.7 km Exactly 1 au by IAU definition; Earth–Sun distance varies over an orbit. 92.96 million mi The same distance in miles. ~8.3 minutes How long sunlight takes to reach Earth. 30.05 AU Neptune's average distance from the Sun."
+      },
+      {
+        "questionId": "3-3526e0d6b6caf760",
+        "evidenceQuote": "Definition: IAU 2012 Resolution B2 ↗ . Approximate distances: NASA Science ↗ ."
+      },
+      {
+        "questionId": "4-593984f6f5fe58e7",
+        "evidenceQuote": "An astronomical unit (au) is a defined unit of length: exactly 149,597,870,700 metres (about 150 million km), close to the typical distance between Earth and the Sun. It's a convenient ruler for solar system distances, but hard to picture."
+      },
+      {
+        "questionId": "5-bf792dc114bda65a",
+        "evidenceQuote": "Dot positions use a log scale so every planet stays visible; the distances printed above each dot are the real linear numbers at your chosen scale."
+      },
+      {
+        "questionId": "6-76e44e89666eaf66",
+        "evidenceQuote": "An astronomical unit (au) is a defined unit of length: exactly 149,597,870,700 metres (about 150 million km), close to the typical distance between Earth and the Sun. It's a convenient ruler for solar system distances, but hard to picture."
+      },
+      {
+        "questionId": "7-a94824ae23cd1cd4",
+        "evidenceQuote": "chosen scale Position on the real linear distance ruler 0.00 AU Begin the 12-second journey Return to the Sun Sun · 0 AU Mercury · 0.39 AU Venus · 0.72 AU Earth · 1 AU Mars · 1.52 AU Jupiter · 5.20 AU Saturn · 9.58 AU Uranus · 19.2 AU Neptu"
+      },
+      {
+        "questionId": "8-bf9a24ea42ca6bd9",
+        "evidenceQuote": "An astronomical unit (au) is a defined unit of length: exactly 149,597,870,700 metres (about 150 million km), close to the typical distance between Earth and the Sun. It's a convenient ruler for solar system distances, but hard to picture."
+      },
+      {
+        "questionId": "9-838209489a892707",
+        "evidenceQuote": "2026 ED138 was roughly 46 AU from the Sun when announced; its orbital semimajor axis is 43.09 AU . Those are different measures. Use this AU model, then explore ED138's discovery and uncertain size ↗ ."
+      },
+      {
+        "questionId": "10-a52ede2d036d143d",
+        "evidenceQuote": "149,597,870.7 km Exactly 1 au by IAU definition; Earth–Sun distance varies over an orbit. 92.96 million mi The same distance in miles. ~8.3 minutes How long sunlight takes to reach Earth. 30.05 AU Neptune's average distance from the Sun."
+      },
+      {
+        "questionId": "11-9c45be6f00898ef6",
+        "evidenceQuote": "Dot positions use a log scale so every planet stays visible; the distances printed above each dot are the real linear numbers at your chosen scale."
+      },
+      {
+        "questionId": "12-70da7f79e343afac",
+        "evidenceQuote": "149,597,870.7 km Exactly 1 au by IAU definition; Earth–Sun distance varies over an orbit. 92.96 million mi The same distance in miles. ~8.3 minutes How long sunlight takes to reach Earth. 30.05 AU Neptune's average distance from the Sun."
+      },
+      {
+        "questionId": "13-2daec7399576ca4c",
+        "evidenceQuote": "If 1 AU were this long, where would Neptune be?"
+      },
+      {
+        "questionId": "14-11d70459fc7eef9b",
+        "evidenceQuote": "An astronomical unit (au) is a defined unit of length: exactly 149,597,870,700 metres (about 150 million km), close to the typical distance between Earth and the Sun. It's a convenient ruler for solar system distances, but hard to picture."
+      },
+      {
+        "questionId": "15-5dce7944595ff287",
+        "evidenceQuote": "0.00 AU 0.00 m from the Sun at your chosen scale Position on the real linear distance ruler 0.00 AU Begin the 12-second journey Return to the Sun Sun · 0 AU Mercury · 0.39 AU Venus · 0.72 AU Earth · 1 AU Mars · 1.52 AU Jupiter · 5.20 AU Sat"
+      }
+    ],
+    "/solar-system/distance-scale/": [
+      {
+        "questionId": "0-4a03518d1038a27d",
+        "evidenceQuote": "On a small screen showing the whole solar system at once, inner planets can become too small to distinguish easily. Many diagrams enlarge planet markers or compress distances; zoomable models can instead preserve the scale."
+      },
+      {
+        "questionId": "1-ff97ff1e371157f9",
+        "evidenceQuote": "Physical orbital-distance source: NASA Planetary Fact Sheet . Model-radius source: Space Atlas's own static PLANETS dataset."
+      },
+      {
+        "questionId": "2-c4921a5cbe2b341f",
+        "evidenceQuote": "Compression is useful when it is clearly labeled. In this illustrative orbit overview, the spacing is compressed; the separate true-scale lens preserves physical distance ratios."
+      },
+      {
+        "questionId": "3-9e518f69b1f3b9f7",
+        "evidenceQuote": "Physical orbital-distance source: NASA Planetary Fact Sheet . Model-radius source: Space Atlas's own static PLANETS dataset."
+      },
+      {
+        "questionId": "4-5e69901aa753a624",
+        "evidenceQuote": "Solar system scale model: real planet distances"
+      },
+      {
+        "questionId": "5-c32cd98b4d4f0709",
+        "evidenceQuote": "Solar system scale model: real planet distances"
+      },
+      {
+        "questionId": "6-5d115dd27cd83ad9",
+        "evidenceQuote": "Choose a planet. The marker follows its NASA-based mean orbital distance on a linear AU ruler , and its clickable distance from the Sun in Space Atlas's illustrative home scene. These are different coordinate systems, not two observations."
+      },
+      {
+        "questionId": "7-a04f50e915c352b3",
+        "evidenceQuote": "Example: if Earth is 1 meter from the Sun, Jupiter belongs 5.20 m away and Neptune 30.05 m away."
+      },
+      {
+        "questionId": "8-b43cea33999f15fa",
+        "evidenceQuote": "Planet to trace Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Travel through 8 planets (12 s) Return to Mercury Ready · select a planet to compare exact fractions of these two rulers. Physical mean distance 0 → Neptune at 30.05 AU"
+      },
+      {
+        "questionId": "9-fc744e03419fef84",
+        "evidenceQuote": "Choose how far Earth sits from the Sun in your model. Using Earth's approximate 1 AU orbital semimajor axis, the same number becomes a simple ruler for every other planet — then compare that true scale with the compressed layout used by int"
+      },
+      {
+        "questionId": "10-f1df33887dbd6dae",
+        "evidenceQuote": "Follow one planet across both distance rulers"
+      },
+      {
+        "questionId": "11-92031cac70ac170f",
+        "evidenceQuote": "Earth: 1.00 AU (3.33% of the 30.05 AU ruler), but 14 scene units (28.00% of the 50-unit illustrative ruler)."
+      },
+      {
+        "questionId": "12-833385ae454febb8",
+        "evidenceQuote": "Earth: 1.00 AU (3.33% of the 30.05 AU ruler), but 14 scene units (28.00% of the 50-unit illustrative ruler)."
+      },
+      {
+        "questionId": "13-cf7fbb326d9067cd",
+        "evidenceQuote": "Earth: 1.00 AU (3.33% of the 30.05 AU ruler), but 14 scene units (28.00% of the 50-unit illustrative ruler)."
+      },
+      {
+        "questionId": "14-034d97e3d4cd60a7",
+        "evidenceQuote": "Set the Earth–Sun distance. The calculator multiplies that distance by each planet's average orbital distance in AU."
+      },
+      {
+        "questionId": "15-42d972c9ba33c95a",
+        "evidenceQuote": "Physical orbital-distance source: NASA Planetary Fact Sheet . Model-radius source: Space Atlas's own static PLANETS dataset."
+      }
+    ],
+    "/solar-system/gravity-and-orbits/": [
+      {
+        "questionId": "0-c2300f9993dea769",
+        "evidenceQuote": "They are falling — they're just moving sideways fast enough to keep missing. This is the same thought experiment Isaac Newton used: fire a cannonball from a very tall mountain and see what happens at different speeds."
+      },
+      {
+        "questionId": "1-72bc77cf8f7f8308",
+        "evidenceQuote": "Select Compare three launch speeds to see three outcomes together. The original single-launch sandbox remains available."
+      },
+      {
+        "questionId": "2-0dbac7b490f525ee",
+        "evidenceQuote": "dy Compare three launch speeds 1.0 · Impact 2.6 · Orbit 4.1 · Escape Launch Launch speed (model units) 2.6 Reset trail Show velocity and gravitational acceleration arrows At 2.6 model speed, a circular reference orbit is expected. Red arrow"
+      },
+      {
+        "questionId": "3-29340c1673dffceb",
+        "evidenceQuote": "Launch speed uses arbitrary model units , not km/s. At 2.6, this idealized one-body orbit is approximately circular. A path leaving the drawing range may still be gravitationally bound. Escape is determined by launch energy, not by crossing"
+      },
+      {
+        "questionId": "4-35432c4e6318c424",
+        "evidenceQuote": "Newton's original thought experiment imagined firing above the atmosphere for exactly this reason — air drag would slow a real cannonball long before it could orbit."
+      },
+      {
+        "questionId": "5-195def9a54f3e577",
+        "evidenceQuote": "Launch speed uses arbitrary model units , not km/s. At 2.6, this idealized one-body orbit is approximately circular. A path leaving the drawing range may still be gravitationally bound. Escape is determined by launch energy, not by crossing"
+      },
+      {
+        "questionId": "6-abe3035d30b857c7",
+        "evidenceQuote": "Blue arrow: instantaneous velocity · Gold arrow: acceleration toward the central body. Arrow lengths are normalized for visibility, not to the same unit scale."
+      },
+      {
+        "questionId": "7-77e19ca0f11f71a4",
+        "evidenceQuote": "They are falling — they're just moving sideways fast enough to keep missing. This is the same thought experiment Isaac Newton used: fire a cannonball from a very tall mountain and see what happens at different speeds."
+      },
+      {
+        "questionId": "8-a35065113e1b5367",
+        "evidenceQuote": "lized one-body orbit is approximately circular. A path leaving the drawing range may still be gravitationally bound. Escape is determined by launch energy, not by crossing the display boundary. Real orbital and escape speeds are listed belo"
+      },
+      {
+        "questionId": "9-5475e572634521b2",
+        "evidenceQuote": "Launch speed uses arbitrary model units , not km/s. At 2.6, this idealized one-body orbit is approximately circular. A path leaving the drawing range may still be gravitationally bound. Escape is determined by launch energy, not by crossing"
+      },
+      {
+        "questionId": "10-2e8d79dde98e4764",
+        "evidenceQuote": "Launch speed uses arbitrary model units , not km/s. At 2.6, this idealized one-body orbit is approximately circular. A path leaving the drawing range may still be gravitationally bound. Escape is determined by launch energy, not by crossing"
+      },
+      {
+        "questionId": "11-763482c3c63fd876",
+        "evidenceQuote": "Newton's original thought experiment imagined firing above the atmosphere for exactly this reason — air drag would slow a real cannonball long before it could orbit."
+      },
+      {
+        "questionId": "12-e0621978969b5cc1",
+        "evidenceQuote": "Three-path comparison: finite numerical trajectory previews from one starting point at 1.0 (slower), 2.6 (circular reference) and 4.1 (above escape threshold), all in model units. Use the comparison button beside the visualization to switch"
+      },
+      {
+        "questionId": "13-f541470eeefb31ff",
+        "evidenceQuote": "Launch speed uses arbitrary model units , not km/s. At 2.6, this idealized one-body orbit is approximately circular. A path leaving the drawing range may still be gravitationally bound. Escape is determined by launch energy, not by crossing"
+      },
+      {
+        "questionId": "14-bd2f928e805163bc",
+        "evidenceQuote": "Newton's original thought experiment imagined firing above the atmosphere for exactly this reason — air drag would slow a real cannonball long before it could orbit."
+      },
+      {
+        "questionId": "15-12f704e4b636eff5",
+        "evidenceQuote": "~7.8 km/s Speed needed for a low Earth orbit. ~11.2 km/s Approximate surface escape speed in an ideal two-body model, without atmosphere; the trajectory must also avoid the surface. ~30 km/s Earth's own speed orbiting the Sun. ~4.6 billion"
+      }
+    ],
+    "/solar-system/gravity-comparison/": [
+      {
+        "questionId": "0-12c2685e58345986",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "1-6bac4dc941a6a96d",
+        "evidenceQuote": "-rotating model , not measured effective gravity. Jupiter has ~317.8× Earth's mass and ~11.21× its equatorial radius, giving ~2.53× by this model. NASA reports ~2.36× effective equatorial gravity at Jupiter's 1-bar atmospheric reference lev"
+      },
+      {
+        "questionId": "2-c35f9c0fd633df83",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "3-45afd2cc53bed939",
+        "evidenceQuote": "Why doesn't 318× the mass mean 318× the gravity?"
+      },
+      {
+        "questionId": "4-c64b700e325553e0",
+        "evidenceQuote": "Jupiter, Saturn, Uranus, and Neptune have no solid surface — the calculator uses NASA’s approximate equatorial effective gravity at a reference atmospheric level, not a solid surface. Gravity depends on latitude, rotation and altitude."
+      },
+      {
+        "questionId": "5-0111a8bc2e249b82",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "6-67e7632b6d79dc3e",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "7-4ef10e1da8d4620b",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "8-5330b3ee305a299d",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "9-69adfb8974b15482",
+        "evidenceQuote": "NASA’s effective equatorial gravity at Jupiter’s atmospheric 1-bar level is about 2.36× Earth’s, not a solid ground surface a person could stand on."
+      },
+      {
+        "questionId": "10-9b5f34ad0c0168ae",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "11-f3f9a526bc9105de",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "12-131aa204f573f11f",
+        "evidenceQuote": "g / g Earth = (M / M Earth ) ÷ (R / R Earth )² Earth baseline 4× mass 2× radius Jupiter-like body Mass 1.0× Earth Radius 1.00× Earth"
+      },
+      {
+        "questionId": "13-87411653ddd237ba",
+        "evidenceQuote": "On Mars, a scale would read about 38% of your Earth weight . Enter your weight once to compare Mars with all eight planets — your mass stays the same, but local gravity changes what the scale reads."
+      },
+      {
+        "questionId": "14-8cc216a258d72cba",
+        "evidenceQuote": "e connects the black center point to the rust-red surface point: that distance is the planet's radius, R. The circle uses a linear Earth-relative radius scale (7.5 SVG units per Earth radius); the small Earth baseline is intentionally small"
+      },
+      {
+        "questionId": "15-052196e00703f0da",
+        "evidenceQuote": "e connects the black center point to the rust-red surface point: that distance is the planet's radius, R. The circle uses a linear Earth-relative radius scale (7.5 SVG units per Earth radius); the small Earth baseline is intentionally small"
+      }
+    ],
+    "/solar-system/gravity-lab/": [
+      {
+        "questionId": "0-e1d6138d354c196d",
+        "evidenceQuote": "For example, an Earth jump rises about 0.46 m, while the identical Moon launch rises about 2.81 m using the rounded NASA gravity figures below. This is a numerical model, not a documented human jump record."
+      },
+      {
+        "questionId": "1-2967797fb2e86369",
+        "evidenceQuote": "*Jupiter has no walkable solid surface. Its gravity here is modeled in an artificial platform; not a prediction of surviving or walking in Jupiter’s atmosphere."
+      },
+      {
+        "questionId": "2-35758ec02e3ee3ee",
+        "evidenceQuote": "With the same idealized launch speed, the upward velocity falls steadily under each world's constant downward acceleration."
+      },
+      {
+        "questionId": "3-b96894f48221ff94",
+        "evidenceQuote": "Our test person has a fixed 70 kg mass . A training launcher gives the same 3.0 m/s takeoff speed everywhere, regardless of how muscles, spacesuits or fatigue might really behave. No air resistance, atmospheric drag or changing gravity with"
+      },
+      {
+        "questionId": "4-7ce6894c32c9b216",
+        "evidenceQuote": "Our test person has a fixed 70 kg mass . A training launcher gives the same 3.0 m/s takeoff speed everywhere, regardless of how muscles, spacesuits or fatigue might really behave. No air resistance, atmospheric drag or changing gravity with"
+      },
+      {
+        "questionId": "5-8f9d9c2c003b1139",
+        "evidenceQuote": "ntrolled experiment reports unpowered jumps only. Flight Trials adds a fictional, variable-strength thruster and obstacles for practice with gravity, thrust, energy budgeting and landing. A boosted jump must not be read as a planetary jump"
+      },
+      {
+        "questionId": "6-054c7d59c90a7d49",
+        "evidenceQuote": "Our test person has a fixed 70 kg mass . A training launcher gives the same 3.0 m/s takeoff speed everywhere, regardless of how muscles, spacesuits or fatigue might really behave. No air resistance, atmospheric drag or changing gravity with"
+      },
+      {
+        "questionId": "7-691fd32183881011",
+        "evidenceQuote": "With the same idealized launch speed, the upward velocity falls steadily under each world's constant downward acceleration."
+      },
+      {
+        "questionId": "8-92a927830ab86dd9",
+        "evidenceQuote": "With the same idealized launch speed, the upward velocity falls steadily under each world's constant downward acceleration."
+      },
+      {
+        "questionId": "9-fe94f163196f2e22",
+        "evidenceQuote": "70 kg reference mass 3.0 m/s takeoff Gravity changes CHOOSE A WORLD · SELECT AN IMAGE Earth SOLID WORLD · ARTIFICIAL TEST DECK 9.8 m/s² 1.00× Earth gravity · 686 N on a 70 kg mass Unboosted jump: 0.46 m · 0.61 s ‹ ›"
+      },
+      {
+        "questionId": "10-e9197d57d05ccd0d",
+        "evidenceQuote": "EARTH GRAVITY 0.00 m HEIGHT ABOVE DECK LEVEL 01 / 08 · GATE 01 BOOST ENERGY 100% 0 / 3 checkpoints CHECKPOINT SECURED GATE 01 BOOST REFILLED Enter next level SIMULATED LAB · LANDSCAPE IS REFERENCE IMAGERY Jump Tap / Hold Reset FLIGHT TRIALS"
+      },
+      {
+        "questionId": "11-445b6e19ea5ea96f",
+        "evidenceQuote": "With the same idealized launch speed, the upward velocity falls steadily under each world's constant downward acceleration."
+      },
+      {
+        "questionId": "12-4d23f38d86b39e99",
+        "evidenceQuote": "eports unpowered jumps only. Flight Trials adds a fictional, variable-strength thruster and obstacles for practice with gravity, thrust, energy budgeting and landing. A boosted jump must not be read as a planetary jump measurement."
+      },
+      {
+        "questionId": "13-943e1d8a48ccf734",
+        "evidenceQuote": "Our test person has a fixed 70 kg mass . A training launcher gives the same 3.0 m/s takeoff speed everywhere, regardless of how muscles, spacesuits or fatigue might really behave. No air resistance, atmospheric drag or changing gravity with"
+      },
+      {
+        "questionId": "14-fb073527592eaef4",
+        "evidenceQuote": "EARTH GRAVITY 0.00 m HEIGHT ABOVE DECK LEVEL 01 / 08 · GATE 01 BOOST ENERGY 100% 0 / 3 checkpoints CHECKPOINT SECURED GATE 01 BOOST REFILLED Enter next level SIMULATED LAB · LANDSCAPE IS REFERENCE IMAGERY Jump Tap / Hold Reset FLIGHT TRIALS"
+      },
+      {
+        "questionId": "15-79c78e1376966151",
+        "evidenceQuote": "nces: The controlled experiment reports unpowered jumps only. Flight Trials adds a fictional, variable-strength thruster and obstacles for practice with gravity, thrust, energy budgeting and landing. A boosted jump must not be read as a pla"
+      }
+    ],
+    "/solar-system/orbital-periods/": [
+      {
+        "questionId": "0-cb03a9bb43af7322",
+        "evidenceQuote": "164.8 Earth years Neptune's orbital period (one \"year\")"
+      },
+      {
+        "questionId": "1-e377221cc8edcbfc",
+        "evidenceQuote": "Mars takes about 687 Earth days to orbit the Sun, so a 12-year-old on Earth has lived through only about 6.4 Martian years."
+      },
+      {
+        "questionId": "2-cfa620e9f684abed",
+        "evidenceQuote": "Time window 1 Earth year / 12 seconds 10 Earth years / 12 seconds 100 Earth years / 12 seconds Elapsed simulated Earth time 0.00 Earth yr Play 1 Earth year Animation is off. Use the time slider to explore the orbits. Reset epoch Zoom in + Z"
+      },
+      {
+        "questionId": "3-154e0c58c82ed81d",
+        "evidenceQuote": "Mars takes about 687 Earth days to orbit the Sun, so a 12-year-old on Earth has lived through only about 6.4 Martian years."
+      },
+      {
+        "questionId": "4-a5cca945302d9a8b",
+        "evidenceQuote": "Your age in another planet’s years equals your elapsed time in Earth days divided by that planet’s orbital period in days. For example, 12 Earth years is about 6.4 Mars years. Your biological age does not change; only the unit of time does."
+      },
+      {
+        "questionId": "5-a35cd4f560893704",
+        "evidenceQuote": "First convert your Earth age to Earth days, then divide by that planet's orbital period in days. A shorter orbit produces more planet-years in the same elapsed time."
+      },
+      {
+        "questionId": "6-8bfa69e1b6e8930a",
+        "evidenceQuote": "rithmically to keep all eight worlds visible, and planet dots are not to scale. Relative motion follows T² ≈ a³ in Earth years/AU; all planets begin at an arbitrary common epoch. 1, 10, or 100 simulated Earth years are played over 12 second"
+      },
+      {
+        "questionId": "7-72fd168d8e4c0e56",
+        "evidenceQuote": "1.9 Earth years Mars's orbital period (one \"year\")"
+      },
+      {
+        "questionId": "8-9390edb2b1934026",
+        "evidenceQuote": "Your age in another planet’s years equals your elapsed time in Earth days divided by that planet’s orbital period in days. For example, 12 Earth years is about 6.4 Mars years. Your biological age does not change; only the unit of time does."
+      },
+      {
+        "questionId": "9-2380ae5904c4a5b5",
+        "evidenceQuote": "88 Earth days Mercury's orbital period (one \"year\")"
+      },
+      {
+        "questionId": "10-c1a5c8744f652817",
+        "evidenceQuote": "First convert your Earth age to Earth days, then divide by that planet's orbital period in days. A shorter orbit produces more planet-years in the same elapsed time."
+      },
+      {
+        "questionId": "11-b684c283873fa476",
+        "evidenceQuote": "1.0 Earth years Earth's orbital period (one \"year\")"
+      },
+      {
+        "questionId": "12-8208b8a364ab0755",
+        "evidenceQuote": "1.0 Earth years Earth's orbital period (one \"year\")"
+      },
+      {
+        "questionId": "13-a911143c7b4ed8c3",
+        "evidenceQuote": "Your age in another planet’s years equals your elapsed time in Earth days divided by that planet’s orbital period in days. For example, 12 Earth years is about 6.4 Mars years. Your biological age does not change; only the unit of time does."
+      },
+      {
+        "questionId": "14-3b66c2499e6d899b",
+        "evidenceQuote": "88 Earth days Mercury's orbital period (one \"year\")"
+      },
+      {
+        "questionId": "15-a53c2e2e02b4d3f3",
+        "evidenceQuote": "top-down schematic circular-orbit model . Orbital radii are compressed logarithmically to keep all eight worlds visible, and planet dots are not to scale. Relative motion follows T² ≈ a³ in Earth years/AU; all planets begin at an arbitrary"
+      }
+    ],
+    "/solar-system/planet-size-comparison/": [
+      {
+        "questionId": "0-d032b9f93f46d12d",
+        "evidenceQuote": "Jupiter's equatorial diameter is about 11.21 Earth diameters. Its mean-radius-derived volume is about 1,321 Earth volumes; using the equatorial diameter cubed would overestimate this flattened giant's volume."
+      },
+      {
+        "questionId": "1-6ffb816fa33960ad",
+        "evidenceQuote": "Venus is genuinely close to Earth in size even though its atmosphere and surface conditions are radically different."
+      },
+      {
+        "questionId": "2-35a6997ae8eef77c",
+        "evidenceQuote": "Compare any two planets on the same diameter scale. Start with Earth vs Jupiter, Mars, or Venus, then see how a modest diameter difference becomes a much larger volume difference."
+      },
+      {
+        "questionId": "3-689d3bc302a9e788",
+        "evidenceQuote": "Volume ratio is not the same as mass ratio — Saturn is less dense than water, so it has less mass than its volume alone would suggest."
+      },
+      {
+        "questionId": "4-c96848a69c4f49e4",
+        "evidenceQuote": "Compare any two planets on the same diameter scale. Start with Earth vs Jupiter, Mars, or Venus, then see how a modest diameter difference becomes a much larger volume difference."
+      },
+      {
+        "questionId": "5-c512beaa17139a0c",
+        "evidenceQuote": "Both circles always share one linear diameter scale. The largest selected planet fills the available ruler height; the smaller one stays proportional. This scale changes when you choose a different pair."
+      },
+      {
+        "questionId": "6-59005383e902f08e",
+        "evidenceQuote": "Reference: Jupiter 142,984 km → 220 px; Earth 12,756 km → 19.6 px. Same scale for both circles."
+      },
+      {
+        "questionId": "7-c606b7e4499d16de",
+        "evidenceQuote": "Jupiter's equatorial diameter is about 11.21 Earth diameters. Its mean-radius-derived volume is about 1,321 Earth volumes; using the equatorial diameter cubed would overestimate this flattened giant's volume."
+      },
+      {
+        "questionId": "8-039116bc67c02c4a",
+        "evidenceQuote": "11.21× Jupiter's equatorial diameter vs Earth's 1321× Jupiter's volume vs Earth's 1321 Earth-equivalent volumes in Jupiter (not literal sphere packing)"
+      },
+      {
+        "questionId": "9-3455cbcadb193012",
+        "evidenceQuote": "Volume ratio is not the same as mass ratio — Saturn is less dense than water, so it has less mass than its volume alone would suggest."
+      },
+      {
+        "questionId": "10-4578cf33db20b0b8",
+        "evidenceQuote": "The circles compare NASA equatorial diameters. Volume ratios use NASA mean-radius values, so flattened gas giants are not treated as perfect spheres based on equatorial width alone."
+      },
+      {
+        "questionId": "11-6ad5fd89c11e452e",
+        "evidenceQuote": "Reference: NASA/JPL Size and Distance . Planetary diameter ratios come from the existing source data; these colored shapes are diagrammatic, and planet separation is not drawn to true scale."
+      },
+      {
+        "questionId": "12-dc0c03ed5b5998cb",
+        "evidenceQuote": "Reference: NASA/JPL Size and Distance . Planetary diameter ratios come from the existing source data; these colored shapes are diagrammatic, and planet separation is not drawn to true scale."
+      },
+      {
+        "questionId": "13-77c4e3ca3b2a9473",
+        "evidenceQuote": "The apparent sizes change with a shared camera zoom . At every frame their true diameter ratio stays constant. The gap between bodies is illustrative, not orbital distance."
+      },
+      {
+        "questionId": "14-b70000f324faed78",
+        "evidenceQuote": "Jupiter's equatorial diameter is about 11.21 Earth diameters. Its mean-radius-derived volume is about 1,321 Earth volumes; using the equatorial diameter cubed would overestimate this flattened giant's volume."
+      },
+      {
+        "questionId": "15-6f25077ccdd70e72",
+        "evidenceQuote": "Volume ratio is not the same as mass ratio — Saturn is less dense than water, so it has less mass than its volume alone would suggest."
+      }
+    ],
+    "/solar-system/planet-types/": [
+      {
+        "questionId": "0-44e960a9aefbe1c5",
+        "evidenceQuote": "Jupiter's cloud tops are not a solid surface; hydrogen and helium grow denser with depth."
+      },
+      {
+        "questionId": "1-cb6acae45b02f89b",
+        "evidenceQuote": "Earth's thin rocky crust covers a rock-rich mantle. Unlike the giant planets, Earth has a solid surface."
+      },
+      {
+        "questionId": "2-d9b22865e66d2d55",
+        "evidenceQuote": "Sun and are nearly round under their own gravity. Mercury, Venus, Earth and Mars are rocky planets with solid surfaces; Jupiter and Saturn are larger hydrogen- and helium-rich gas giants; Uranus and Neptune are ice giants with a greater pro"
+      },
+      {
+        "questionId": "3-db6f7eac39c384fe",
+        "evidenceQuote": "h cores. Jupiter and Saturn have no solid landing surface, and hydrogen changes state under immense pressure. Uranus and Neptune contain hot, dense water-, ammonia- and methane-bearing fluids — “ice” names their ingredients, not their tempe"
+      },
+      {
+        "questionId": "4-bfce84e054421b74",
+        "evidenceQuote": "Choose a world to trace the difference between a measurement we can collect and a model scientists infer from it. The interior drawings are hypotheses constrained by evidence, not photographs of deep layers."
+      },
+      {
+        "questionId": "5-45a51e23f7479729",
+        "evidenceQuote": "Evidence: atmospheric measurements; the deep interior is inferred from models."
+      },
+      {
+        "questionId": "6-9ee53d6366d7cc13",
+        "evidenceQuote": "r their own gravity. Mercury, Venus, Earth and Mars are rocky planets with solid surfaces; Jupiter and Saturn are larger hydrogen- and helium-rich gas giants; Uranus and Neptune are ice giants with a greater proportion of heavier compounds."
+      },
+      {
+        "questionId": "7-b2dce5404180696c",
+        "evidenceQuote": "r their own gravity. Mercury, Venus, Earth and Mars are rocky planets with solid surfaces; Jupiter and Saturn are larger hydrogen- and helium-rich gas giants; Uranus and Neptune are ice giants with a greater proportion of heavier compounds."
+      },
+      {
+        "questionId": "8-87a7d504969645e6",
+        "evidenceQuote": "Choose a world to trace the difference between a measurement we can collect and a model scientists infer from it. The interior drawings are hypotheses constrained by evidence, not photographs of deep layers."
+      },
+      {
+        "questionId": "9-634cf8ce7f970154",
+        "evidenceQuote": "Earth's thin rocky crust covers a rock-rich mantle. Unlike the giant planets, Earth has a solid surface."
+      },
+      {
+        "questionId": "10-556d9888492b7d07",
+        "evidenceQuote": "Evidence: atmospheric measurements; the deep interior is inferred from models."
+      },
+      {
+        "questionId": "11-fc670d0613a9cc06",
+        "evidenceQuote": "r their own gravity. Mercury, Venus, Earth and Mars are rocky planets with solid surfaces; Jupiter and Saturn are larger hydrogen- and helium-rich gas giants; Uranus and Neptune are ice giants with a greater proportion of heavier compounds."
+      },
+      {
+        "questionId": "12-7a99a30393f9c21a",
+        "evidenceQuote": "All eight planets orbit the Sun and are nearly round under their own gravity. Mercury, Venus, Earth and Mars are rocky planets with solid surfaces; Jupiter and Saturn are larger hydrogen- and helium-rich gas giants; Uranus and Neptune are i"
+      },
+      {
+        "questionId": "13-f8a95da3d43158f9",
+        "evidenceQuote": "Compare rocky planets, gas giants and ice giants"
+      },
+      {
+        "questionId": "14-5cca2e21be80890e",
+        "evidenceQuote": "Evidence: Earth's layers are constrained by seismic observations."
+      },
+      {
+        "questionId": "15-a6cd3a128be0ea84",
+        "evidenceQuote": "Evidence: atmospheric measurements; the deep interior is inferred from models."
+      }
+    ],
+    "/solar-system/pluto-dwarf-planet/": [
+      {
+        "questionId": "0-089cc92cc18dd6d4",
+        "evidenceQuote": "Pluto is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital reg"
+      },
+      {
+        "questionId": "1-1a6cf7a6e284f1d4",
+        "evidenceQuote": "Pluto is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital reg"
+      },
+      {
+        "questionId": "2-243bc14e1b3cf95c",
+        "evidenceQuote": "Pluto is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital reg"
+      },
+      {
+        "questionId": "3-85d4f9ea06bde17a",
+        "evidenceQuote": "“Cleared” does not mean every small object has vanished from a planet's orbit. It describes an object's gravitational dominance over comparable bodies in that orbital region. This is the IAU's official 2006 definition for the Solar System;"
+      },
+      {
+        "questionId": "4-733e1e0e856eafa7",
+        "evidenceQuote": "s orbit. It describes an object's gravitational dominance over comparable bodies in that orbital region. This is the IAU's official 2006 definition for the Solar System; some planetary scientists disagree with this classification criterion."
+      },
+      {
+        "questionId": "5-75faf94009b1e154",
+        "evidenceQuote": "is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital region."
+      },
+      {
+        "questionId": "6-7a71af52ff211ae9",
+        "evidenceQuote": "Pluto is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital reg"
+      },
+      {
+        "questionId": "7-cc839e246c708b63",
+        "evidenceQuote": "“Cleared” does not mean every small object has vanished from a planet's orbit. It describes an object's gravitational dominance over comparable bodies in that orbital region. This is the IAU's official 2006 definition for the Solar System;"
+      },
+      {
+        "questionId": "8-83c14fe47c962005",
+        "evidenceQuote": "Pluto is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital reg"
+      },
+      {
+        "questionId": "9-d341674f60d72d73",
+        "evidenceQuote": "Progress through a simplified 495–496 year cycle 0% Observe the 3:2 cycle (9 s) Return to start Start · Neptune 0 of 3 orbits, Pluto 0 of 2. Both initial directions and paths are schematic, not real-time positions."
+      },
+      {
+        "questionId": "10-cb3ee0442f2bea2e",
+        "evidenceQuote": "s not mean every small object has vanished from a planet's orbit. It describes an object's gravitational dominance over comparable bodies in that orbital region. This is the IAU's official 2006 definition for the Solar System; some planetar"
+      },
+      {
+        "questionId": "11-54e7d681626a265d",
+        "evidenceQuote": "“Cleared” does not mean every small object has vanished from a planet's orbit. It describes an object's gravitational dominance over comparable bodies in that orbital region. This is the IAU's official 2006 definition for the Solar System;"
+      },
+      {
+        "questionId": "12-f6c62f2ea87bb066",
+        "evidenceQuote": "nship: Neptune takes roughly 165 years per orbit; Pluto takes roughly 248 years . In about 495–496 years, Neptune completes three circuits while Pluto completes two. Their real orbital resonance and Pluto's inclination help avoid close enco"
+      },
+      {
+        "questionId": "13-70f296ecd824de8b",
+        "evidenceQuote": "Explore the repeating relationship: Neptune takes roughly 165 years per orbit; Pluto takes roughly 248 years . In about 495–496 years, Neptune completes three circuits while Pluto completes two. Their real orbital resonance and Pluto's incl"
+      },
+      {
+        "questionId": "14-08497f0ad4d4c3d7",
+        "evidenceQuote": "Rubin Observatory announced 2026 ED138 on 27 October 2026. It is still a dwarf-planet candidate , not a confirmed sixth. Follow the evidence and test the size estimate based on surface reflectivity in our 2026 ED138 discovery lesson ↗ ."
+      },
+      {
+        "questionId": "15-e4f44ac4e641beb5",
+        "evidenceQuote": "Pluto is a dwarf planet because it has not cleared its orbital neighborhood, the third criterion in the IAU’s 2006 Solar System planet definition. It orbits the Sun and is nearly round, but is not gravitationally dominant in its orbital reg"
+      }
+    ],
+    "/solar-system/temperature-comparison/": [
+      {
+        "questionId": "0-dccaada08f920638",
+        "evidenceQuote": "First planet Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Second planet Venus Mercury Earth Mars Jupiter Saturn Uranus Neptune NASA mean-temperature figures: Venus (+464°C) is 297°C warmer than Mercury (+167°C). −250°C 0°C +250°C"
+      },
+      {
+        "questionId": "1-adb80e0284296e60",
+        "evidenceQuote": "Venus is hotter than Mercury because its dense, carbon-dioxide-rich atmosphere traps outgoing heat through a strong greenhouse effect. In NASA’s planetary comparison, Venus averages about 464°C and Mercury about 167°C, despite Mercury being"
+      },
+      {
+        "questionId": "2-a091055a8271461c",
+        "evidenceQuote": "Venus is hotter than Mercury because its dense, carbon-dioxide-rich atmosphere traps outgoing heat through a strong greenhouse effect. In NASA’s planetary comparison, Venus averages about 464°C and Mercury about 167°C, despite Mercury being"
+      },
+      {
+        "questionId": "3-18e889c7605d2e58",
+        "evidenceQuote": "References: NASA Solar System Temperatures and NASA Planetary Fact Sheet Notes . The pressure reference and global averages are not identical measurement environments."
+      },
+      {
+        "questionId": "4-43e5d8be25b2ba67",
+        "evidenceQuote": "an Mercury because its dense, carbon-dioxide-rich atmosphere traps outgoing heat through a strong greenhouse effect. In NASA’s planetary comparison, Venus averages about 464°C and Mercury about 167°C, despite Mercury being closer to the Sun"
+      },
+      {
+        "questionId": "5-a802bed856d1ffa1",
+        "evidenceQuote": "Venus's atmosphere is about 96% carbon dioxide, with surface pressure roughly 90 times Earth's sea-level pressure. Its strong greenhouse effect keeps the surface extremely hot."
+      },
+      {
+        "questionId": "6-acf7e5a3447c403e",
+        "evidenceQuote": "Venus is hotter than Mercury because its dense, carbon-dioxide-rich atmosphere traps outgoing heat through a strong greenhouse effect. In NASA’s planetary comparison, Venus averages about 464°C and Mercury about 167°C, despite Mercury being"
+      },
+      {
+        "questionId": "7-c285db940cad36d8",
+        "evidenceQuote": "The NASA comparison is not a set of eight comparable solid-surface measurements . Mercury, Venus, Earth and Mars use averages over rocky surfaces; Jupiter, Saturn, Uranus and Neptune have no solid landing surface, so their values refer to a"
+      },
+      {
+        "questionId": "8-b1d31e6b7f04dada",
+        "evidenceQuote": "Mercury, Venus, Earth and Mars use averages over rocky surfaces; Jupiter, Saturn, Uranus and Neptune have no solid landing surface, so their values refer to approximately Earth's sea-level pressure (1 bar) in the atmosphere. Mercury's mean"
+      },
+      {
+        "questionId": "9-ba2e000bbc0bff7d",
+        "evidenceQuote": "A single number can't show day/night or pole/equator swings, which are extreme on airless worlds like Mercury and the Moon."
+      },
+      {
+        "questionId": "10-30eddca4dd5bb5a9",
+        "evidenceQuote": "Each horizontal bar uses the same linear Celsius axis (−250°C to +500°C) . 0°C is the vertical reference line. The values are NASA illustrative planetary means, not live weather."
+      },
+      {
+        "questionId": "11-212aa6cd0276210b",
+        "evidenceQuote": "Test the distance-only explanation against NASA's published temperatures. Mercury's extreme local day and night values are not global means; Venus's 464°C is a global mean."
+      },
+      {
+        "questionId": "12-4c2e05e39436dc03",
+        "evidenceQuote": "Distance isn't the deciding factor. Atmosphere is."
+      },
+      {
+        "questionId": "13-8fa4cc71f18eafb7",
+        "evidenceQuote": "an Mercury because its dense, carbon-dioxide-rich atmosphere traps outgoing heat through a strong greenhouse effect. In NASA’s planetary comparison, Venus averages about 464°C and Mercury about 167°C, despite Mercury being closer to the Sun"
+      },
+      {
+        "questionId": "14-a1c3548b12fe5419",
+        "evidenceQuote": "Venus is hotter than Mercury because its dense, carbon-dioxide-rich atmosphere traps outgoing heat through a strong greenhouse effect. In NASA’s planetary comparison, Venus averages about 464°C and Mercury about 167°C, despite Mercury being"
+      },
+      {
+        "questionId": "15-840645697d0c3a83",
+        "evidenceQuote": "Temperature range is drawn on the same linear Celsius axis . Mercury's −180°C night minimum and +430°C day maximum are local extrema; its +167°C and Venus's +464°C are NASA illustrative global means. No invented hour-by-hour temperatures. S"
+      }
+    ],
+    "/stars/life-cycle/": [
+      {
+        "questionId": "0-4176fa7956847796",
+        "evidenceQuote": "hen gas clouds collapse under gravity. A Sun-like star typically evolves through a red giant and planetary nebula to a white dwarf. A massive star can undergo core collapse, leaving a neutron star or black hole. Initial mass matters, but ot"
+      },
+      {
+        "questionId": "1-f0c5cda19ff61eab",
+        "evidenceQuote": "A Sun-like star spends roughly 10 billion years on the main sequence; some very massive stars exhaust their core hydrogen in only a few million years. The total life cycle also includes other stages."
+      },
+      {
+        "questionId": "2-20337b9d2c8cb187",
+        "evidenceQuote": "hen gas clouds collapse under gravity. A Sun-like star typically evolves through a red giant and planetary nebula to a white dwarf. A massive star can undergo core collapse, leaving a neutron star or black hole. Initial mass matters, but ot"
+      },
+      {
+        "questionId": "3-eeb7769735e043fa",
+        "evidenceQuote": "hen gas clouds collapse under gravity. A Sun-like star typically evolves through a red giant and planetary nebula to a white dwarf. A massive star can undergo core collapse, leaving a neutron star or black hole. Initial mass matters, but ot"
+      },
+      {
+        "questionId": "4-7739f726d6b6185b",
+        "evidenceQuote": "Sun-like star Massive star (~8× solar mass or more) Sun-like star · approximate main-sequence lifetime ~10 billion years Very massive star · approximate main-sequence lifetime Only a few million years"
+      },
+      {
+        "questionId": "5-335e1d27d020d21b",
+        "evidenceQuote": "Optional step-by-step teaching sequence: one illustrative stage every 1.55 seconds. This is not proportional to stellar lifetimes ; the massive-star and Sun-like pathways take very different physical times."
+      },
+      {
+        "questionId": "6-49f5442247095161",
+        "evidenceQuote": "A Sun-like star spends roughly 10 billion years on the main sequence; some very massive stars exhaust their core hydrogen in only a few million years. The total life cycle also includes other stages."
+      },
+      {
+        "questionId": "7-00256bc224d00f34",
+        "evidenceQuote": "Star-forming cloud → protostar → main sequence → evolved massive star → possible core-collapse supernova → neutron star or black hole. Some massive stars collapse without a bright supernova, as illustrated by NASA’s 2026 archival study of a"
+      },
+      {
+        "questionId": "8-c29be8f66cc25794",
+        "evidenceQuote": "A Sun-like star spends roughly 10 billion years on the main sequence; some very massive stars exhaust their core hydrogen in only a few million years. The total life cycle also includes other stages."
+      },
+      {
+        "questionId": "9-8e1ab29d97435514",
+        "evidenceQuote": "un-like stars form a planetary nebula and leave a white dwarf, while massive stars may undergo core collapse and leave a neutron star or black hole. This model is not a time-lapse or size-to-scale animation ."
+      },
+      {
+        "questionId": "10-d97d27dbfbb76813",
+        "evidenceQuote": "Pathways are simplified. Some massive stars evolve differently because of winds, composition or binary interactions; their final remnants are not determined by one precise mass cutoff. In the illustrative tracks here, Sun-like stars form a"
+      },
+      {
+        "questionId": "11-9b3d07efab0378cf",
+        "evidenceQuote": "A Sun-like star spends roughly 10 billion years on the main sequence; some very massive stars exhaust their core hydrogen in only a few million years. The total life cycle also includes other stages."
+      },
+      {
+        "questionId": "12-ead5601a479ba7f1",
+        "evidenceQuote": "A Sun-like star spends roughly 10 billion years on the main sequence; some very massive stars exhaust their core hydrogen in only a few million years. The total life cycle also includes other stages."
+      },
+      {
+        "questionId": "13-febe52861ed10883",
+        "evidenceQuote": "hen gas clouds collapse under gravity. A Sun-like star typically evolves through a red giant and planetary nebula to a white dwarf. A massive star can undergo core collapse, leaving a neutron star or black hole. Initial mass matters, but ot"
+      },
+      {
+        "questionId": "14-e99ba4cfa1e1c389",
+        "evidenceQuote": "Stars form when gas clouds collapse under gravity. A Sun-like star typically evolves through a red giant and planetary nebula to a white dwarf. A massive star can undergo core collapse, leaving a neutron star or black hole. Initial mass mat"
+      },
+      {
+        "questionId": "15-3bf04bc88f41ae4e",
+        "evidenceQuote": "Pathways are simplified. Some massive stars evolve differently because of winds, composition or binary interactions; their final remnants are not determined by one precise mass cutoff. In the illustrative tracks here, Sun-like stars form a"
+      }
+    ],
+    "/universe/light-year/": [
+      {
+        "questionId": "0-a47e882a83b30b98",
+        "evidenceQuote": "Despite the word \"year,\" a light-year measures distance: how far light travels in one Julian year (365.25 days) in a vacuum, about 9.46 trillion km (5.88 trillion miles). Select a light source below to compare its distance and explore how l"
+      },
+      {
+        "questionId": "1-9ab8d9177e33eeb2",
+        "evidenceQuote": "At 100%, light from the Sun is arriving at Earth after approximately 8.3 minutes."
+      },
+      {
+        "questionId": "2-e5869cf98ef79d84",
+        "evidenceQuote": "~2.5 million light-years To the Andromeda Galaxy, the nearest large galaxy"
+      },
+      {
+        "questionId": "3-681d11d752a1d935",
+        "evidenceQuote": "Sunlight takes about 8.3 minutes to reach Earth. This is the starting reference for comparing light-travel distances."
+      },
+      {
+        "questionId": "4-fee75fe713054fef",
+        "evidenceQuote": "4.25 light-years To Proxima Centauri, the nearest star to the Sun"
+      },
+      {
+        "questionId": "5-a0eb6ea0047f5999",
+        "evidenceQuote": "These are representative distances, not real-time positions. The travel times use the selected distance and the speed of light in vacuum. The simple calculation is not a cosmological distance model."
+      },
+      {
+        "questionId": "6-59bbe1bf12f8fa4c",
+        "evidenceQuote": "~26,000 light-years Earth to the center of the Milky Way"
+      },
+      {
+        "questionId": "7-1772d34302792223",
+        "evidenceQuote": "4.25 light-years To Proxima Centauri, the nearest star to the Sun"
+      },
+      {
+        "questionId": "8-e005b449f6fd5b72",
+        "evidenceQuote": "4.25 light-years To Proxima Centauri, the nearest star to the Sun"
+      },
+      {
+        "questionId": "9-bdf86fa8063caeef",
+        "evidenceQuote": "Is a light-year a measurement of time or distance?"
+      },
+      {
+        "questionId": "10-7ed8f6e0a019f287",
+        "evidenceQuote": "~433 light-years To Polaris (approximate) · NASA reference"
+      },
+      {
+        "questionId": "11-c9ef9455867b03d5",
+        "evidenceQuote": "~2.5 million light-years To the Andromeda Galaxy, the nearest large galaxy"
+      },
+      {
+        "questionId": "12-a18128e3fe171638",
+        "evidenceQuote": "Is a light-year a measurement of time or distance?"
+      },
+      {
+        "questionId": "13-a07ded84e3240e8a",
+        "evidenceQuote": "Eight sources, vastly different distances Light-years from Earth · logarithmic scale"
+      },
+      {
+        "questionId": "14-219539da69836e6f",
+        "evidenceQuote": "Is a light-year a measurement of time or distance?"
+      },
+      {
+        "questionId": "15-e8bc4a943b5d4efd",
+        "evidenceQuote": "At 100%, light from the Sun is arriving at Earth after approximately 8.3 minutes."
+      }
+    ],
+    "/universe/scale/": [
+      {
+        "questionId": "0-ccb11c8c3a3cf12e",
+        "evidenceQuote": "93 billion light-years is the diameter of the observable universe — the part whose light has had time to reach us. The whole universe could be larger, or infinite."
+      },
+      {
+        "questionId": "1-b3b278e6e3f6ad0f",
+        "evidenceQuote": "length with Previous step (default) Human height Earth diameter Earth–Moon separation Solar-system orbital span Distance to Proxima Centauri Milky Way disk diameter Local Group extent Observable-universe diameter Starting scale: one human"
+      },
+      {
+        "questionId": "2-4038ee23d0e292a2",
+        "evidenceQuote": "Eight scale steps, spanning about 27 orders of magnitude."
+      },
+      {
+        "questionId": "3-603f20c25b3ad9f6",
+        "evidenceQuote": "Eight scale steps, spanning about 27 orders of magnitude."
+      },
+      {
+        "questionId": "4-1415a0424dd264fe",
+        "evidenceQuote": "Is the observable universe the entire universe?"
+      },
+      {
+        "questionId": "5-8de4df4c0baed95d",
+        "evidenceQuote": "How can the universe be 93 billion light-years across if it is about 13.8 billion years old?"
+      },
+      {
+        "questionId": "6-212caa4c7b1c20af",
+        "evidenceQuote": "ning objective Compare astronomical scales across orders of magnitude and distinguish the observable universe from the whole universe. Activity Before each zoom-out, ask students to predict whether the next jump is tens, hundreds, thousands"
+      },
+      {
+        "questionId": "7-68d6c3f3809b1690",
+        "evidenceQuote": "Using rounded diameters of about 100,000 light-years for the Milky Way and 93 billion light-years for the observable universe, the observable universe is roughly 930,000 times wider ."
+      },
+      {
+        "questionId": "8-9f218934f89f2e34",
+        "evidenceQuote": "A ruler across 27 powers of ten Size / separation in metres · logarithmic scale 01 02 03 04 05 06 07 08"
+      },
+      {
+        "questionId": "9-399b32bb56d9da57",
+        "evidenceQuote": "No. “Observable” describes the region from which information has had time to reach us. It is not a measured physical wall, and observations do not tell us the total size of the full universe."
+      },
+      {
+        "questionId": "10-5c04a04dcf73d50f",
+        "evidenceQuote": "Eight scale steps, spanning about 27 orders of magnitude."
+      },
+      {
+        "questionId": "11-2f6655f52b66f379",
+        "evidenceQuote": "How much wider is the observable universe than the Milky Way?"
+      },
+      {
+        "questionId": "12-b16ab206b865e537",
+        "evidenceQuote": "A ruler across 27 powers of ten Size / separation in metres · logarithmic scale 01 02 03 04 05 06 07 08"
+      },
+      {
+        "questionId": "13-a0d6fe9edcaefe21",
+        "evidenceQuote": "ically scaled journey. The eight-step montage now uses actual NASA mission photography, ESA/Hubble observations, and one explicitly labeled JPL artist's concept; the images are documentary references, not a shared physical scale . Each chap"
+      },
+      {
+        "questionId": "14-8b370d86e51edda0",
+        "evidenceQuote": "es across orders of magnitude and distinguish the observable universe from the whole universe. Activity Before each zoom-out, ask students to predict whether the next jump is tens, hundreds, thousands, or millions of times larger. Misconcep"
+      },
+      {
+        "questionId": "15-6991b7b3d30de06f",
+        "evidenceQuote": "Is the observable universe the entire universe?"
+      }
+    ]
+  }
+}

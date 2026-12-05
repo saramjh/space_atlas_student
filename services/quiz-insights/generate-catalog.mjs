@@ -41,6 +41,7 @@ function hash64(data) {
 }
 function id(item,index){ return `${index}-${hash64([item.q,item.options.map(o=>[o.label,o.correct===true])])}`; }
 const catalog={schemaVersion:2,questions:{},pageVersions:{}};
+const pageAuthoredBanks={};
 const all=walk(pages).map(f=>JSON.parse(readFileSync(f,'utf8')))
   .filter(meta=>readFileSync(resolve(pages,meta.path==='/'?'index/content.html':meta.path.slice(1)+'content.html'),'utf8').includes('id="quizOptions"'));
 for(const meta of all){
@@ -53,6 +54,10 @@ for(const meta of all){
  const bank=[...original,...supplement];
  if(bank.length!==QUESTIONS_PER_POOL)throw Error(`${sourcePath}: expected ${QUESTIONS_PER_POOL} reviewed items, found ${bank.length}`);
  const items={};
+ pageAuthoredBanks[meta.path]=bank.map(item=>({
+   q:item.q,right:item.right,
+   options:item.options.map(o=>({label:o.label,correct:o.correct===true})),
+ }));
  bank.forEach((item,i)=>{
    if(typeof item.q!=='string'||!Array.isArray(item.options)||item.options.length<2||item.options.length>4||
        item.options.filter(o=>o.correct===true).length!==1||
@@ -67,7 +72,9 @@ for(const meta of all){
 }
 const text=JSON.stringify(catalog,null,2)+'\n';
 const path=resolve(import.meta.dirname,'question-catalog.json');
-if(process.argv.includes('--check')){
+if(process.argv.includes('--items-json')) {
+ process.stdout.write(JSON.stringify(pageAuthoredBanks)+'\n');
+} else if(process.argv.includes('--check')){
  if(readFileSync(path,'utf8')!==text)throw Error('question catalog outdated: node services/quiz-insights/generate-catalog.mjs');
  console.log('QUESTION_CATALOG_VERIFIED',all.length,'pages',Object.values(catalog.questions).reduce((a,x)=>a+Object.keys(x).length,0),'questions');
 }else{

@@ -56,6 +56,13 @@ question-by-question review. Stable per-item identities make future
 version-aware statistics possible; this feedback needs no account or stored
 learner profile.
 
+**Lesson-aligned by design:** the quiz bank was checked against what each page
+teaches. We revised **79 questions across 24 routes**, and every one of the
+**448 question IDs** has a source quotation from **earlier on its own page**.
+CI rejects stale, missing and mismatched quotations. Source traceability does
+not, by itself, prove psychometric validity. Review the
+[lesson–quiz alignment audit](docs/QUIZ_LESSON_ALIGNMENT_20261205.md).
+
 [![Example private quiz result showing seven of ten first-choice answers correct, feedback after retries and a disabled community comparison](docs/screenshots/quiz-private-results-2026-12.webp)](https://spaceatlasedu.org/solar-system/temperature-comparison/)
 
 *Illustrative ten-question practice run from a rotating 16-item pool, captured from the isolated release-preview build of the [planet temperature lesson](https://spaceatlasedu.org/solar-system/temperature-comparison/), 5 December 2026. The result is generated locally in the browser; it is not a real student record or community performance statistic.*

@@ -1,0 +1,481 @@
+{
+  "status": "editorial_page_alignment_revision",
+  "revised_count": 79,
+  "routes_changed": 24,
+  "changes": [
+    {
+      "path": "/",
+      "index": 9,
+      "old_question": "A planet's day is 10 hours and its year is 12 Earth years. What describes its day?",
+      "new_question": "Which two measurements does the homepage recommend checking separately in a Solar System model?"
+    },
+    {
+      "path": "/",
+      "index": 14,
+      "old_question": "Why should a student not infer a planet's density from a picture alone?",
+      "new_question": "What does a visitor need before treating a dramatic model as a measured observation?"
+    },
+    {
+      "path": "/astronomy/electromagnetic-spectrum/",
+      "index": 8,
+      "old_question": "Which kind of light can an optical human eye ordinarily detect?",
+      "new_question": "A 300 MHz wave has a wavelength of about 1 metre. Which band on this lesson contains it?"
+    },
+    {
+      "path": "/astronomy/electromagnetic-spectrum/",
+      "index": 10,
+      "old_question": "Why might a nebula look different in infrared than in visible light?",
+      "new_question": "Why does the wavelength model show invisible light using assigned colors?"
+    },
+    {
+      "path": "/astronomy/electromagnetic-spectrum/",
+      "index": 13,
+      "old_question": "Why is radio astronomy still useful through many interstellar dust clouds?",
+      "new_question": "What does a tenfold step on the electromagnetic ruler represent?"
+    },
+    {
+      "path": "/earth/seasons/",
+      "index": 10,
+      "old_question": "If Earth's axis were tilted by 90 degrees rather than about 23.4, what would be exaggerated?",
+      "new_question": "What happens to opposing Northern and Southern Hemisphere seasonal contrasts when the tilt slider is set to 0°?"
+    },
+    {
+      "path": "/earth/seasons/",
+      "index": 14,
+      "old_question": "Where is the Sun directly overhead near the June solstice?",
+      "new_question": "At the June solstice, what happens to daylight around 40° north compared with 40° south?"
+    },
+    {
+      "path": "/exoplanets/transit-method/",
+      "index": 11,
+      "old_question": "When a planet crosses near the edge of a star's disk, how can its transit differ?",
+      "new_question": "Which simplification does the interactive transit graph make about the planet path?"
+    },
+    {
+      "path": "/exoplanets/transit-method/",
+      "index": 12,
+      "old_question": "Why can starspots complicate interpretation of transits?",
+      "new_question": "Why can an eclipsing binary star system cause a false planet transit candidate?"
+    },
+    {
+      "path": "/exoplanets/transit-method/",
+      "index": 15,
+      "old_question": "Why is a planet detected in transit not necessarily habitable?",
+      "new_question": "Which statement about a repeating transit signal matches the lesson?"
+    },
+    {
+      "path": "/galaxies/milky-way/",
+      "index": 8,
+      "old_question": "Why are infrared surveys useful for viewing crowded regions of the Milky Way?",
+      "new_question": "Why is the 3D Milky Way model labeled as an artist's reconstruction?"
+    },
+    {
+      "path": "/galaxies/milky-way/",
+      "index": 9,
+      "old_question": "What does a rotation curve plot for a galaxy?",
+      "new_question": "Where should you move the hypothetical radial marker to match the Sun's approximate galactic distance?"
+    },
+    {
+      "path": "/galaxies/milky-way/",
+      "index": 10,
+      "old_question": "Why can a radio telescope map some gas clouds obscured by visible dust?",
+      "new_question": "Why are the Milky Way's spiral-arm boundaries shown as fuzzy regions?"
+    },
+    {
+      "path": "/galaxies/milky-way/",
+      "index": 12,
+      "old_question": "What do star clusters help astronomers trace in a galactic model?",
+      "new_question": "What remains fixed when the student moves a hypothetical point on the galactic distance ruler?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 9,
+      "old_question": "A smooth oval galaxy is photographed at low resolution. What caution applies?",
+      "new_question": "What does the edge-on viewing-angle slider hide in the same spiral galaxy model?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 10,
+      "old_question": "Why would a star-forming spiral arm often appear blue in visible images?",
+      "new_question": "Which of the three pictured categories is described as having spiral arms and young stars?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 12,
+      "old_question": "Why might two different views of the same spiral be classified differently?",
+      "new_question": "Why can one disk galaxy appear as a thin line even though its actual shape stays the same?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 13,
+      "old_question": "Which telescope observation helps identify ongoing star formation in a distant galaxy?",
+      "new_question": "Which description matches the elliptical galaxy example in the lesson?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 15,
+      "old_question": "Why can galaxy classification be uncertain at high redshift?",
+      "new_question": "Does rotating a spiral model toward an edge-on view actually convert the galaxy into a different type?"
+    },
+    {
+      "path": "/learn/not-to-scale/",
+      "index": 6,
+      "old_question": "A 10 cm drawn Earth and 1 cm drawn Moon are used in a classroom. What should be checked?",
+      "new_question": "In the guide's linear diameter comparison, Jupiter appears about how many times wider than Earth?"
+    },
+    {
+      "path": "/learn/read-space-images/",
+      "index": 6,
+      "old_question": "A nebula image has three colors assigned to oxygen, hydrogen and sulfur emission. What is it?",
+      "new_question": "What do the blue, green and red display colors in Hubble's processed Pillars image represent?"
+    },
+    {
+      "path": "/learn/read-space-images/",
+      "index": 7,
+      "old_question": "What does a scale bar provide in a telescope image?",
+      "new_question": "What should a learner compare before treating differences in Hubble and Webb images as real change over time?"
+    },
+    {
+      "path": "/learn/read-space-images/",
+      "index": 10,
+      "old_question": "If an image is cropped tightly around a galaxy, what can be lost?",
+      "new_question": "Why does cropping the Hubble and Webb Pillars images require caution?"
+    },
+    {
+      "path": "/learn/read-space-images/",
+      "index": 12,
+      "old_question": "Why can an astronomical object appear brighter in a longer exposure?",
+      "new_question": "Why can the Webb near-infrared Pillars view show more stars through dusty regions than the Hubble visible view?"
+    },
+    {
+      "path": "/learn/read-space-images/",
+      "index": 14,
+      "old_question": "Can two images of the same galaxy have different apparent size because of field of view?",
+      "new_question": "What should a student avoid concluding from the independent Hubble and Webb crops of the Pillars?"
+    },
+    {
+      "path": "/moon/earth-moon-scale/",
+      "index": 15,
+      "old_question": "Why is the Moon's apparent disk size almost unchanged during a short night despite its orbit?",
+      "new_question": "What does the 12.5-second Earth-to-Moon perspective journey NOT represent?"
+    },
+    {
+      "path": "/moon/eclipses/",
+      "index": 8,
+      "old_question": "What does the umbra represent during an eclipse?",
+      "new_question": "At what locations does the tilted Moon orbit intersect Earth's orbital plane?"
+    },
+    {
+      "path": "/moon/eclipses/",
+      "index": 9,
+      "old_question": "Why can a partial solar eclipse be visible outside the narrow path of totality?",
+      "new_question": "In the orbital-node simulator, what does rotating the node line toward the Sun–Earth direction change?"
+    },
+    {
+      "path": "/moon/eclipses/",
+      "index": 10,
+      "old_question": "Why can the eclipsed Moon appear reddish during total lunar eclipse?",
+      "new_question": "Why does the lesson draw the lunar orbital tilt as 15° rather than its real approximately 5.1°?"
+    },
+    {
+      "path": "/moon/eclipses/",
+      "index": 12,
+      "old_question": "During totality of a solar eclipse, what is completely covered from the viewer's location?",
+      "new_question": "What does the eclipse lab deliberately NOT calculate?"
+    },
+    {
+      "path": "/moon/eclipses/",
+      "index": 13,
+      "old_question": "Which factor determines whether a particular city sees a total rather than partial solar eclipse?",
+      "new_question": "Which two conditions must both hold for the lesson's simple eclipse alignment?"
+    },
+    {
+      "path": "/moon/eclipses/",
+      "index": 14,
+      "old_question": "Why can observers on Earth's night side watch a lunar eclipse together over a wide region?",
+      "new_question": "If a new Moon passes above the ecliptic plane in the model, why is there no solar eclipse?"
+    },
+    {
+      "path": "/moon/tidal-locking/",
+      "index": 5,
+      "old_question": "Does the lunar “far side” mean it always remains dark?",
+      "new_question": "What fraction of the Moon's surface can we see from Earth over time because of small librations?"
+    },
+    {
+      "path": "/moon/tidal-locking/",
+      "index": 9,
+      "old_question": "Does the Moon's near side receive a full sunlight cycle?",
+      "new_question": "In the lesson, what change creates the hypothetical non-locked Moon comparison?"
+    },
+    {
+      "path": "/moon/tidal-locking/",
+      "index": 15,
+      "old_question": "Why might a tidally locked exoplanet have a persistent day and night side?",
+      "new_question": "Which model setting makes the red surface marker remain Earth-facing during the whole teaching orbit?"
+    },
+    {
+      "path": "/moon/tides/",
+      "index": 8,
+      "old_question": "Why do high tides generally shift later each civil day in many locations?",
+      "new_question": "What is the 12-second observer rotation in the tidal lab intended to represent?"
+    },
+    {
+      "path": "/moon/tides/",
+      "index": 15,
+      "old_question": "What is the difference between a spring tide and a storm surge?",
+      "new_question": "Why should the translucent 3D water shell not be read as an actual coastline tide-height forecast?"
+    },
+    {
+      "path": "/solar-system/2026-ed138-dwarf-planet-candidate/",
+      "index": 12,
+      "old_question": "If the orbit is highly elongated, what can be true about Sun distance during one revolution?",
+      "new_question": "Why does the page distinguish ED138's 43.09 AU semimajor axis from its roughly 46 AU discovery distance?"
+    },
+    {
+      "path": "/solar-system/2026-ed138-dwarf-planet-candidate/",
+      "index": 15,
+      "old_question": "Why is it responsible to label a distant-world illustration as an artist's impression?",
+      "new_question": "Which feature of the ED138 discovery mosaic should a student NOT interpret as a close-up image of its surface?"
+    },
+    {
+      "path": "/solar-system/astronomical-unit/",
+      "index": 11,
+      "old_question": "Can one astronomical unit be used for distances outside the Solar System?",
+      "new_question": "Which statement is true about the AU marker positions on the lesson's crowded planet diagram?"
+    },
+    {
+      "path": "/solar-system/distance-scale/",
+      "index": 10,
+      "old_question": "Can you estimate spacecraft travel time directly from an orbital distance diagram?",
+      "new_question": "What does the 12-second animation across eight planets in the distance-scale lesson actually represent?"
+    },
+    {
+      "path": "/solar-system/distance-scale/",
+      "index": 11,
+      "old_question": "Which interpretation is safe for a chart labeled 'logarithmic distance axis'?",
+      "new_question": "What does the homepage's 50-unit orbit ruler represent compared with the real 30.05 AU distance ruler?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 6,
+      "old_question": "For a circular orbit at fixed central mass, what happens to required orbital speed farther out?",
+      "new_question": "What does the blue arrow represent in Newton's cannonball simulator?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 8,
+      "old_question": "If a small spacecraft fires a brief engine burn, what can change?",
+      "new_question": "Why does leaving the edge of the simulator drawing NOT prove that a projectile has escaped gravity?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 9,
+      "old_question": "Which idealized orbit is a closed oval with the central body at one focus?",
+      "new_question": "Which launch condition is closest to an approximately circular orbit in this sandbox?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 11,
+      "old_question": "Why is gravity still important to astronauts on the ISS?",
+      "new_question": "Why does Newton's idealized cannonball comparison ignore Earth's air?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 12,
+      "old_question": "What does the orbital period measure for a satellite?",
+      "new_question": "What does the 4.1 launch-speed preset demonstrate in the comparison view?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 13,
+      "old_question": "If the central mass were greater and the orbital radius unchanged, what would happen to ideal circular speed?",
+      "new_question": "Why can't the model's arbitrary speed 2.6 be read as 2.6 kilometres per second?"
+    },
+    {
+      "path": "/solar-system/gravity-and-orbits/",
+      "index": 15,
+      "old_question": "What does a spacecraft's periapsis represent?",
+      "new_question": "Which approximate speed is listed for a low Earth orbit in the reference facts?"
+    },
+    {
+      "path": "/solar-system/orbital-periods/",
+      "index": 15,
+      "old_question": "What is a limitation of using a single planet-year figure for a highly elliptical orbit?",
+      "new_question": "What does the animated planet-orbit diagram simplify compared with real planetary orbits?"
+    },
+    {
+      "path": "/solar-system/planet-size-comparison/",
+      "index": 10,
+      "old_question": "When comparing a gas giant with a rocky planet, what is important about the quoted diameter?",
+      "new_question": "Why does this planet-size comparison use equatorial diameter for circles but mean radius for volume estimates?"
+    },
+    {
+      "path": "/solar-system/planet-size-comparison/",
+      "index": 13,
+      "old_question": "Why is comparing only apparent diameter in telescope images misleading?",
+      "new_question": "What happens to the actual Jupiter-to-Earth diameter ratio as the same camera zooms out?"
+    },
+    {
+      "path": "/solar-system/planet-size-comparison/",
+      "index": 14,
+      "old_question": "If Jupiter's diameter is about 11 Earth diameters, its cross-sectional area is about how many times Earth's?",
+      "new_question": "The Earth–Jupiter comparison shows 11.21× diameter and about 1,321× volume. What does this demonstrate?"
+    },
+    {
+      "path": "/solar-system/planet-types/",
+      "index": 12,
+      "old_question": "Which inner planet is a terrestrial world with a dense carbon-dioxide atmosphere?",
+      "new_question": "Which of these planets is included in the rocky group on the lesson's cross-section cards?"
+    },
+    {
+      "path": "/solar-system/planet-types/",
+      "index": 14,
+      "old_question": "What evidence is useful for estimating a planet's bulk density?",
+      "new_question": "What is direct evidence for Earth's hidden interior in this lesson?"
+    },
+    {
+      "path": "/solar-system/pluto-dwarf-planet/",
+      "index": 7,
+      "old_question": "Which other well-known dwarf planet lies in the main asteroid belt?",
+      "new_question": "Which other object in the lesson's classification table also passes the roundness test but fails orbital clearing?"
+    },
+    {
+      "path": "/solar-system/pluto-dwarf-planet/",
+      "index": 9,
+      "old_question": "What did New Horizons help scientists observe at Pluto in 2015?",
+      "new_question": "Which orbital relationship is shown by the Pluto–Neptune 3:2 resonance control?"
+    },
+    {
+      "path": "/solar-system/temperature-comparison/",
+      "index": 10,
+      "old_question": "If the same object receives four times the sunlight per unit area, what happens to its ideal equilibrium temperature in kelvin?",
+      "new_question": "What does the lesson's shared −250°C to +500°C ruler help a student compare?"
+    },
+    {
+      "path": "/solar-system/temperature-comparison/",
+      "index": 11,
+      "old_question": "What does an infrared thermal observation help estimate?",
+      "new_question": "Which two different types of numbers appear in the Venus–Mercury evidence graph?"
+    },
+    {
+      "path": "/solar-system/temperature-comparison/",
+      "index": 15,
+      "old_question": "What temperature unit is appropriate for a physics equation requiring absolute temperature?",
+      "new_question": "Why is a single mean temperature inadequate for describing Mercury's surface conditions?"
+    },
+    {
+      "path": "/stars/life-cycle/",
+      "index": 6,
+      "old_question": "Why do lower-mass red dwarf stars typically live longer than very massive stars?",
+      "new_question": "What does the main-sequence duration comparison show for a Sun-like versus a very massive star?"
+    },
+    {
+      "path": "/universe/light-year/",
+      "index": 8,
+      "old_question": "If a spaceship travels one tenth of light speed, how long would an ideal 1 light-year trip take ignoring acceleration?",
+      "new_question": "Which nearby star in the lesson's distance ladder is about 4.25 light-years away?"
+    },
+    {
+      "path": "/universe/light-year/",
+      "index": 11,
+      "old_question": "If light from a galaxy has travelled 100 million years, which is a fair statement in a simple static-distance approximation?",
+      "new_question": "If Andromeda is about 2.5 million light-years away, what is the observation showing?"
+    },
+    {
+      "path": "/universe/scale/",
+      "index": 13,
+      "old_question": "Why is an atom-to-galaxy illustration necessarily a simplified comparison?",
+      "new_question": "Why does this page warn against treating all eight scale chapters as one true-scale photograph?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 5,
+      "old_question": "Does an irregular label prove a galaxy was formed only yesterday?",
+      "new_question": "Which pair of galaxies does the lesson name as examples of irregular dwarf galaxies?"
+    },
+    {
+      "path": "/galaxies/types/",
+      "index": 11,
+      "old_question": "Can a barred spiral still have curved arms?",
+      "new_question": "Which named large galaxy is presented as another spiral example alongside the Milky Way?"
+    },
+    {
+      "path": "/moon/tidal-locking/",
+      "index": 10,
+      "old_question": "What does a tidal bulge do to a rotating moon over very long periods?",
+      "new_question": "How does the page explain the original cause of the Moon slowing into tidal locking?"
+    },
+    {
+      "path": "/moon/tidal-locking/",
+      "index": 13,
+      "old_question": "What is the far side of the Moon?",
+      "new_question": "Which physical effects does the simple 12-second tidal-locking orbit leave out?"
+    },
+    {
+      "path": "/solar-system/distance-scale/",
+      "index": 12,
+      "old_question": "If a model is 1:1,000,000 and two points are 2 cm apart, what is their represented separation?",
+      "new_question": "On the lesson's two rulers, Earth is about 3.33% along the real AU scale. Where is it in the home-scene ruler?"
+    },
+    {
+      "path": "/solar-system/distance-scale/",
+      "index": 13,
+      "old_question": "What is wrong with treating the apparent gaps in a schematic as measured distances?",
+      "new_question": "What is the key difference between the 1 AU Earth marker and 14 scene-unit Earth marker?"
+    },
+    {
+      "path": "/solar-system/pluto-dwarf-planet/",
+      "index": 14,
+      "old_question": "Which observation best helps determine if a small distant world is approximately round?",
+      "new_question": "What classification does this Pluto lesson assign to the newly announced 2026 ED138?"
+    },
+    {
+      "path": "/universe/light-year/",
+      "index": 10,
+      "old_question": "Why can we see a supernova that exploded long before humans existed?",
+      "new_question": "About how old is the starlight reaching us from Polaris in the lesson's representative distance ladder?"
+    },
+    {
+      "path": "/stars/life-cycle/",
+      "index": 5,
+      "old_question": "Why do more massive stars tend to use their nuclear fuel faster despite having more fuel?",
+      "new_question": "Why does the 1.55-second stage animation not tell you how long each real stellar stage lasts?"
+    },
+    {
+      "path": "/moon/earth-moon-scale/",
+      "index": 2,
+      "old_question": "About how many Earth diameters fit into the average center-to-center Earth–Moon distance?",
+      "new_question": "What changes when the model switches from the mean to the closer Earth–Moon separation?"
+    },
+    {
+      "path": "/solar-system/orbital-periods/",
+      "index": 2,
+      "old_question": "Why does Neptune have a much longer year than Earth?",
+      "new_question": "What is misleading about playing 100 simulated Earth years in 12 seconds in the orbit viewer?"
+    },
+    {
+      "path": "/moon/earth-moon-scale/",
+      "index": 5,
+      "old_question": "Why is the Earth–Moon true-scale layout easier to see than the full Solar System on a phone?",
+      "new_question": "Why does the page include a separate true-scale ruler below the perspective camera journey?"
+    },
+    {
+      "path": "/galaxies/milky-way/",
+      "index": 14,
+      "old_question": "What is a galactic bar in the Milky Way model?",
+      "new_question": "What does the nominal 50,000-light-year disk radius in the Milky Way view mean?"
+    },
+    {
+      "path": "/",
+      "index": 13,
+      "old_question": "What is a useful way to test a claim about the coldest planetary surface?",
+      "new_question": "What does the homepage Venus–Mercury investigation test about planetary temperatures?"
+    },
+    {
+      "path": "/moon/earth-moon-scale/",
+      "index": 0,
+      "old_question": "Why is a shared size-and-distance scale easier to read for the Earth-Moon system than for the whole solar system?",
+      "new_question": "What does the Earth–Moon true-scale ruler preserve at the same time?"
+    }
+  ]
+}
