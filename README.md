@@ -7,6 +7,10 @@ space visualizations critically, with links back to NASA/JPL/ESA sources.
 Multi-page static site built with a small dependency-free Python script —
 no framework, no npm.
 
+[![Space Atlas homepage with an interactive 3D orbital model, enlarged planets and a selected Earth facts panel](docs/screenshots/space-atlas-home-2026-12.webp)](https://spaceatlasedu.org/)
+
+*Actual [Space Atlas homepage](https://spaceatlasedu.org/) captured on 5 December 2026. The educational solar system visualization is not drawn to a single physical scale.*
+
 ## Choose your starting point
 
 This README is mainly for readers exploring or maintaining the project.
@@ -17,6 +21,15 @@ The live atlas requires no knowledge of Git or software versions.
 | **Students and general visitors** | [Explore Space Atlas](https://spaceatlasedu.org/) · [What's New](https://spaceatlasedu.org/updates/) | Try updated interactive lessons and review what the model simplifies. |
 | **Teachers and families** | [Classroom learning](https://spaceatlasedu.org/moon/phases/) · [Update notes for educators](https://spaceatlasedu.org/updates/#for-educators) | Look for teaching relevance, scientific sources and limitations of demonstrations. |
 | **Developers and contributors** | [Architecture](#structure) · [Release process](#release-process) · [Technical history](https://spaceatlasedu.org/updates/#for-builders) | Review implementation, tests, verified commit links and static SEO contracts. |
+
+## See the interactive lessons
+
+| [Planet size comparison](https://spaceatlasedu.org/solar-system/planet-size-comparison/) | [Gravity Lab](https://spaceatlasedu.org/solar-system/gravity-lab/) |
+| :--- | :--- |
+| [![Interactive Earth–Jupiter diameter comparison on one shared visual scale, with numerical size ratios and selection controls](docs/screenshots/planet-size-lab-2026-12.webp)](https://spaceatlasedu.org/solar-system/planet-size-comparison/) | [![Gravity Lab showing nine selectable worlds, gravity values and the simulated jump experiment](docs/screenshots/gravity-lab-2026-12.webp)](https://spaceatlasedu.org/solar-system/gravity-lab/) |
+| Compare planetary diameters on one consistent ruler. | Change gravity in an idealized, controlled jump experiment. The test deck is fictional. |
+
+*Screenshots from the public site, 5 December 2026. Diagrams, illustrative backgrounds and their scientific limitations are explained on the linked lesson pages; image/source credits remain there.*
 
 ## Public updates
 
@@ -39,6 +52,10 @@ first-choice accuracy and a question-by-question review. Choices are shuffled
 for practice while their canonical IDs remain stable for any future aggregate
 statistics. This local feedback needs no account, quiz tracking cookie or
 persistent learner profile.
+
+[![Example private quiz result showing four of six first-choice answers correct, feedback after retries and a disabled community comparison](docs/screenshots/quiz-private-results-2026-12.webp)](https://spaceatlasedu.org/solar-system/temperature-comparison/)
+
+*Illustrative six-question practice run captured on the [planet temperature lesson](https://spaceatlasedu.org/solar-system/temperature-comparison/), 5 December 2026. The result is generated locally in the browser; it is not a real student record or community performance statistic.*
 
 The optional first-party quiz analytics backend is implemented but **real
 response collection remains OFF**. The standalone Cloudflare Worker has no
