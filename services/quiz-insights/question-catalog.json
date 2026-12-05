@@ -25,6 +25,46 @@
       "5-c6a1e61a66133dc4": {
         "correctIndex": 0,
         "optionCount": 4
+      },
+      "6-b630bc69e30380ac": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-2668886892d9e36e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "8-174eb1e03b3bd22a": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-c991ed6b0d4e424d": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-53d6676007b7274a": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "11-6c3263accfe3c950": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-8063c44d826a6887": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "13-039be9ac0609c02c": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-e95289d0c15226cf": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-ede4f9303c55c9a3": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/black-holes/": {
@@ -50,6 +90,46 @@
       },
       "5-09255d157f967816": {
         "correctIndex": 0,
+        "optionCount": 4
+      },
+      "6-3fd170a66c33929d": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-cafa6fa057d62d10": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "8-bada08cc6e6cd2a2": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-3114a543da56229d": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-ac603eccd4cf4cb0": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-6ad836225f63fae6": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-6be78e41c3d5c58b": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-6b63d3fc3bd9832a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-6414a166d0d16085": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "15-db46c4d6851f4971": {
+        "correctIndex": 3,
         "optionCount": 4
       }
     },
@@ -77,6 +157,46 @@
       "5-c0ed52db862b2d81": {
         "correctIndex": 3,
         "optionCount": 4
+      },
+      "6-5b4be4992be162c0": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-ef17108291ca0981": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "8-70b555c5a0b6f3a0": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "9-3a1c2972728ad659": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-1291d4f89b456aef": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "11-df4dc7f10ba0bc88": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "12-7d07c8f20409cac8": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-8f2c25b3bfdb4737": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "14-c14d7e4e13049c5e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-6577d566959ada22": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/exoplanets/transit-method/": {
@@ -102,6 +222,46 @@
       },
       "5-ceb7b17b814f10b1": {
         "correctIndex": 3,
+        "optionCount": 4
+      },
+      "6-70ce5e5021f8fb16": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "7-c6d33012fe6975bf": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "8-b38fc4d005abe049": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-1b91c0ec5f018af1": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-900fcbc607a867b6": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-1ee12767086d7abe": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-636bf0523983a190": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "13-da089e0ddfc94640": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-352f15de922db139": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "15-2d9aa5c802b2ae6d": {
+        "correctIndex": 1,
         "optionCount": 4
       }
     },
@@ -129,6 +289,46 @@
       "5-1dcb801c389479c0": {
         "correctIndex": 2,
         "optionCount": 4
+      },
+      "6-328fab1c2348a87e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "7-18608dcf1e9d87e7": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "8-db36b3a6f72a02e9": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-ae00ac4136ae3a86": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "10-ca5a02fe68bd9433": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-943e863556cdb72d": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "12-88aafc957e25d32b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-d82afe4a41fb8b3a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-bed9ddcd5fa59170": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-06fcd2b9af9173dc": {
+        "correctIndex": 1,
+        "optionCount": 4
       }
     },
     "/galaxies/types/": {
@@ -154,6 +354,46 @@
       },
       "5-703fbf03dc5c13a2": {
         "correctIndex": 2,
+        "optionCount": 4
+      },
+      "6-5d5d90f36bc1ddcf": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-3da94d841ab0c277": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "8-6aff6f0c3350a302": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-42be9bc2d0f7b526": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "10-82353cea2754f9a6": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-468195bbf9d4dffc": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-7ae66b7284e4072e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "13-581398001a5505f3": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-def3f66cfa7c4c66": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-811230e1177c666f": {
+        "correctIndex": 3,
         "optionCount": 4
       }
     },
@@ -181,6 +421,46 @@
       "5-d449e398a176b434": {
         "correctIndex": 1,
         "optionCount": 4
+      },
+      "6-94970a3e0bbfd370": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-5d275f521c5dcae9": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-dcc436167e0765b6": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-e9969ee6ea5629fd": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "10-1e14ed53b38a647e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "11-af0045e6766798b8": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-f21a252726619b2d": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-a71ef9d1fbc4d123": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "14-12222b605e3a2196": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "15-ead07cab6b196146": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/learn/not-to-scale/": {
@@ -207,6 +487,46 @@
       "5-b5c520d67ea63407": {
         "correctIndex": 3,
         "optionCount": 4
+      },
+      "6-5e7df42fae70d9b8": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "7-b1d3cb654dd2eac6": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "8-0b2c83d3f618782f": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-d98a0668d62fc1b8": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-2c4942a99a4cfdeb": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-666c258ea77c81d0": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-c6e6674cae3fec16": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-13f97b4ebe18dcc3": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-6ca809f051ee76dc": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "15-902bcde9df80191a": {
+        "correctIndex": 0,
+        "optionCount": 4
       }
     },
     "/learn/read-space-images/": {
@@ -231,6 +551,46 @@
         "optionCount": 4
       },
       "5-2f8fe625c89d3f99": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "6-5d504e12eb130287": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-6a3930d695a804af": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "8-d85d93c3204a21ef": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "9-dc647015bdfe59da": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-69807a4380107596": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-6bfcc9aada0e4acb": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-0e351405781c78f3": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-aa3a424e993f10ce": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-5a65fab8958fe0df": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-2238d25311735485": {
         "correctIndex": 1,
         "optionCount": 4
       }
@@ -259,6 +619,46 @@
       "5-110c93db2d309d3d": {
         "correctIndex": 3,
         "optionCount": 4
+      },
+      "6-c1a4729bd85bdbec": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-955a27d64cc92347": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-61f9a724254aa389": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-86bd0623c2630159": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-f892a329d663e2b9": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "11-e1ca4020c0e5d1d0": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-991d29f6d0eefe8a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "13-784e128fcf451197": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-bc32b47f41fc617d": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-076387bf5983d4d5": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/moon/eclipses/": {
@@ -284,6 +684,46 @@
       },
       "5-5bcf4c63dcdc6783": {
         "correctIndex": 1,
+        "optionCount": 4
+      },
+      "6-a1bb15979a7301d5": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-1006df664e07e86a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-d6dfacca7aa79fd0": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-92aeb473ed265faa": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-c0894a23b188df2a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "11-b0f1fa1dee5a711b": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-8fc67e7175edefae": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "13-f0ddb76ef3bae378": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "14-9ac7300188eaaaf2": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-ca0f73d24a7a43c1": {
+        "correctIndex": 3,
         "optionCount": 4
       }
     },
@@ -311,6 +751,46 @@
       "5-642e3b847429f233": {
         "correctIndex": 0,
         "optionCount": 4
+      },
+      "6-a750b251c21597bc": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "7-2473e3ba9b088b10": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "8-f5894c6bccd0f26e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "9-5d6e61a91d780367": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-c20ea1991ee546f2": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "11-e87ab4c3a3105c64": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-7bf460d2176fa55f": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "13-7de9aa3691a4173e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-52cc48983d8baa13": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-435ec0e697e87262": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/moon/tidal-locking/": {
@@ -335,6 +815,46 @@
         "optionCount": 4
       },
       "5-692c6acd1947bda2": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "6-ecfa1fd071c4d57d": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-b357b760e576353b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "8-0ae899fe4cf4a0b1": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-66b1986309e85f1c": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-db88a77d3fdc414e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "11-f34cc01170d49e7a": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "12-e8b2b20cfa571dd1": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-8e1bbca21a9f6dc5": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-89573a60e5f7b44b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-682eff9ddf9b7da2": {
         "correctIndex": 1,
         "optionCount": 4
       }
@@ -363,6 +883,46 @@
       "5-e947ac412613dc32": {
         "correctIndex": 1,
         "optionCount": 4
+      },
+      "6-cdeeb1f57198c9d7": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-8d3d978316bb9f99": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "8-187dcfefad4d1c0c": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-a02bfe849129d2cb": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-64b68d2c7f0cb73e": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-9e4fded2c25dbce4": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-ba68f3a7f7680d96": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-94aef0edeed5a80b": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-70d0df73fd067169": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-9b1fb6ec698cf929": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/solar-system/2026-ed138-dwarf-planet-candidate/": {
@@ -388,6 +948,46 @@
       },
       "5-f40c57f748d800bf": {
         "correctIndex": 1,
+        "optionCount": 4
+      },
+      "6-8b6c172d9095f9f4": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "7-4b4b7c58e8a0d3c1": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-9f3b3efac0a11ff7": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-8fd9fd890c9d9917": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-eb30f57712c13a26": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-ffb84b05310fa203": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-62fdd93fa1fd8159": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-1672900dd5504daf": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-b789e29359681cd6": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-55301cf027fc7a55": {
+        "correctIndex": 3,
         "optionCount": 4
       }
     },
@@ -415,6 +1015,46 @@
       "5-bf792dc114bda65a": {
         "correctIndex": 0,
         "optionCount": 4
+      },
+      "6-76e44e89666eaf66": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "7-a94824ae23cd1cd4": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "8-bf9a24ea42ca6bd9": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "9-838209489a892707": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-a52ede2d036d143d": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-1c96d2e544a9ced5": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-70da7f79e343afac": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-2daec7399576ca4c": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "14-11d70459fc7eef9b": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-5dce7944595ff287": {
+        "correctIndex": 1,
+        "optionCount": 4
       }
     },
     "/solar-system/distance-scale/": {
@@ -439,6 +1079,46 @@
         "optionCount": 4
       },
       "5-c32cd98b4d4f0709": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "6-5d115dd27cd83ad9": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "7-a04f50e915c352b3": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-b43cea33999f15fa": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-fc744e03419fef84": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-524b8527317d0dcd": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-04b69f3ae9632c57": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-c4de9ed8bcbcd8b6": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-4a50f4c9ffc1ff5f": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "14-034d97e3d4cd60a7": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "15-42d972c9ba33c95a": {
         "correctIndex": 3,
         "optionCount": 4
       }
@@ -467,6 +1147,46 @@
       "5-195def9a54f3e577": {
         "correctIndex": 3,
         "optionCount": 4
+      },
+      "6-a0f9754f4daa8032": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "7-77e19ca0f11f71a4": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-5d2ea263d3748255": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "9-bb0f13775d2692f4": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-2e8d79dde98e4764": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "11-dc0ad44a1e62afd0": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-4709f69185c11ce6": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-92e3684f226005e0": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-bd2f928e805163bc": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-20911d621f4d63f0": {
+        "correctIndex": 0,
+        "optionCount": 4
       }
     },
     "/solar-system/gravity-comparison/": {
@@ -492,6 +1212,46 @@
       },
       "5-0111a8bc2e249b82": {
         "correctIndex": 1,
+        "optionCount": 4
+      },
+      "6-67e7632b6d79dc3e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-4ef10e1da8d4620b": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-5330b3ee305a299d": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-69adfb8974b15482": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-9b5f34ad0c0168ae": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "11-f3f9a526bc9105de": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-131aa204f573f11f": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "13-87411653ddd237ba": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "14-8cc216a258d72cba": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "15-052196e00703f0da": {
+        "correctIndex": 2,
         "optionCount": 4
       }
     },
@@ -519,6 +1279,46 @@
       "5-8f9d9c2c003b1139": {
         "correctIndex": 2,
         "optionCount": 4
+      },
+      "6-054c7d59c90a7d49": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "7-691fd32183881011": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-92a927830ab86dd9": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "9-fe94f163196f2e22": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-e9197d57d05ccd0d": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-445b6e19ea5ea96f": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-4d23f38d86b39e99": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "13-943e1d8a48ccf734": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-fb073527592eaef4": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "15-79c78e1376966151": {
+        "correctIndex": 3,
+        "optionCount": 4
       }
     },
     "/solar-system/orbital-periods/": {
@@ -543,6 +1343,46 @@
         "optionCount": 4
       },
       "5-a35cd4f560893704": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "6-8bfa69e1b6e8930a": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-72fd168d8e4c0e56": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "8-9390edb2b1934026": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "9-2380ae5904c4a5b5": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-c1a5c8744f652817": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-b684c283873fa476": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-8208b8a364ab0755": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "13-a911143c7b4ed8c3": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "14-3b66c2499e6d899b": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-6eafa64dd3e51fc2": {
         "correctIndex": 3,
         "optionCount": 4
       }
@@ -571,6 +1411,46 @@
       "5-c512beaa17139a0c": {
         "correctIndex": 2,
         "optionCount": 4
+      },
+      "6-59005383e902f08e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-c606b7e4499d16de": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-039116bc67c02c4a": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "9-3455cbcadb193012": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-67c86f0c86b36da1": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-6ad5fd89c11e452e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-dc0c03ed5b5998cb": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-8b849666f039b61e": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "14-7495fb51b5483e15": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-6f25077ccdd70e72": {
+        "correctIndex": 2,
+        "optionCount": 4
       }
     },
     "/solar-system/planet-types/": {
@@ -596,6 +1476,46 @@
       },
       "5-45a51e23f7479729": {
         "correctIndex": 3,
+        "optionCount": 4
+      },
+      "6-9ee53d6366d7cc13": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "7-b2dce5404180696c": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-87a7d504969645e6": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-634cf8ce7f970154": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-556d9888492b7d07": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-fc670d0613a9cc06": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "12-8a7d807790015246": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "13-f8a95da3d43158f9": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-4bc746d05cebe24e": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-a6cd3a128be0ea84": {
+        "correctIndex": 0,
         "optionCount": 4
       }
     },
@@ -623,6 +1543,46 @@
       "5-75faf94009b1e154": {
         "correctIndex": 3,
         "optionCount": 4
+      },
+      "6-7a71af52ff211ae9": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-300384a1703c57f0": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "8-83c14fe47c962005": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "9-fe56cb9fce82bc5b": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "10-cb3ee0442f2bea2e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "11-54e7d681626a265d": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-f6c62f2ea87bb066": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-70f296ecd824de8b": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-4eb84022aed4048c": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-e4f44ac4e641beb5": {
+        "correctIndex": 1,
+        "optionCount": 4
       }
     },
     "/solar-system/temperature-comparison/": {
@@ -648,6 +1608,46 @@
       },
       "5-a802bed856d1ffa1": {
         "correctIndex": 3,
+        "optionCount": 4
+      },
+      "6-acf7e5a3447c403e": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "7-c285db940cad36d8": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "8-b1d31e6b7f04dada": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-ba2e000bbc0bff7d": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "10-bf0287381cf94b9e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "11-f4914aca74fbd0f7": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "12-4c2e05e39436dc03": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-8fa4cc71f18eafb7": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-a1c3548b12fe5419": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-705f16f3ff85c06e": {
+        "correctIndex": 1,
         "optionCount": 4
       }
     },
@@ -675,6 +1675,46 @@
       "5-f78aae9aa45ed8f9": {
         "correctIndex": 2,
         "optionCount": 4
+      },
+      "6-40db27dda7623ec5": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-00256bc224d00f34": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-c29be8f66cc25794": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-8e1ab29d97435514": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-d97d27dbfbb76813": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "11-9b3d07efab0378cf": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-ead5601a479ba7f1": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "13-febe52861ed10883": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "14-e99ba4cfa1e1c389": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-3bf04bc88f41ae4e": {
+        "correctIndex": 1,
+        "optionCount": 4
       }
     },
     "/universe/light-year/": {
@@ -700,6 +1740,46 @@
       },
       "5-a0eb6ea0047f5999": {
         "correctIndex": 0,
+        "optionCount": 4
+      },
+      "6-59bbe1bf12f8fa4c": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "7-1772d34302792223": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "8-fbf33b500d800372": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "9-bdf86fa8063caeef": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "10-b87f694b7ea3e81e": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "11-f7bfe67bd75df827": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-a18128e3fe171638": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "13-a07ded84e3240e8a": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "14-219539da69836e6f": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "15-e8bc4a943b5d4efd": {
+        "correctIndex": 1,
         "optionCount": 4
       }
     },
@@ -727,37 +1807,77 @@
       "5-8de4df4c0baed95d": {
         "correctIndex": 1,
         "optionCount": 4
+      },
+      "6-212caa4c7b1c20af": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "7-68d6c3f3809b1690": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "8-9f218934f89f2e34": {
+        "correctIndex": 3,
+        "optionCount": 4
+      },
+      "9-399b32bb56d9da57": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "10-5c04a04dcf73d50f": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "11-2f6655f52b66f379": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "12-b16ab206b865e537": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "13-18019301845b57cd": {
+        "correctIndex": 2,
+        "optionCount": 4
+      },
+      "14-8b370d86e51edda0": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "15-6991b7b3d30de06f": {
+        "correctIndex": 3,
+        "optionCount": 4
       }
     }
   },
   "pageVersions": {
-    "/astronomy/electromagnetic-spectrum/": "p-e601dfdf99042437",
-    "/black-holes/": "p-5f8f9a8277544c35",
-    "/earth/seasons/": "p-fdf1e725708d75b4",
-    "/exoplanets/transit-method/": "p-7981e7cc88137df6",
-    "/galaxies/milky-way/": "p-a3b99a1a99c5432e",
-    "/galaxies/types/": "p-531cc60ddee70ba3",
-    "/": "p-1b058a01a2d3d865",
-    "/learn/not-to-scale/": "p-0c1bb8457a3307cb",
-    "/learn/read-space-images/": "p-50b64f29ec2e6f98",
-    "/moon/earth-moon-scale/": "p-e6712dfbf28b3928",
-    "/moon/eclipses/": "p-8a0c095db68f7902",
-    "/moon/phases/": "p-91f753053615c027",
-    "/moon/tidal-locking/": "p-3deb0412c72becfc",
-    "/moon/tides/": "p-33514c975d97088d",
-    "/solar-system/2026-ed138-dwarf-planet-candidate/": "p-250c42bc33cd803e",
-    "/solar-system/astronomical-unit/": "p-54627d361b04fc48",
-    "/solar-system/distance-scale/": "p-8a193bf86392170a",
-    "/solar-system/gravity-and-orbits/": "p-a89fddafb507ee1d",
-    "/solar-system/gravity-comparison/": "p-daf8ca2f09e36bf6",
-    "/solar-system/gravity-lab/": "p-42b859db4bf77ed6",
-    "/solar-system/orbital-periods/": "p-7cb6d345425a1c8f",
-    "/solar-system/planet-size-comparison/": "p-9071520e2c6e2032",
-    "/solar-system/planet-types/": "p-ed031880af160426",
-    "/solar-system/pluto-dwarf-planet/": "p-71328fa2b2c05c7b",
-    "/solar-system/temperature-comparison/": "p-3f3c83fe530be4d6",
-    "/stars/life-cycle/": "p-e0d37d98505b1192",
-    "/universe/light-year/": "p-d6f4f59c25184b87",
-    "/universe/scale/": "p-762c8511a4d705ca"
+    "/astronomy/electromagnetic-spectrum/": "p-5d9c99c03a2d7eba",
+    "/black-holes/": "p-c9e55ccb63e559c9",
+    "/earth/seasons/": "p-8613715fb4516858",
+    "/exoplanets/transit-method/": "p-369e28d9583d5623",
+    "/galaxies/milky-way/": "p-9b78d9849ce69bea",
+    "/galaxies/types/": "p-42dfec4d29f572c1",
+    "/": "p-96354388113ddc37",
+    "/learn/not-to-scale/": "p-2a435f6fd3aec5c8",
+    "/learn/read-space-images/": "p-cca078fd2799b893",
+    "/moon/earth-moon-scale/": "p-bf860d94ba53d578",
+    "/moon/eclipses/": "p-0d41aae3f37d4580",
+    "/moon/phases/": "p-e0470ac25e2d94a0",
+    "/moon/tidal-locking/": "p-46df5c8f0b5c160e",
+    "/moon/tides/": "p-072c025fff448ba8",
+    "/solar-system/2026-ed138-dwarf-planet-candidate/": "p-b46df15f6ce9170c",
+    "/solar-system/astronomical-unit/": "p-10de7f9735805dfa",
+    "/solar-system/distance-scale/": "p-847077d53bc6dc4f",
+    "/solar-system/gravity-and-orbits/": "p-d4790a3158ab8b40",
+    "/solar-system/gravity-comparison/": "p-af03b907dd38a124",
+    "/solar-system/gravity-lab/": "p-b60586203cd614ec",
+    "/solar-system/orbital-periods/": "p-4bbbbca58169683f",
+    "/solar-system/planet-size-comparison/": "p-539017f83c32c62e",
+    "/solar-system/planet-types/": "p-7f593ed501ff9cd2",
+    "/solar-system/pluto-dwarf-planet/": "p-3816fd7ebe94fac9",
+    "/solar-system/temperature-comparison/": "p-1c4445ddc0ed0126",
+    "/stars/life-cycle/": "p-47e9b95206471646",
+    "/universe/light-year/": "p-d54f4cafef5c1370",
+    "/universe/scale/": "p-9424ca16e0d4e531"
   }
 }

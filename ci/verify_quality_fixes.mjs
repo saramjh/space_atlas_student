@@ -139,11 +139,12 @@ function testQuizAnnouncements(){
  // Test the actual shared code, not markup from one particular lesson.
  get('#quizOptions').parentElement={querySelector:()=>null};
  const cx={document:doc,window:{location:{pathname:'/moon/phases/'}},
-  QUIZ_SUPPLEMENTS:{},
+  QUIZ_SUPPLEMENTS:{}, QUESTIONS_PER_RUN:10,
+  selectQuizIndices:n=>Array.from({length:10},(_,i)=>i),
   pageQuizInsights:()=>({complete(){},summary(){}}),
   quizInsights:()=>({first(){},outcome(){},summary(){}})};
  runInNewContext(src+';this.initQuiz=initQuiz;',cx);
- cx.initQuiz([{q:'Test?',options:[{label:'Yes',correct:true}],right:'Correct',wrong:'Incorrect'}]);
+ cx.initQuiz(Array.from({length:16},(_,i)=>({q:`Test ${i}?`,options:[{label:'Yes',correct:true}],right:'Correct',wrong:'Incorrect'})));
  const feedback=get('#quizFeedback');
  assert.equal(feedback.attrs['role'],'status');
  assert.equal(feedback.attrs['aria-live'],'polite');

@@ -1,3 +1,4 @@
+import { QUESTIONS_PER_RUN } from './quiz-selection.js';
 // Anonymous question-level tallies. Disabled unless the static build explicitly
 // supplies an approved endpoint. No cookies, localStorage, IP, session IDs,
 // student profiles, geolocation or automatic tracking on page load.
@@ -89,23 +90,26 @@ export function quizInsights(item, index, statsEl) {
 // A repeated quiz run can contribute another event. Without a regulated research
 // design, 10 runs is only a provisional display gate, not statistically valid
 // evidence of learner mastery or learning gain.
-export function pageQuizInsights(bank) {
+export function pageQuizInsights(pool, selectedIndices = pool.map((_,i)=>i)) {
   const path = typeof window === 'undefined' ? '/' : window.location.pathname;
-  const version = quizPageVersion(bank);
-  const questionCount = bank.length;
+  const version = quizPageVersion(pool);
+  const questionCount = selectedIndices.length;
   let submitted = Promise.resolve(null);
   return {
     complete(records) {
       if (!Array.isArray(records) || records.length !== questionCount ||
-          !records.every((record, index) => record.index === index &&
+          questionCount !== QUESTIONS_PER_RUN ||
+          new Set(selectedIndices).size !== questionCount ||
+          !selectedIndices.every(i=>Number.isInteger(i) && i>=0 && i<pool.length) ||
+          !records.every((record, position) => record.index === position &&
             Number.isInteger(record.firstChoice) && record.firstChoice >= 0 &&
-            record.firstChoice < bank[index].options.length &&
+            record.firstChoice < pool[selectedIndices[position]].options.length &&
             Number.isInteger(record.attempts) && record.attempts >= 1 &&
-            record.attempts <= bank[index].options.length &&
+            record.attempts <= pool[selectedIndices[position]].options.length &&
             typeof record.solved === 'boolean')) return;
       // No name, address, session ID, timestamp or per-visitor row is created.
-      const answers = records.map((record, index) => ({
-        question:fingerprint(bank[index], index),choice:record.firstChoice,
+      const answers = records.map((record, position) => ({
+        question:fingerprint(pool[selectedIndices[position]], selectedIndices[position]),choice:record.firstChoice,
         attempts:record.attempts,solved:record.solved,
       }));
       submitted = send({event:'quiz_run',path,version,answers});

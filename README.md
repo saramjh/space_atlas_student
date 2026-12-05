@@ -46,16 +46,19 @@ and its count remain focused on the 27 lessons.
 
 ## Quizzes and privacy-gated learning insights
 
-All **27 astronomy lessons plus the homepage** include six-question concept
-checks (**168 authored items**). Visitors immediately receive private, on-page
-first-choice accuracy and a question-by-question review. Choices are shuffled
-for practice while their canonical IDs remain stable for any future aggregate
-statistics. This local feedback needs no account, quiz tracking cookie or
-persistent learner profile.
+All **27 astronomy lessons plus the homepage** now have a **16-question
+editorial pool per page (448 authored items across 28 routes)**. A visitor
+receives **10 different questions per round**. Starting another round prioritizes
+questions not shown in the preceding round (six fresh questions guaranteed
+for a 16-item pool), rather than merely shuffling answer choices. Option order
+also varies. Each round ends with private first-choice accuracy and a
+question-by-question review. Stable per-item identities make future
+version-aware statistics possible; this feedback needs no account or stored
+learner profile.
 
-[![Example private quiz result showing four of six first-choice answers correct, feedback after retries and a disabled community comparison](docs/screenshots/quiz-private-results-2026-12.webp)](https://spaceatlasedu.org/solar-system/temperature-comparison/)
+[![Example private quiz result showing seven of ten first-choice answers correct, feedback after retries and a disabled community comparison](docs/screenshots/quiz-private-results-2026-12.webp)](https://spaceatlasedu.org/solar-system/temperature-comparison/)
 
-*Illustrative six-question practice run captured on the [planet temperature lesson](https://spaceatlasedu.org/solar-system/temperature-comparison/), 5 December 2026. The result is generated locally in the browser; it is not a real student record or community performance statistic.*
+*Illustrative ten-question practice run from a rotating 16-item pool, captured from the isolated release-preview build of the [planet temperature lesson](https://spaceatlasedu.org/solar-system/temperature-comparison/), 5 December 2026. The result is generated locally in the browser; it is not a real student record or community performance statistic.*
 
 The optional first-party quiz analytics backend is implemented but **real
 response collection remains OFF**. The standalone Cloudflare Worker has no

@@ -33,7 +33,7 @@ CREATE INDEX IF NOT EXISTS idx_quiz_page_counts_retention ON quiz_page_counts(da
 -- a Cloudflare-secret HMAC key. It remains personal data for privacy purposes.
 -- Keep no raw IP, browser fingerprint, session token or per-student response.
 -- The constraint aborts the entire D1 batch if a shared network attempts more
--- than eight COMPLETED runs of the same six-item bank in one UTC day.
+-- than eight COMPLETED runs of the same sixteen-item pool-bank in one UTC day.
 CREATE TABLE IF NOT EXISTS quiz_network_daily (
   day_utc TEXT NOT NULL,
   page_path TEXT NOT NULL,

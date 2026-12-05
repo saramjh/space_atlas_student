@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 import catalog from './question-catalog.json' with { type:'json' };
 import {networkToken, NETWORK_DAILY_CAP} from './network-guard.mjs';
+import {QUESTIONS_PER_RUN, QUESTIONS_PER_POOL} from '../../assets/js/quiz-selection.js';
 
 const ORIGIN='https://spaceatlasedu.org';
 const URL='https://insights.spaceatlasedu.org';
@@ -190,7 +191,7 @@ test('very small nonzero first-option cell suppresses whole public summary',asyn
 
 const version=catalog.pageVersions[path];
 const pageComplete=(firstCorrect=1)=>({event:'page_complete',path,version,firstCorrect,
-  questionCount:Object.keys(catalog.questions[path]).length});
+  questionCount:QUESTIONS_PER_RUN});
 async function pageSummary(p=path,v=version){
   return worker.fetch(req(`/v1/quiz/page-summary?path=${encodeURIComponent(p)}&version=${encodeURIComponent(v)}`),env);
 }
@@ -242,7 +243,7 @@ test('scheduled cleanup deletes old page-run counters independently of question 
 });
 
 function runBody(route=path,mode='correct') {
-  const ids=Object.keys(catalog.questions[route]);
+  const ids=Object.keys(catalog.questions[route]).slice(0,QUESTIONS_PER_RUN);
   const answers=ids.map(id=>{
     const spec=catalog.questions[route][id];
     if (mode==='wrong')return {question:id,choice:(spec.correctIndex+1)%spec.optionCount,attempts:2,solved:true};
@@ -256,16 +257,16 @@ async function safeRun(event=runBody(),changes={}) {
     ...env,LEGACY_EVENTS_ENABLED:'false',
   });
 }
-test('disabled deployed mode accepts only valid 6-item full runs with derived answer score',async()=>{
+test('disabled deployed mode accepts ten chosen items from a sixteen-item pool',async()=>{
   let r=await safeRun(runBody(),{origin:'https://evil.example'});
   assert.equal(r.status,403);
   const beforeRows=new Map(env.QUIZ_DB.rows);
   const beforePages=new Map(env.QUIZ_DB.pageRows);
   r=await safeRun(runBody(),{origin:ORIGIN});assert.equal(r.status,202);
   const version=catalog.pageVersions[path];
-  const key=JSON.stringify([new Date().toISOString().slice(0,10),path,version,6,6]);
+  const key=JSON.stringify([new Date().toISOString().slice(0,10),path,version,10,10]);
   assert.equal(env.QUIZ_DB.pageRows.get(key),(beforePages.get(key)||0)+1);
-  const ids=Object.keys(catalog.questions[path]);
+  const ids=Object.keys(catalog.questions[path]).slice(0,QUESTIONS_PER_RUN);
   for(const id of ids){
     const spec=catalog.questions[path][id];const date=new Date().toISOString().slice(0,10);
     const firstKey=JSON.stringify([date,path,id,'first',spec.correctIndex,0,-1]);
@@ -289,7 +290,7 @@ test('atomic-batch rejects malformed/inconsistent first choices, forged page sco
     {...good,version:'p-0000000000000000'},
     {...good,path:'/privacy/'},
     {...good,answers:good.answers.slice(1)},
-    {...good,answers:[...good.answers.slice(1),good.answers[0]]},
+    {...good,answers:[...good.answers.slice(1),good.answers[1]]},
     {...good,answers:good.answers.map(x=>({...x,uid:12}))},
     {...good,answers:good.answers.map(x=>({...x,choice:99}))},
     {...good,answers:good.answers.map(x=>({...x,attempts:0}))},
@@ -412,4 +413,29 @@ test('scheduled cleanup removes all daily IP pseudonyms but retains short-term n
   assert.equal(db.networkRows.size,1);
   assert.equal(db.networkDays.size,2);
   assert.equal([...db.networkRows.keys()][0],JSON.stringify([today,path,version,'b'.repeat(32)]));
+});
+
+
+test('different ten-question forms and order reuse stable sixteen-question bank version',async()=>{
+  const route='/moon/phases/';
+  const ids=Object.keys(catalog.questions[route]);
+  assert.equal(ids.length,QUESTIONS_PER_POOL);
+  const create=(selected)=>({event:'quiz_run',path:route,version:catalog.pageVersions[route],
+    answers:selected.map(id=>({question:id,choice:catalog.questions[route][id].correctIndex,attempts:1,solved:true}))});
+  const formA=ids.slice(0,QUESTIONS_PER_RUN);
+  const formB=ids.slice(-QUESTIONS_PER_RUN).reverse();
+  assert.equal(new Set(formA.filter(id=>!formB.includes(id))).size,6);
+  const db=new MemoryD1();const e={...env,QUIZ_DB:db,LEGACY_EVENTS_ENABLED:'false'};
+  for(const form of [formA,formB]){
+    const r=await worker.fetch(req('/v1/quiz/event',{method:'POST',json:create(form)}),e);
+    assert.equal(r.status,202,form.join(','));
+  }
+  const summaryRow=[...db.pageRows.entries()];
+  assert.equal(summaryRow.length,1);
+  assert.deepEqual(JSON.parse(summaryRow[0][0]).slice(-2),[10,10]);
+  assert.equal(summaryRow[0][1],2);
+  assert.equal(db.rows.size,QUESTIONS_PER_POOL*2,'first and outcome counts for distinct items across both rounds');
+  const tampered=create(formA);
+  tampered.answers[0].question=ids[formA[1]];
+  assert.equal((await worker.fetch(req('/v1/quiz/event',{method:'POST',json:tampered}),e)).status,400);
 });

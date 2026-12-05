@@ -55,6 +55,7 @@ jobs:
           python3 services/quiz-insights/test_sql.py
           node --test services/quiz-insights/test-worker.mjs
           node --test services/quiz-insights/test-client.mjs
+          node --test services/quiz-insights/test-selection.mjs
           python3 ci/verify_teacher_share_canonical.py
           python3 ci/verify_ui_controls.py
           python3 ci/verify_mobile_header.py

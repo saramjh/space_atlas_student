@@ -3,6 +3,7 @@
 // not proof of durable learning, improvement, or comparative ability.
 import { quizInsights, pageQuizInsights } from './quiz-insights.js';
 import { QUIZ_SUPPLEMENTS } from './quiz-supplements.js';
+import { selectQuizIndices, QUESTIONS_PER_RUN } from './quiz-selection.js';
 
 function shuffled(items) {
   const shuffled = [...items];
@@ -39,7 +40,11 @@ export function initQuiz(bank, ids = {}) {
   const rawPath=window.location.pathname;
   const matched=Object.keys(QUIZ_SUPPLEMENTS).filter(p=>p!=='/' && rawPath.endsWith(p))
     .sort((a,b)=>b.length-a.length)[0] || '/';
-  bank=[...bank,...(QUIZ_SUPPLEMENTS[matched] || [])];
+  const fullBank=[...bank,...(QUIZ_SUPPLEMENTS[matched] || [])];
+  if (fullBank.length < QUESTIONS_PER_RUN) return;
+  let previousIndices=[];
+  let selectedIndices=selectQuizIndices(fullBank.length);
+  bank=selectedIndices.map(i=>fullBank[i]);
 
   feedbackEl.setAttribute('role', 'status');
   feedbackEl.setAttribute('aria-live', 'polite');
@@ -67,7 +72,7 @@ export function initQuiz(bank, ids = {}) {
   const progressEl=document.createElement('p');
   progressEl.className='quiz-progress';
   questionEl.before(progressEl);
-  const pageTelemetry = pageQuizInsights(bank);
+  let pageTelemetry = pageQuizInsights(fullBank, selectedIndices);
   const showResult = () => {
     const correctFirst = records.filter(r => r.firstCorrect).length;
     const solved = records.filter(r => r.solved).length;
@@ -85,13 +90,13 @@ export function initQuiz(bank, ids = {}) {
     if (previousFirstCorrect !== null) {
       change = document.createElement('p');
       const delta = correctFirst - previousFirstCorrect;
-      change.textContent = `${delta === 0 ? 'Same first-choice result as your previous try' : delta > 0 ? `${delta} more first-choice answers correct than your previous try` : `${-delta} fewer first-choice answers correct than your previous try`}. Repeating the same questions is practice, not evidence of lasting learning.`;
+      change.textContent = `${delta === 0 ? 'Same first-choice count as the last round' : delta > 0 ? `${delta} more first-choice answers correct than the last round` : `${-delta} fewer first-choice answers correct than the last round`}. Each round draws different questions, so these counts are not directly comparable as learning gains.`;
 
     }
     previousFirstCorrect = correctFirst;
     const caution = document.createElement('p');
     caution.className = 'quiz-insights-note';
-    caution.textContent = 'This is your first-answer accuracy for this short quiz, not a verified measure of learning or ability. Only this page remembers the result while it remains open.';
+    caution.textContent = `This round drew ${bank.length} questions from a ${fullBank.length}-question pool. Retakes prioritize questions not shown in your previous round. Scores are descriptive practice feedback, not proof of improved learning. Nothing is saved to a learner profile.`;
     const detail = document.createElement('details');
     const summary = document.createElement('summary');
     summary.textContent = 'Review each question and your first answer';
@@ -100,7 +105,7 @@ export function initQuiz(bank, ids = {}) {
     detail.append(summary,list);
     const comparison = document.createElement('p');
     comparison.className = 'quiz-score-comparison';
-    comparison.textContent = 'Community comparison is not available yet. It requires an approved statistics service and at least 10 completed quiz runs.';
+    comparison.textContent = 'Community comparison is not available yet. It requires an approved statistics service and at least 10 completed quiz runs plus network-day diversity.';
     scoreEl.append(heading,primary,secondary);
     if (change) scoreEl.append(change);
     scoreEl.append(caution,detail,comparison);
@@ -114,8 +119,8 @@ export function initQuiz(bank, ids = {}) {
 
   function render() {
     const item = bank[index];
-    const telemetry = quizInsights(item, index, statsEl);
-    progressEl.textContent = `Question ${index + 1} of ${bank.length}`;
+    const telemetry = quizInsights(item, selectedIndices[index], statsEl);
+    progressEl.textContent = `Question ${index + 1} of ${bank.length} · ${fullBank.length}-question pool`;
     let attempts = 0;
     let firstChoice = -1;
     let finished = false;
@@ -140,7 +145,7 @@ export function initQuiz(bank, ids = {}) {
       telemetry.summary();
       if (index === bank.length - 1) {
         showResult();
-        retryEl.textContent = 'Try this quiz again ↻';
+        retryEl.textContent = 'Try another 10-question mix ↻';
       } else {
         retryEl.textContent = 'Next question →';
       }
@@ -172,6 +177,10 @@ export function initQuiz(bank, ids = {}) {
     retryEl.onclick = () => {
       if (finished) {
         if (index === bank.length - 1) {
+          previousIndices=selectedIndices;
+          selectedIndices=selectQuizIndices(fullBank.length, previousIndices);
+          bank=selectedIndices.map(i=>fullBank[i]);
+          pageTelemetry=pageQuizInsights(fullBank, selectedIndices);
           index = 0; records = []; scoreEl.hidden = true; scoreEl.replaceChildren();
         } else index++;
         render();

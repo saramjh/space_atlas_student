@@ -7,6 +7,7 @@ import {runInNewContext} from 'node:vm';
 import {TextEncoder} from 'node:util';
 import { QUIZ_SUPPLEMENTS } from '../../assets/js/quiz-supplements.js';
 import {quizPageVersion} from '../../assets/js/quiz-insights.js';
+import {QUESTIONS_PER_POOL} from '../../assets/js/quiz-selection.js';
 const root=resolve(import.meta.dirname,'../..');
 const pages=resolve(root,'pages');
 const encoder=new TextEncoder();
@@ -50,7 +51,7 @@ for(const meta of all){
  const supplement=QUIZ_SUPPLEMENTS[meta.path];
  if(!Array.isArray(original)||!Array.isArray(supplement))throw Error(`${sourcePath}: missing bank or supplement`);
  const bank=[...original,...supplement];
- if(bank.length!==6)throw Error(`${sourcePath}: expected six reviewed items, found ${bank.length}`);
+ if(bank.length!==QUESTIONS_PER_POOL)throw Error(`${sourcePath}: expected ${QUESTIONS_PER_POOL} reviewed items, found ${bank.length}`);
  const items={};
  bank.forEach((item,i)=>{
    if(typeof item.q!=='string'||!Array.isArray(item.options)||item.options.length<2||item.options.length>4||

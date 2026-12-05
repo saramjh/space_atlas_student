@@ -3,12 +3,13 @@
 import allowedPaths from './allowed-paths.json' with { type: 'json' };
 import questionCatalog from './question-catalog.json' with { type: 'json' };
 import {networkToken, MIN_NETWORK_DAYS_FOR_PREVIEW} from './network-guard.mjs';
+import {QUESTIONS_PER_RUN, QUESTIONS_PER_POOL} from '../../assets/js/quiz-selection.js';
 const ALLOWED = new Set(allowedPaths);
 if (questionCatalog.schemaVersion !== 2 || !questionCatalog.pageVersions) throw new Error('Missing audited question catalog and bank versions');
 const ORIGIN = 'https://spaceatlasedu.org';
 const allowedQuestion = /^\d{1,2}-[0-9a-f]{16}$/;
 const DAY = 24 * 60 * 60 * 1000;
-const MAX_EVENT_BYTES = 1400;
+const MAX_EVENT_BYTES = 1800;
 const MIN_PUBLIC_FIRST = 100;
 const MIN_PAGE_RUN_EVENTS = 10; // provisional mean only; not unique visitors
 const MAX_AGE_DAYS = 90;
@@ -40,11 +41,13 @@ function validBody(body) {
         body.version !== questionCatalog.pageVersions[body.path] ||
         !Array.isArray(body.answers)) return false;
     const questions = Object.keys(questionCatalog.questions[body.path]);
-    if (body.answers.length !== questions.length || questions.length !== 6) return false;
-    return body.answers.every((answer, i) => {
+    if (questions.length !== QUESTIONS_PER_POOL ||
+        body.answers.length !== QUESTIONS_PER_RUN ||
+        new Set(body.answers.map(a=>a?.question)).size !== QUESTIONS_PER_RUN) return false;
+    return body.answers.every(answer => {
       if (!answer || typeof answer !== 'object' || Array.isArray(answer) ||
           Object.keys(answer).sort().join(',') !== 'attempts,choice,question,solved' ||
-          answer.question !== questions[i]) return false;
+          !validQuestion(body.path, answer.question)) return false;
       const spec = itemSpec(body.path, answer.question);
       if (!Number.isInteger(answer.choice) || answer.choice < 0 || answer.choice >= spec.optionCount ||
           !Number.isInteger(answer.attempts) || answer.attempts < 1 || answer.attempts > spec.optionCount ||
@@ -63,7 +66,7 @@ function validBody(body) {
       && typeof body.version === 'string' && body.version === questionCatalog.pageVersions[body.path]
       && Number.isSafeInteger(body.firstCorrect) && body.firstCorrect >= 0
       && Number.isSafeInteger(body.questionCount)
-      && body.questionCount === Object.keys(questionCatalog.questions[body.path]).length
+      && body.questionCount === QUESTIONS_PER_RUN
       && body.firstCorrect <= body.questionCount;
   }
   if (!validQuestion(body.path,body.question)) return false;
@@ -127,12 +130,12 @@ export default {
       try {
         if (event.event === 'quiz_run') {
           if (!env.QUIZ_DB.batch) throw new Error('D1 atomic batch unavailable');
-          // A full 6-question run is a single D1 atomic batch, so first-choice
-          // cells, outcome cells and page-level aggregates cannot diverge due
-          // to a partially failed HTTP request / insert sequence.
+          // One ten-question run is a single D1 atomic batch: a network quota
+          // check + ten first-choice counters + ten outcome counters + one
+          // page-level count. Partial storage failure must roll everything back.
           // First write in the atomic transaction: a shared network can
           // contribute up to eight completed runs per page/bank per UTC day.
-          // A ninth update violates the CHECK and rolls back all 13 counters.
+          // A ninth update violates the CHECK and rolls back all 21 counters.
           // One or more classmates on the same public IP can still contribute.
           const statements=[env.QUIZ_DB.prepare(`INSERT INTO quiz_network_daily
             (day_utc,page_path,bank_version,network_token,run_count)
@@ -214,7 +217,7 @@ export default {
         if (!Number.isSafeInteger(diversity?.networkDays) ||
             diversity.networkDays < MIN_NETWORK_DAYS_FOR_PREVIEW)
           return reply({available:false,minimum:MIN_PAGE_RUN_EVENTS},200,origin);
-        const questions=Object.keys(questionCatalog.questions[path]).length;
+        const questions=QUESTIONS_PER_RUN;
         const totalCorrect=data.total_correct;
         if (!Number.isSafeInteger(totalCorrect) || totalCorrect<0 || totalCorrect > runs*questions)
           return reply({error:'invalid_counts'},503,origin);
