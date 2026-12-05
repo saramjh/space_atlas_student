@@ -1,7 +1,7 @@
 // Anonymous question-level tallies. Disabled unless the static build explicitly
 // supplies an approved endpoint. No cookies, localStorage, IP, session IDs,
 // student profiles, geolocation or automatic tracking on page load.
-const setting = document.querySelector('meta[name="quiz-insights-api"]')?.content?.trim() || '';
+const setting = typeof document !== 'undefined' ? (document.querySelector('meta[name="quiz-insights-api"]')?.content?.trim() || '') : '';
 const endpoint = /^https:\/\/[a-z0-9.-]+(?::443)?(?:\/[^?#]*)?$/i.test(setting)
   ? setting.replace(/\/+$/, '') : '';
 

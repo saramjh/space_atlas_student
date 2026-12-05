@@ -75,6 +75,16 @@
         "optionCount": 4
       }
     },
+    "/learn/not-to-scale/": {
+      "0-8823190e52d01a3c": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-edd453364feaa284": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
     "/learn/read-space-images/": {
       "0-f80b29e5258656e2": {
         "correctIndex": 1,
@@ -139,6 +149,26 @@
         "optionCount": 4
       }
     },
+    "/solar-system/2026-ed138-dwarf-planet-candidate/": {
+      "0-70f5bf5e92418fc6": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-8b88564ef9d3a7c2": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
+    "/solar-system/astronomical-unit/": {
+      "0-37fa1602f5e47afa": {
+        "correctIndex": 0,
+        "optionCount": 4
+      },
+      "1-d268f4b5c2f00d2a": {
+        "correctIndex": 2,
+        "optionCount": 4
+      }
+    },
     "/solar-system/distance-scale/": {
       "0-716070e18dc145fc": {
         "correctIndex": 1,
@@ -167,6 +197,16 @@
       "1-e64945c7593db2d4": {
         "correctIndex": 1,
         "optionCount": 2
+      }
+    },
+    "/solar-system/gravity-lab/": {
+      "0-0dd6970398c9b84e": {
+        "correctIndex": 1,
+        "optionCount": 4
+      },
+      "1-cf385e550fa5bc94": {
+        "correctIndex": 0,
+        "optionCount": 4
       }
     },
     "/solar-system/orbital-periods/": {

@@ -1,3 +1,4 @@
+import { initQuiz } from './quiz-widget.js';
 import {createAUExpedition} from './au-expedition.js';
 import { PLANETS } from './planet-data.js';
 
@@ -49,3 +50,30 @@ customInput.addEventListener('input', updateScale);
 updateScale();
 
 createAUExpedition({canvas:document.querySelector('#auExpeditionCanvas'),slider:document.querySelector('#auExpeditionProgress'),play:document.querySelector('#auExpeditionPlay'),reset:document.querySelector('#auExpeditionReset'),select:document.querySelector('#auExpeditionStop'),label:document.querySelector('#auExpeditionPosition'),amount:document.querySelector('#auExpeditionDistance'),note:document.querySelector('#auExpeditionNote'),scaleInput:customInput,getScaleCm:()=>acceptedCm});
+
+
+// Reuse the shared quiz and optional counters; analytics is off by default.
+initQuiz([
+  {
+    q: "What is an astronomical unit (au)?",
+    options: [
+      { label: "Exactly 149,597,870,700 metres, a defined unit of length", correct: true },
+      { label: "The distance Earth travels during one day" },
+      { label: "An average distance that changes whenever Earth moves" },
+      { label: "The distance from Earth to the Moon" }
+    ],
+    right: "The IAU defines one au as exactly 149,597,870,700 metres. Earth's actual distance from the Sun changes slightly through its orbit.",
+    wrong: "An au is now a fixed length, not a variable measurement of Earth's current position. It is roughly the typical Earth–Sun distance.",
+  },
+  {
+    q: "In a scale model where 1 au is represented by 1 metre, roughly how far from the model Sun would Neptune be?",
+    options: [
+      { label: "About 30 centimetres" },
+      { label: "About 3 metres" },
+      { label: "About 30 metres", correct: true },
+      { label: "About 300 metres" }
+    ],
+    right: "Neptune's average orbital distance is about 30 au, so the model places it roughly 30 metres from the Sun.",
+    wrong: "Multiply the chosen scale of 1 metre per au by Neptune's average distance of about 30 au.",
+  }
+]);

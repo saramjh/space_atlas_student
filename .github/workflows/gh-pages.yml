@@ -50,6 +50,7 @@ jobs:
           python3 ci/verify_classroom_preview.py
           node services/quiz-insights/generate-catalog.mjs --check
           python3 ci/verify_quiz_insights.py
+          python3 ci/verify_learning_quiz_coverage.py
           python3 services/quiz-insights/test_sql.py
           node --test services/quiz-insights/test-worker.mjs
           node --test services/quiz-insights/test-client.mjs

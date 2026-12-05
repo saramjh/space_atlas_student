@@ -1,3 +1,4 @@
+import { initQuiz } from './quiz-widget.js';
 import {PERSON_MASS_KG,EYE_HEIGHT_M,TAKEOFF_MPS,WORLDS,worldById,predictJump,weightNewtons,grounded,startJump,advanceJump} from './gravity-lab-physics.js';
 import {COURSE,MAX_LEVEL,buildCourse,spawnFlight,launchFlight,advanceFlight,findLanding,landFlight} from './gravity-flight-physics.js';
 const $=id=>document.getElementById(id);
@@ -594,3 +595,30 @@ async function buildChamber(){
   textures.forEach(t=>t.dispose());renderer.dispose();
  }};
 }
+
+
+// Reuse the shared quiz and optional counters; analytics is off by default.
+initQuiz([
+  {
+    q: "In the controlled lab, the launch speed is the same everywhere. Where does the jump rise higher?",
+    options: [
+      { label: "On Earth, because the person has more mass" },
+      { label: "On the Moon, because its downward gravity is weaker", correct: true },
+      { label: "On Jupiter, because it is a larger planet" },
+      { label: "The jump reaches the same height in every environment" }
+    ],
+    right: "With fixed takeoff speed and no air drag, maximum height is v₀² / (2g). Weaker lunar gravity means a higher jump in the controlled numerical model.",
+    wrong: "Compare the gravity values, not the appearance of the background. Lower downward acceleration produces a greater rise for the same starting speed.",
+  },
+  {
+    q: "Why does the Gravity Lab use an artificial platform in its Jupiter setting?",
+    options: [
+      { label: "Jupiter has no solid surface you could stand on", correct: true },
+      { label: "Jupiter has exactly the same gravity as Earth" },
+      { label: "Jupiter is closer to the Moon than Earth" },
+      { label: "Jupiter has no atmosphere" }
+    ],
+    right: "Jupiter is a gas giant with no walkable solid surface. The artificial lab platform is a teaching convention, not a real-world landing site.",
+    wrong: "The Jupiter environment compares a reference gravity value; the platform and safe conditions are fictional.",
+  }
+]);

@@ -1,3 +1,4 @@
+import { initQuiz } from './quiz-widget.js';
 // Brightness-to-diameter inference from Holman et al. 2026 (arXiv:2610.38693).
 // This interaction holds the measured absolute magnitude fixed. It DOES NOT
 // measure ED138's albedo, size, shape, orbit or surface appearance.
@@ -62,3 +63,30 @@ function initialize() {
  render();
 }
 if (typeof document !== 'undefined') initialize();
+
+
+// Reuse the shared quiz and optional counters; analytics is off by default.
+initQuiz([
+  {
+    q: "What does the word “candidate” mean for the object 2026 ED138?",
+    options: [
+      { label: "It is already the IAU's officially confirmed sixth dwarf planet" },
+      { label: "It is a possible dwarf planet requiring more evidence about its physical properties", correct: true },
+      { label: "It has been confirmed to be a planet like Neptune" },
+      { label: "It was found orbiting Earth" }
+    ],
+    right: "As described in the current evidence, 2026 ED138 is a dwarf-planet candidate, not a newly confirmed sixth dwarf planet.",
+    wrong: "A candidate has evidence suggesting the classification may fit, but it does not mean the designation has been officially confirmed.",
+  },
+  {
+    q: "If ED138 reflects less sunlight than assumed but has the same observed brightness, what happens to its inferred diameter?",
+    options: [
+      { label: "It must be smaller" },
+      { label: "Its diameter would be unchanged" },
+      { label: "Its estimated diameter must be larger", correct: true },
+      { label: "Its distance from the Sun becomes exactly one au" }
+    ],
+    right: "For the same observed brightness and other fixed inputs, a darker surface requires a larger estimated reflective area. This is an inference, not a direct size measurement.",
+    wrong: "Reflectivity (albedo) and estimated diameter are linked in the model: a darker surface must generally be larger to produce the same brightness.",
+  }
+]);

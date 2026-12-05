@@ -5,6 +5,8 @@ import { quizInsights } from './quiz-insights.js';
 
 /** @param {Array<{q:string,options:Array<{label:string,correct?:boolean}>,right:string,wrong:string}>} bank */
 export function initQuiz(bank, ids = {}) {
+  // Module-level scientific tests import some lesson scripts without a browser DOM.
+  if (typeof document === 'undefined') return;
   const questionEl = document.querySelector(ids.question || '#quizQuestion');
   const optionsEl = document.querySelector(ids.options || '#quizOptions');
   const feedbackEl = document.querySelector(ids.feedback || '#quizFeedback');
