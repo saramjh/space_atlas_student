@@ -87,6 +87,7 @@ class HtmlAudit(HTMLParser):
         self.links: list[str] = []
         self.external_media = []
         self.table_headers = 0
+        self.table_names: dict[str, str] = {}
         self.bad_scopes = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -98,6 +99,10 @@ class HtmlAudit(HTMLParser):
             self.sheets += 1
         if tag == "a":
             self.links.append(attr.get("href") or "")
+        if tag == "table":
+            for kind in ("student-table", "key-table"):
+                if kind in (attr.get("class") or "").split():
+                    self.table_names[kind] = attr.get("aria-label") or ""
         if tag in {"script", "iframe", "form", "img", "video", "audio", "object", "embed"}:
             self.external_media.append(tag)
         if tag == "th":
@@ -159,6 +164,12 @@ def verify(lesson: Path, card: Path) -> list[str]:
         errors.append("Expected exactly one main landmark")
     if audit.tags.get("table") != 2 or audit.table_headers != 7 or audit.bad_scopes:
         errors.append("Accessible table structure: expected two tables and seven col-scope headers")
+    expected_table_names = {
+        "student-table": "Student prediction and comparison worksheet",
+        "key-table": "Eight-step universe scale teacher reference values",
+    }
+    if audit.table_names != expected_table_names:
+        errors.append("Both accessible table names must match their worksheet purpose")
     if audit.tags.get("li") != 8 or audit.tags.get("ol") != 1:
         errors.append("Expected accessible ordered eight-step scale list")
     if audit.external_media:
@@ -204,6 +215,8 @@ def self_test(lesson: Path, card: Path) -> list[str]:
         ("missing print break", base_card.replace("page-break-after:always", "page-break-after:auto", 1).replace("page-break-after:auto", "page-break-after:normal")),
         ("missing review status", base_card.replace("REVIEW DRAFT", "FINAL", 1)),
         ("mobile two-column layout regression", base_card.replace("grid-template-columns:repeat(2,minmax(0,1fr))", "grid-template-columns:repeat(4,minmax(0,1fr))", 1)),
+        ("student table loses accessible name", base_card.replace(' aria-label="Student prediction and comparison worksheet"', "", 1)),
+        ("teacher reference table loses accessible name", base_card.replace(' aria-label="Eight-step universe scale teacher reference values"', "", 1)),
     ]
     errors: list[str] = []
     if verify(lesson, card):
