@@ -44,13 +44,22 @@
   .note{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:12px}
   .note p{margin:5px 0}
   a{color:#0a4a62;text-decoration:underline;overflow-wrap:anywhere}
-  @page{size:auto;margin:10mm}
+  @page{size:auto;margin:8mm}
   @media print{
     html,body{background:#fff;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sheet{margin:0;padding:6mm 8mm;width:auto;min-height:0;box-shadow:none;break-after:page;page-break-after:always}
+    .sheet{margin:0;padding:3mm 6mm;width:auto;min-height:0;box-shadow:none;break-after:page;page-break-after:always}
     .sheet:last-child{break-after:auto;page-break-after:auto}
+    h2{margin:10px 0 4px}
+    .sectionline{margin:9px 0 10px}
+    .metadata{margin:8px 0}
+    .instructions{padding:7px 10px;margin:6px 0 8px}
+    .step-list{margin:7px 0 8px}
+    .step-list li{min-height:45px;padding:5px 6px}
+    .student-table td{height:70px}
+    .write.double{min-height:40px}
+    .prompt{padding:5px 0 4px}
     .instructions,.step-list li,.note{break-inside:avoid}
-    .foot{margin-top:9px}
+    .foot{margin-top:6px;padding-top:6px}
   }
 </style>
 </head>
