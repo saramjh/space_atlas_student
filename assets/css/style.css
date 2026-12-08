@@ -864,7 +864,7 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 /* Evidence-led galaxy learning: measured radial ruler and geometric projection. */
 /* Relative spiral-arm neighborhood; not a quantitative map. */
 .mw-neighborhood{max-width:480px;margin:var(--ui-space-6) auto 0;text-align:center}
-.mw-neighborhood svg{display:block;width:100%;height:auto}
+.mw-neighborhood svg,.mw-neighborhood>img{display:block;width:100%;height:auto}
 .mw-neighborhood-arms{stroke:var(--rule)}
 .mw-neighborhood-arms .mw-local-spur{stroke:var(--blue)}
 .mw-neighborhood-labels{fill:var(--ink);font-family:var(--font-reading)}
