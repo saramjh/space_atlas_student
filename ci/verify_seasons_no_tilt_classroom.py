@@ -43,4 +43,25 @@ release=next(x for x in releases if x['id']=='2026-10-28-seasons-zero-tilt-teach
 assert 'eb247f9' in release['commits']
 assert any(x['path']=='/earth/seasons/' for x in release['links'])
 assert 'no-tilt' in (root/'public/updates/index.html').read_text(encoding='utf-8').lower()
+
+# Match the orbit slider's month labels to its existing solstice/equinox presets.
+import re
+
+def orbit_months(markup):
+    control = re.search(r'<div class="season-months">(.*?)</div>', markup, re.S)
+    assert control is not None, "missing season month legend"
+    return re.findall(r'<span>([^<]*)</span>', control.group(1))
+
+expected_months = ['Dec', 'Mar', 'Jun', 'Sep', 'Dec']
+for markup in (page, built):
+    assert orbit_months(markup) == expected_months, "season month labels must match the orbit"
+    presets = re.findall(r'data-season-angle="(\d+)">([^<]+)</button>', markup)
+    assert presets == [
+        ('90', 'March equinox'),
+        ('180', 'June solstice'),
+        ('270', 'September equinox'),
+        ('0', 'December solstice'),
+    ], "solstice/equinox presets changed"
+    assert '<input type="range" id="seasonAngle" min="0" max="360" value="180" step="1"' in markup
+
 print('SEASONS_NO_TILT_CLASSROOM_GATE_PASS')
