@@ -169,6 +169,10 @@ def verify(lesson: Path, card: Path) -> list[str]:
             errors.append(f"Unexpected external link target: {link!r}")
     if not re.search(r"@media\s+print\s*\{[\s\S]*?\.sheet\s*\{[^}]*page-break-after\s*:\s*always", text):
         errors.append("Print stylesheet/explicit section page break is missing")
+    mobile_media = "@media screen and (max-width:640px)"
+    mobile_grid = ".step-list{grid-template-columns:repeat(2,minmax(0,1fr))}"
+    if mobile_media not in text or mobile_grid not in text.split(mobile_media, 1)[1].split("@page", 1)[0]:
+        errors.append("Narrow-screen two-column layout rule is missing")
     if "REVIEW DRAFT" not in text or "not classroom-tested" not in text:
         errors.append("Review-only and unpiloted activity context missing")
     if "93 billion light-years" not in text or "observable" not in text.lower():
@@ -199,6 +203,7 @@ def self_test(lesson: Path, card: Path) -> list[str]:
         ("missing teacher sheet", base_card.replace('class="sheet" aria-label="Teacher reference sheet"', 'class="other"', 1)),
         ("missing print break", base_card.replace("page-break-after:always", "page-break-after:auto", 1).replace("page-break-after:auto", "page-break-after:normal")),
         ("missing review status", base_card.replace("REVIEW DRAFT", "FINAL", 1)),
+        ("mobile two-column layout regression", base_card.replace("grid-template-columns:repeat(2,minmax(0,1fr))", "grid-template-columns:repeat(4,minmax(0,1fr))", 1)),
     ]
     errors: list[str] = []
     if verify(lesson, card):
