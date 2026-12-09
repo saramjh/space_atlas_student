@@ -6,6 +6,9 @@ const src=p=>readFileSync(p,'utf8');
 const input=src('pages/galaxies/milky-way/content.html');
 const output=src('public/galaxies/milky-way/index.html');
 const js=src('assets/js/milky-way.js'),three=src('assets/js/galaxy-3d.js');
+const css=src('assets/css/style.css');
+assert.match(css,/\.mw-address-tools input\[type=range\]:disabled,.mw-address-tools button:disabled\{cursor:not-allowed\}/);
+assert.match(css,/\.mw-address-tools button:disabled:hover\{background:transparent;color:var\(--ink\)\}/);
 for(const id of ['mw3DActivate','mwSpatialCanvas','mw3DActions','mw3DOverview','mw3DFocusSun','mw3DZoomIn','mw3DZoomOut','mw3DRotateLeft','mw3DRotateRight','mw3DReadout']) {
  assert.match(input,new RegExp(`id="${id}"`));
  assert.match(output,new RegExp(`id="${id}"`));
