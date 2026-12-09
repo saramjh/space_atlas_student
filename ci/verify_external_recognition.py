@@ -85,4 +85,3 @@ if built.exists():
     assert all(url in output for url in URLS)
     assert "sa-recognition__groups" in (ROOT/"public/assets/css/style.css").read_text(encoding="utf-8")
 print("PUBLIC_RECOGNITION_SOURCE_GUARD_PASS links=6 active_embeds=0 private_quotes=0 published=NOT_AUTHORIZED")
-
