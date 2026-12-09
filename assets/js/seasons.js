@@ -5,6 +5,7 @@ import {noonShadowMeters} from './season-shadow-math.js';
 import * as THREE from 'three';
 import { createSceneBase, orbitRing } from './three-base.js';
 import {seasonSunlight} from './season-sunlight.js';
+import {normalizedNoonBeam} from './season-beam.js';
 import { getPlanetTexture } from './textures.js';
 import { initTeacherDistribution } from './teacher-distribution.js';
 import { initQuiz } from './quiz-widget.js';
@@ -106,6 +107,8 @@ function updateAxisTilt(tiltDeg) {
   axisLine.geometry = new THREE.BufferGeometry().setFromPoints(points);
   tiltReal?.classList.toggle('active', tiltDeg === 23.5);
   tiltZero?.classList.toggle('active', tiltDeg === 0);
+  tiltReal?.setAttribute('aria-pressed', String(tiltDeg === 23.5));
+  tiltZero?.setAttribute('aria-pressed', String(tiltDeg === 0));
   if (experimentReadout) {
     experimentReadout.textContent = tiltDeg === 0
       ? '0° tilt: this model has no strong seasonal contrast as Earth moves around the Sun.'
@@ -128,6 +131,18 @@ function applyAngle(deg) {
   readout.textContent = currentTiltDeg === 0 ? 'No strong seasons' : seasonForAngle(deg);
   const model=seasonSunlight(deg,currentTiltDeg);
   currentSunlight=model;renderGroundShadow();
+  // Calculated direct-beam projection per equal area, not observed irradiance.
+  const northBeam = normalizedNoonBeam(model.northNoonElevation);
+  const southBeam = normalizedNoonBeam(model.southNoonElevation);
+  for (const [meterId, outputId, value] of [
+    ['#seasonNorthBeamMeter', '#seasonNorthBeamValue', northBeam],
+    ['#seasonSouthBeamMeter', '#seasonSouthBeamValue', southBeam],
+  ]) {
+    const meter = document.querySelector(meterId);
+    const output = document.querySelector(outputId);
+    if (meter) meter.value = value;
+    if (output) output.textContent = value.toFixed(3) + ' of beam-normal reference';
+  }
   const northBar=document.querySelector('#seasonNorthDay');
   const southBar=document.querySelector('#seasonSouthDay');
   if(northBar&&southBar){

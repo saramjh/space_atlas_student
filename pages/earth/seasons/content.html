@@ -27,9 +27,9 @@
         <button type="button" data-season-angle="270">September equinox</button>
         <button type="button" data-season-angle="0">December solstice</button>
       </div>
-      <div class="query-preset-row" aria-label="Compare Earth's axial tilt">
-        <button type="button" id="tiltReal" class="active">Earth tilt: 23.5°</button>
-        <button type="button" id="tiltZero">Compare: 0° tilt</button>
+      <div class="query-preset-row" role="group" aria-label="Compare Earth's axial tilt">
+        <button type="button" id="tiltReal" class="active" aria-pressed="true">Earth tilt: 23.5°</button>
+        <button type="button" id="tiltZero" aria-pressed="false">Compare: 0° tilt</button>
       </div>
       <div class="tool-readout" id="seasonExperiment" aria-live="polite">23.5° tilt: seasonal contrast changes as Earth orbits the Sun.</div>
       <section class="season-evidence" aria-labelledby="seasonEvidenceTitle">
@@ -47,6 +47,19 @@
             <output id="seasonSouthNoon">Noon Sun 26.5° · daylight 9.2 h</output>
           </div>
         </div>
+        <section class="season-ground-lab" aria-labelledby="seasonBeamTitle">
+          <div class="season-ground-header">
+            <div class="thermal-kicker">Optional / Same-area sunlight</div>
+            <h4 id="seasonBeamTitle">Compare equal horizontal patches at 40° north and south</h4>
+            <p>Compare equal 1 m² horizontal patches at 40° north and south. This idealized factor describes direct sunlight received per horizontal area relative to the same incoming beam on a surface facing the Sun. It changes with the noon Sun angle; it is not a measurement.</p>
+          </div>
+          <div class="season-evidence-grid">
+            <div class="season-evidence-row"><strong>40° N · 1 m²</strong><meter id="seasonNorthBeamMeter" min="0" max="1" value="0.959" aria-label="Northern normalized direct-beam fraction">0.959</meter><output id="seasonNorthBeamValue">0.959 of beam-normal reference</output></div>
+            <div class="season-evidence-row"><strong>40° S · 1 m²</strong><meter id="seasonSouthBeamMeter" min="0" max="1" value="0.446" aria-label="Southern normalized direct-beam fraction">0.446</meter><output id="seasonSouthBeamValue">0.446 of beam-normal reference</output></div>
+          </div>
+          <p class="scale-caption">These values are calculated top-of-atmosphere geometric ratios, not measured irradiance (W/m²), actual ground sunlight, heating, or teacher-collected evidence. The fraction is max(0, sin(Sun elevation)). Clouds, atmospheric absorption, reflection and diffuse light are excluded.</p>
+          <p><strong>Optional adult-led physical check:</strong> Keep a cool lamp fixed, shine a beam onto a square grid at steep and shallow angles, then trace each footprint. Record the grid squares covered in each trial before comparing the areas. A wider footprint spreads the same beam over more surface. This exercise has not been tested in a classroom.</p>
+        </section>
         <section class="season-ground-lab" id="seasonGroundLab" aria-labelledby="seasonGroundTitle">
           <div class="season-ground-header"><div class="thermal-kicker">02 / Stand on the surface</div><h4 id="seasonGroundTitle">What would a one-metre pole show at noon?</h4><p>Keep the same Earth position and tilt above. Stand on level ground at 40° N or 40° S and compare the shadow cast by a vertical 1-metre pole.</p></div>
           <div class="season-ground-controls" role="group" aria-label="Select observer hemisphere"><button type="button" data-season-hemisphere="north" aria-pressed="true">40° North</button><button type="button" data-season-hemisphere="south" aria-pressed="false">40° South</button></div>
