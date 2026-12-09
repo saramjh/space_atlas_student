@@ -182,6 +182,30 @@ def main():
     # These are user-visible category anchors, not fictional indexable category
     # hub pages. Retain correct root -> canonical page BreadcrumbList JSON-LD.
     assert len(main_edges) >= 125, f"contextual links unexpectedly collapsed: {len(main_edges)}"
+    # Seven reference tables intentionally scroll inside their page on narrow screens.
+    # The one-line hint is visible only in mobile CSS; no second card or border.
+    scroll_pages = (
+        "index", "moon/phases", "earth/seasons", "black-holes",
+        "solar-system/pluto-dwarf-planet",
+        "sources/space-resources-for-students", "universe/scale",
+    )
+    table_css = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+    assert ".table-scroll-hint{display:none}" in table_css
+    assert "@media(max-width:620px){.table-scroll-hint{display:block;" in table_css
+    table_pattern = re.compile(
+        r'<div class="table-scroll"[^>]*>\s*'
+        r'<p class="table-scroll-hint">Scroll sideways to see more columns\.</p>\s*'
+        r'<table'
+    )
+    for page in scroll_pages:
+        source = (PAGES / page / "content.html").read_text(encoding="utf-8")
+        built_path = PUBLIC / ("index.html" if page == "index" else page + "/index.html")
+        built = built_path.read_text(encoding="utf-8")
+        for label, text in (("source", source), ("built", built)):
+            assert len(table_pattern.findall(text)) == 1, (
+                f"{page} {label}: reference-table scroll hint must precede one table"
+            )
+
     print(
         f"Navigation/user-flow PASS: {len(documents)} indexable pages, "
         f"{len(topic_pages)} topic pages, {len(main_edges)} distinct contextual edges, "
