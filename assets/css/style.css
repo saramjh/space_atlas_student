@@ -2916,6 +2916,10 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
  .moon-discovery-preview text{display:none}
 }
 
+.educator-resource-entry{margin:.65rem 0 0;color:var(--muted);font-size:var(--type-learning-context);line-height:1.5}
+.educator-resource-entry a{display:inline-block;min-height:var(--ui-touch-size);align-content:center;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.educator-resource-entry a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#educator-resources{scroll-margin-top:100px}
 .educator-kit-callout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--ui-space-4);margin-top:var(--ui-space-6);padding:var(--ui-space-4) var(--ui-space-5);background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--blue);border-radius:var(--ui-radius)}
 .educator-kit-kicker{margin:0 0 var(--ui-space-1);font:600 .75rem/1.4 var(--font-data);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 .educator-kit-callout h3{margin:0 0 var(--ui-space-1);font:600 1.125rem/1.3 var(--font-display);color:var(--ink)}
