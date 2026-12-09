@@ -16,7 +16,7 @@ BASE = {
     "id":"synthetic-reviewer",
     "quote":"A deliberately synthetic sample <script>alert(1)</script> & test.",
     "attribution":"Synthetic reviewer, Sample publisher",
-    "sourceUrl":"https://example.org/sample?x=1&y=2",
+    "reviewerUrl":"https://example.org/sample?x=1&y=2",
     "materialPath":"/earth/seasons/",
     "consent": {
         "approved":True,
@@ -24,6 +24,7 @@ BASE = {
         "approvedAttribution":"Synthetic reviewer, Sample publisher",
         "allowedPlacement":"https://spaceatlasedu.org/#external-feedback",
         "allowedMaterialPath":"/earth/seasons/",
+        "approvedReviewerUrl":"https://example.org/sample?x=1&y=2",
         "privateEvidenceSha256":"a"*64,
     },
 }
@@ -81,8 +82,27 @@ class ConsentGate(unittest.TestCase):
         with self.assertRaises(ValueError):render([row])
     def test_duplicate_refused(self):
         with self.assertRaises(ValueError):render([copy.deepcopy(BASE),copy.deepcopy(BASE)])
-    def test_non_https_source_refused(self):
-        row=copy.deepcopy(BASE);row["sourceUrl"]="javascript:alert(1)"
+    def test_non_https_reviewer_link_refused(self):
+        row=copy.deepcopy(BASE);row["reviewerUrl"]="javascript:alert(1)"
+        row["consent"]["approvedReviewerUrl"]="javascript:alert(1)"
+        with self.assertRaises(ValueError):render([row])
+    def test_private_reply_without_public_url_is_publishable_only_with_consent(self):
+        row=copy.deepcopy(BASE)
+        row["reviewerUrl"]=None
+        row["consent"]["approvedReviewerUrl"]=None
+        html=render([row])
+        self.assertIn('id="external-feedback"',html)
+        self.assertNotIn("Reviewer website",html)
+        self.assertNotIn("Public context",html)
+        self.assertIn("Resource discussed",html)
+    def test_reviewer_link_change_without_permission_refused(self):
+        row=copy.deepcopy(BASE)
+        row["reviewerUrl"]="https://different.example.org/"
+        with self.assertRaises(ValueError):render([row])
+    def test_blank_reviewer_link_refused(self):
+        row=copy.deepcopy(BASE)
+        row["reviewerUrl"]=""
+        row["consent"]["approvedReviewerUrl"]=""
         with self.assertRaises(ValueError):render([row])
     def test_extra_fields_refused(self):
         row=copy.deepcopy(BASE);row["privateEmail"]="not public"
