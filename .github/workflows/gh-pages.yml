@@ -40,6 +40,7 @@ jobs:
 
       - name: Verify generated site
         run: |
+          python3 ci/test_public_feedback_consent.py
           python3 ci/verify_build.py
           python3 ci/verify_seo_metadata.py
           python3 ci/verify_updates.py
