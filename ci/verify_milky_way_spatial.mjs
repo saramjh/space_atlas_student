@@ -36,4 +36,14 @@ assert.match(output,/rel="canonical"/);
 assert.match(output,/type="application\/ld\+json"/);
 assert.match(output,/id="mwExplorerMark"/);
 assert.match(output,/id="mwDistanceSlider"/);
+// Without JavaScript, the static annotated diagrams remain usable; inert controls stay disabled.
+for (const documentHtml of [input, output]) {
+ assert.match(documentHtml,/<input\s+id="mwDistanceSlider"[^>]*\sdisabled\s*\/>/);
+ assert.match(documentHtml,/<button\s+id="mwShowSun"[^>]*\sdisabled>/);
+ assert.match(documentHtml,/<noscript><p class="viz-noscript-note">[^<]*require JavaScript\.[^<]*<\/p><\/noscript>/);
+ assert.match(documentHtml,/<svg[^>]*class="mw-address-map"[^>]*role="img"/);
+ assert.match(documentHtml, /Sun is marked at approximately 26,000 light-years/);
+}
+assert.match(js, /mwSlider\.disabled = false/);
+assert.match(js, /mwShowSunButton\.disabled = false/);
 console.log('MILKY_WAY_3D_SUN_RADIAL_LOCATION_AND_FALLBACK_PASS');
