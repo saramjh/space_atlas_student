@@ -19,6 +19,8 @@ assert.match(page,/id="moonCerCheck"/);
 assert.match(page,/id="moonCerFeedback"[^>]*aria-live="polite"/);
 assert.match(page,/id="moonCerFallback"/,'no-JS answer works through native details');
 assert.match(page,/href="\{\{BASE\}\}\/assets\/handouts\/moon-phases-cer\.html"/);
+assert.equal((page.match(/Open the Moon Phases adult guide \+ learner worksheet/g)||[]).length,2, 'both source download links match updated printable');
+assert.equal((built.match(/Open the Moon Phases adult guide \+ learner worksheet/g)||[]).length,2, 'both built-page download links match updated printable');
 assert.match(page,/30–35 minutes/);
 assert.match(page,/Grades 3–5/);
 assert.match(page,/Claim[\s\S]*Evidence[\s\S]*Reasoning/i);
