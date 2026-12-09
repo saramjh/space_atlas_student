@@ -84,10 +84,11 @@
         </svg>
         <div class="mw-address-tools">
           <label for="mwDistanceSlider">Explore a hypothetical position from the center</label>
-          <input id="mwDistanceSlider" type="range" min="0" max="50000" step="1000" value="0" aria-controls="mwAddressReadout"/>
+          <input id="mwDistanceSlider" type="range" min="0" max="50000" step="1000" value="0" aria-controls="mwAddressReadout" disabled/>
           <div class="mw-address-marks"><span>Center · 0</span><span>Nominal disk edge · 50,000 ly</span></div>
           <div class="mw-address-readout" id="mwAddressReadout" role="status">Hypothetical distance: 0 light-years · 0% of a nominal galactic disk radius.</div>
-          <button id="mwShowSun" type="button">Move marker to the Sun's distance (≈ 26,000 ly)</button>
+          <button id="mwShowSun" type="button" disabled>Move marker to the Sun's distance (≈ 26,000 ly)</button>
+          <noscript><p class="viz-noscript-note">The local-neighborhood and radial diagrams remain available. Zoom steps, the distance slider, and 3D controls require JavaScript. The Sun is marked at approximately 26,000 light-years from the galactic center.</p></noscript>
           <p class="mw-address-caveat">This is a <strong>radial ruler</strong>, not an observed photograph of the Milky Way. The circle is a nominal 100,000-light-year disk and the directions, arm positions and hard outer boundary are not measured here. The 26,000-light-year Sun distance is approximate.</p>
         </div>
       </div>
