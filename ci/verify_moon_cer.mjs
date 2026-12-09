@@ -38,6 +38,10 @@ assert.match(handout,/<meta name="robots" content="noindex"/);
 assert.match(handout,/<style>/);
 assert.match(handout,/@media print/);
 assert.match(handout,/@page/);
+assert.match(handout,/@page\s*\{\s*size:\s*auto\s*;\s*margin:\s*0\s*\}/,
+ 'Printable must follow selected A4 or US Letter paper size');
+assert.doesNotMatch(handout,/@page\s*\{\s*size:\s*letter\b/i,
+ 'Do not override UK A4 with a fixed US Letter @page size');
 assert.match(handout,/Teacher guide/);
 assert.match(handout,/Student worksheet/);
 assert.match(handout,/Claim[\s\S]*Evidence[\s\S]*Reasoning/i);
