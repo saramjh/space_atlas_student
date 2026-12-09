@@ -8,6 +8,19 @@ built=(root/'public/earth/seasons/index.html').read_text(encoding='utf-8')
 handout=root/'assets/handouts/earth-seasons-no-tilt.html'
 assert handout.is_file(), 'separate static, self-contained lesson handout required'
 printable=handout.read_text(encoding='utf-8')
+# A curator may link directly to the offline handout rather than the interactive lesson.
+# Keep the teacher's return route visible on screen and absent from print.
+assert (root/'public/assets/handouts/earth-seasons-no-tilt.html').read_text(encoding='utf-8') == printable
+assert '<div class="no-print">' in printable and 'href="/earth/seasons/"' in printable
+assert 'Open the interactive seasons model</a>' in printable
+assert '.no-print{display:none}' in printable
+# Both existing NASA source URLs remain visible in printed text but clickable online.
+for url in (
+ 'https://science.nasa.gov/earth/facts/',
+ 'https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/',
+):
+ assert printable.count(f'<a href="{url}">{url}</a>') == 1, url
+assert printable.count('<a href=') == 3
 assert 'id="noTiltTeacherTest"' in page
 assert '<details' in page[page.index('id="noTiltTeacherTest"')-150:page.index('id="noTiltTeacherTest"')+100]
 assert '<summary>' in page[page.index('id="noTiltTeacherTest"'):page.index('id="noTiltTeacherTest"')+310]
