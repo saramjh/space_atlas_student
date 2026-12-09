@@ -102,7 +102,7 @@ def render_public_feedback():
     seen = set()
     rendered = []
     for item in entries:
-        required = {"id", "quote", "attribution", "sourceUrl", "materialPath", "consent"}
+        required = {"id", "quote", "attribution", "reviewerUrl", "materialPath", "consent"}
         if not isinstance(item, dict) or set(item) != required:
             raise ValueError("Feedback item has missing or unexpected fields")
         ident = item["id"]
@@ -114,14 +114,18 @@ def render_public_feedback():
                 raise ValueError(f"Invalid public feedback {field}")
         if item["materialPath"] not in allowed_paths:
             raise ValueError("Feedback must identify a current free learning page")
-        source = urlsplit(item["sourceUrl"])
-        if (source.scheme != "https" or not source.hostname or source.username or source.password
-                or source.port not in (None, 443)):
-            raise ValueError("Feedback requires a verified HTTPS public context link")
+        reviewer_url = item["reviewerUrl"]
+        if reviewer_url is not None:
+            if not isinstance(reviewer_url, str) or not reviewer_url.strip():
+                raise ValueError("Feedback reviewer URL must be an HTTPS link or null")
+            link = urlsplit(reviewer_url)
+            if (link.scheme != "https" or not link.hostname or link.username or link.password
+                    or link.port not in (None, 443)):
+                raise ValueError("Feedback reviewer URL must be a safe HTTPS link")
         consent = item["consent"]
         expected_consent = {
             "approved", "quoteSha256", "approvedAttribution", "allowedPlacement",
-            "allowedMaterialPath", "privateEvidenceSha256"
+            "allowedMaterialPath", "approvedReviewerUrl", "privateEvidenceSha256"
         }
         if not isinstance(consent, dict) or set(consent) != expected_consent:
             raise ValueError("Explicit consent fields required")
@@ -132,18 +136,23 @@ def render_public_feedback():
                 or consent["approvedAttribution"] != item["attribution"]
                 or consent["allowedPlacement"] != "https://spaceatlasedu.org/#external-feedback"
                 or consent["allowedMaterialPath"] != item["materialPath"]
+                or consent["approvedReviewerUrl"] != reviewer_url
                 or not isinstance(consent["privateEvidenceSha256"], str)
                 or not re.fullmatch(r"[0-9a-f]{64}", consent["privateEvidenceSha256"])):
             raise ValueError("Quote, attribution, placement, and evidence consent do not match")
         quote = escape_html(item["quote"])
         by = escape_html(item["attribution"])
-        source_url = escape_html(item["sourceUrl"], quote=True)
+        reviewer_link = (
+            '<a href="' + escape_html(reviewer_url, quote=True)
+            + '" target="_blank" rel="noopener noreferrer">Reviewer website</a>'
+            if reviewer_url is not None else ""
+        )
         material_url = escape_html(SITE_BASE + item["materialPath"], quote=True)
         rendered.append(
             '<figure class="external-feedback-item">'
             f'<blockquote><p>{quote}</p></blockquote>'
             f'<figcaption><span>{by}</span>'
-            f'<a href="{source_url}" target="_blank" rel="noopener noreferrer">Public context</a>'
+            f'{reviewer_link}'
             f'<a href="{material_url}">Resource discussed</a></figcaption>'
             '</figure>'
         )
