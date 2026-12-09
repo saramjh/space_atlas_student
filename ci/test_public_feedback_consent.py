@@ -65,6 +65,17 @@ class ConsentGate(unittest.TestCase):
         row=copy.deepcopy(BASE);row["materialPath"]="/teaching-resources/"
         row["consent"]["allowedMaterialPath"]="/teaching-resources/"
         with self.assertRaises(ValueError):render([row])
+    def test_sitewide_free_site_feedback_with_exact_home_approval(self):
+        row=copy.deepcopy(BASE)
+        row["materialPath"]="/"
+        row["consent"]["allowedMaterialPath"]="/"
+        html=render([row])
+        self.assertIn('href="/"',html)
+        self.assertIn('id="external-feedback"',html)
+    def test_homepage_scope_cannot_expand_from_lesson_consent(self):
+        row=copy.deepcopy(BASE)
+        row["materialPath"]="/"
+        with self.assertRaises(ValueError):render([row])
     def test_missing_private_evidence_refused(self):
         row=copy.deepcopy(BASE);row["consent"]["privateEvidenceSha256"]=""
         with self.assertRaises(ValueError):render([row])
