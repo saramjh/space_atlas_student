@@ -9,6 +9,7 @@ Before editing the public manifest, the Space Atlas source owner must verify:
 1. The original reviewer, exact quotation and material reviewed, including any later corrections or withdrawal.
 2. The separate permission response authorizing the exact public quotation and preferred name, role, organisation and contextual link. Keep the original email and any private evidence outside this public repository.
 3. The approved scope is a **free Space Atlas learning resource** and the destination is the public homepage feedback section, not the separate teacher shop.
+   Use materialPath "/" only when the original reply actually evaluates the free public site as a whole. Feedback about a specific printable or lesson must link to that actual learning page. Never broaden limited permission to homepage scope.
 4. The public link is current and relevant. A publisher's listing, editorial acceptance or individual comment is not institutional certification or a review of paid kits.
 5. The quote is encoded as UTF-8 and no unapproved contact details or provider message IDs appear in the public manifest.
 
