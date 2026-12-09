@@ -92,6 +92,7 @@ jobs:
           node ci/verify_eclipse_node_lab.mjs
           node ci/verify_eclipse_default_teaching.mjs
           node ci/verify_season_sunlight.mjs
+          node --test ci/verify_season_beam.mjs
           node ci/verify_seasons_quiz.mjs
           node ci/verify_tidal_face_lab.mjs
           node ci/verify_gravity_vector_lab.mjs
