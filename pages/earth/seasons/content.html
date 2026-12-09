@@ -27,9 +27,9 @@
         <button type="button" data-season-angle="270">September equinox</button>
         <button type="button" data-season-angle="0">December solstice</button>
       </div>
-      <div class="query-preset-row" aria-label="Compare Earth's axial tilt">
-        <button type="button" id="tiltReal" class="active">Earth tilt: 23.5°</button>
-        <button type="button" id="tiltZero">Compare: 0° tilt</button>
+      <div class="query-preset-row" role="group" aria-label="Compare Earth's axial tilt">
+        <button type="button" id="tiltReal" class="active" aria-pressed="true">Earth tilt: 23.5°</button>
+        <button type="button" id="tiltZero" aria-pressed="false">Compare: 0° tilt</button>
       </div>
       <div class="tool-readout" id="seasonExperiment" aria-live="polite">23.5° tilt: seasonal contrast changes as Earth orbits the Sun.</div>
       <section class="season-evidence" aria-labelledby="seasonEvidenceTitle">
