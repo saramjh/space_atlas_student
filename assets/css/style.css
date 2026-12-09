@@ -2952,3 +2952,16 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .quiz-score-summary li span{margin-top:3px;color:#515c62}
 .quiz-progress{font:600 11px/1.5 var(--font-data);letter-spacing:.04em;color:#50615a;margin:0 0 8px}
 .quiz-score-summary:focus{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ORION_SPACE_ATLAS_PUBLIC_RECOGNITION_PRIVACY_SAFE_V2
+   Scoped to the owner-reviewed fragment. No third-party badge image resources. */
+.sa-recognition { scroll-margin-top: 5.5rem; }
+.sa-recognition__header { max-width: 60rem; }
+.sa-recognition__header p { max-width: 55rem; }
+.sa-recognition__groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(1.25rem, 4vw, 3rem); margin-top: 1.5rem; }
+.sa-recognition__group ul { display: grid; gap: 1rem; padding: 0; margin: .75rem 0 0; list-style: none; }
+.sa-recognition__group li { display: grid; gap: .2rem; min-width: 0; }
+.sa-recognition__group a { overflow-wrap: anywhere; text-underline-offset: .15em; }
+.sa-recognition__group a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.sa-recognition__group span { font-size: .9em; opacity: .76; }
+@media (max-width: 680px) { .sa-recognition__groups { grid-template-columns: minmax(0, 1fr); } }
