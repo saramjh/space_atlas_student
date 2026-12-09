@@ -38,12 +38,16 @@ assert.match(handout,/<meta name="robots" content="noindex"/);
 assert.match(handout,/<style>/);
 assert.match(handout,/@media print/);
 assert.match(handout,/@page/);
-assert.match(handout,/Teacher guide/);
-assert.match(handout,/Student worksheet/);
+assert.match(handout,/Adult guide/);
+assert.match(handout,/Learner worksheet/);
+assert.equal((handout.match(/Ages 8–11 \(US grades 3–5\)/g)||[]).length,2);
+assert.match(handout,/adult-led learning; not classroom-tested/);
+assert.match(handout,/An adult controls it and prevents direct glare/);
+assert.match(handout,/Ask learners to record two observations/);
 assert.match(handout,/Claim[\s\S]*Evidence[\s\S]*Reasoning/i);
 assert.match(handout,/lamp[\s\S]*ball[\s\S]*observer/i);
 assert.match(handout,/30–35 minutes/);
-assert.match(handout,/Grades 3–5/);
+assert.match(handout,/Ages 8–11 \(US grades 3–5\)/);
 for(const forbidden of ['adsbygoogle','googletagmanager','analytics','<script','<iframe','https://saramjh.github.io/space_atlas_student','https://spaceatlasedu.org']){
  assert.ok(!handout.includes(forbidden),'handout offline and tracker-free: '+forbidden);
 }
