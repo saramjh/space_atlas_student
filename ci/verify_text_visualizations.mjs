@@ -58,7 +58,11 @@ function store(){
 }
 {
  const get=store();
+ get('#mwDistanceSlider').disabled=true;
+ get('#mwShowSun').disabled=true;
  evaluate('assets/js/milky-way.js',{querySelector:get,createElement:()=>new El()});
+ assert.equal(get('#mwDistanceSlider').disabled,false);
+ assert.equal(get('#mwShowSun').disabled,false);
  assert.equal(get('#mwExplorerMark').getAttribute('cx'),'160');
  get('#mwShowSun').fire('click');
  assert.equal(get('#mwDistanceSlider').value,'26000');
