@@ -1,0 +1,19 @@
+# Public feedback: approval and release checks
+
+The homepage feedback section is omitted while `data/public-feedback.json` has no approved entries. This is intentional: no placeholder testimonials and no private email quotations.
+
+Each new entry requires a review of the original provider correspondence and a **new, affirmative permission response** allowing the exact text, attribution, subject and placement. The consent's SHA-256 value in the public manifest is only a reference to a private approval record; it does not prove permission on its own.
+
+Before editing the public manifest, the Space Atlas source owner must verify:
+
+1. The original reviewer, exact quotation and material reviewed, including any later corrections or withdrawal.
+2. The separate permission response authorizing the exact public quotation and preferred name, role, organisation and contextual link. Keep the original email and any private evidence outside this public repository.
+3. The approved scope is a **free Space Atlas learning resource** and the destination is the public homepage feedback section, not the separate teacher shop.
+4. The public link is current and relevant. A publisher's listing, editorial acceptance or individual comment is not institutional certification or a review of paid kits.
+5. The quote is encoded as UTF-8 and no unapproved contact details or provider message IDs appear in the public manifest.
+
+Then add a reviewed item with these fields: `id`, `quote`, `attribution`, `sourceUrl`, `materialPath`, and a `consent` object with `approved: true`, `quoteSha256`, `approvedAttribution`, `allowedPlacement`, `allowedMaterialPath`, and `privateEvidenceSha256`.
+
+The builder checks the manifest and fails closed for missing consent metadata, mismatched quote hashes, attribution, placement, free-resource path, or non-HTTPS links. **It cannot check Gmail or determine whether a permission response is genuine.** The source owner must perform that external evidence check before publication.
+
+Run `python -X utf8 ci/test_public_feedback_consent.py`, rebuild and run the existing regression gates. Confirm the published section matches the approved scope and that revocations remove quotes. Never place the original email or private receipt in the built site.
