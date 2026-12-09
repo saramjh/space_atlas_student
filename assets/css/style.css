@@ -2952,3 +2952,13 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .quiz-score-summary li span{margin-top:3px;color:#515c62}
 .quiz-progress{font:600 11px/1.5 var(--font-data);letter-spacing:.04em;color:#50615a;margin:0 0 8px}
 .quiz-score-summary:focus{outline:2px solid var(--accent);outline-offset:3px}
+
+
+/* Only approved external feedback renders. No empty review panel. */
+.external-feedback-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.external-feedback-item{margin:0;padding:20px;border:1px solid var(--rule);border-radius:4px;background:var(--paper,#fff)}
+.external-feedback-item blockquote{margin:0}
+.external-feedback-item blockquote p{font:400 17px/1.55 var(--font-body,inherit);margin:0}
+.external-feedback-item figcaption{font:400 12px/1.5 var(--font-data);margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 14px}
+.external-feedback-item figcaption span{font-weight:650;width:100%}
+.external-feedback-item figcaption a{text-decoration:underline;text-underline-offset:3px}
