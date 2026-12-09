@@ -107,6 +107,8 @@ function updateAxisTilt(tiltDeg) {
   axisLine.geometry = new THREE.BufferGeometry().setFromPoints(points);
   tiltReal?.classList.toggle('active', tiltDeg === 23.5);
   tiltZero?.classList.toggle('active', tiltDeg === 0);
+  tiltReal?.setAttribute('aria-pressed', String(tiltDeg === 23.5));
+  tiltZero?.setAttribute('aria-pressed', String(tiltDeg === 0));
   if (experimentReadout) {
     experimentReadout.textContent = tiltDeg === 0
       ? '0° tilt: this model has no strong seasonal contrast as Earth moves around the Sun.'
