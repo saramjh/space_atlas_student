@@ -21,6 +21,12 @@ for url in (
  'https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/',
 ):
  assert printable.count(f'<a href="{url}">{url}</a>') == 1, url
+assert printable.count('Ages 10–14 (US grades 5–8)') == 2
+assert 'Suggested adult-led activity; not classroom-tested.' in printable
+assert 'An adult controls a cool LED lamp' in printable
+assert 'Ask learners to record two observations' in printable
+assert 'Teacher guide · Grades 5–8' not in printable
+assert 'Student worksheet · Grades 5–8' not in printable
 assert printable.count('<a href=') == 3
 assert 'id="noTiltTeacherTest"' in page
 assert '<details' in page[page.index('id="noTiltTeacherTest"')-150:page.index('id="noTiltTeacherTest"')+100]
@@ -39,7 +45,7 @@ assert 'rel="canonical"' in built and 'application/ld+json' in built
 assert 'adsbygoogle' in built
 assert '<meta name="robots" content="noindex"' in printable
 assert '<style>' in printable and '@media print' in printable and '@page' in printable
-for val in ('Teacher guide','Student worksheet','Claim','Evidence','Reasoning','23.5','zero tilt','LED lamp','June','December','not classroom-tested'):
+for val in ('Adult guide','Learner worksheet','Ages 10–14 (US grades 5–8)','Claim','Evidence','Reasoning','23.5','zero tilt','LED lamp','June','December','not classroom-tested'):
  assert val.lower() in printable.lower(),val
 for bad in ('<script','<iframe','google-analytics','googletagmanager','adsbygoogle','src="https:','href="https://saramjh.github.io'):
  assert bad not in printable, bad
