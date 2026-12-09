@@ -53,6 +53,8 @@ jobs:
           python3 ci/verify_quiz_lesson_alignment.py
           python3 ci/verify_completed_google_controls.py
           python3 ci/test_completed_google_controls.py
+          python3 ci/verify_privacy.py
+          python3 ci/test_privacy_disclosure.py
           python3 ci/test_quiz_lesson_alignment.py
           node services/quiz-insights/generate-catalog.mjs --check
           python3 ci/verify_quiz_insights.py

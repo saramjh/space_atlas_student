@@ -683,7 +683,10 @@ def main():
     ad_slot = read(TEMPLATES / "ad-slot.html")
 
     pages = load_pages()
-    topic_count = sum(not meta.get("excludeFromTopicSearch") for meta, _ in pages)
+    topic_count = sum(
+        meta.get("path") != "/" and not meta.get("excludeFromTopicSearch")
+        for meta, _ in pages
+    )
     # GitHub Pages caches CSS for 600 seconds. Fingerprint it so new HTML does
     # not accidentally use stale mobile-header styles after a deployment.
     css_version = hashlib.sha256((ROOT / "assets/css/style.css").read_bytes()).hexdigest()[:12]
