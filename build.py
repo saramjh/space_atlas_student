@@ -92,7 +92,9 @@ def render_public_feedback():
     if not entries:
         return ""
 
-    allowed_paths = {
+    # '/' covers feedback on the free public site as a whole.
+    # Activity-specific feedback still requires a matching lesson path.
+    allowed_paths = {"/"} | {
         json.loads(read(meta)).get("path")
         for meta in PAGES.rglob("meta.json")
         if meta.parent.name not in {"index", "privacy", "updates"}
