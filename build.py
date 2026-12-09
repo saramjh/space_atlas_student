@@ -78,6 +78,83 @@ def load_pages():
     return pages
 
 
+
+def render_public_feedback():
+    """Render only explicitly approved free-resource feedback; never load private mail."""
+    from urllib.parse import urlsplit
+
+    manifest = json.loads(read(ROOT / "data" / "public-feedback.json"))
+    if set(manifest) != {"schemaVersion", "entries"} or manifest["schemaVersion"] != 1:
+        raise ValueError("Invalid public feedback manifest")
+    entries = manifest["entries"]
+    if not isinstance(entries, list):
+        raise ValueError("Invalid public feedback entries")
+    if not entries:
+        return ""
+
+    allowed_paths = {
+        json.loads(read(meta)).get("path")
+        for meta in PAGES.rglob("meta.json")
+        if meta.parent.name not in {"index", "privacy", "updates"}
+    }
+    seen = set()
+    rendered = []
+    for item in entries:
+        required = {"id", "quote", "attribution", "sourceUrl", "materialPath", "consent"}
+        if not isinstance(item, dict) or set(item) != required:
+            raise ValueError("Feedback item has missing or unexpected fields")
+        ident = item["id"]
+        if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9-]{3,64}", ident) or ident in seen:
+            raise ValueError("Invalid or duplicated feedback ID")
+        seen.add(ident)
+        for field in ("quote", "attribution"):
+            if not isinstance(item[field], str) or not item[field].strip() or len(item[field]) > 1000:
+                raise ValueError(f"Invalid public feedback {field}")
+        if item["materialPath"] not in allowed_paths:
+            raise ValueError("Feedback must identify a current free learning page")
+        source = urlsplit(item["sourceUrl"])
+        if (source.scheme != "https" or not source.hostname or source.username or source.password
+                or source.port not in (None, 443)):
+            raise ValueError("Feedback requires a verified HTTPS public context link")
+        consent = item["consent"]
+        expected_consent = {
+            "approved", "quoteSha256", "approvedAttribution", "allowedPlacement",
+            "allowedMaterialPath", "privateEvidenceSha256"
+        }
+        if not isinstance(consent, dict) or set(consent) != expected_consent:
+            raise ValueError("Explicit consent fields required")
+        if consent["approved"] is not True:
+            raise ValueError("Unapproved feedback must never be rendered")
+        quote_hash = hashlib.sha256(item["quote"].encode("utf-8")).hexdigest()
+        if (consent["quoteSha256"] != quote_hash
+                or consent["approvedAttribution"] != item["attribution"]
+                or consent["allowedPlacement"] != "https://spaceatlasedu.org/#external-feedback"
+                or consent["allowedMaterialPath"] != item["materialPath"]
+                or not isinstance(consent["privateEvidenceSha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", consent["privateEvidenceSha256"])):
+            raise ValueError("Quote, attribution, placement, and evidence consent do not match")
+        quote = escape_html(item["quote"])
+        by = escape_html(item["attribution"])
+        source_url = escape_html(item["sourceUrl"], quote=True)
+        material_url = escape_html(SITE_BASE + item["materialPath"], quote=True)
+        rendered.append(
+            '<figure class="external-feedback-item">'
+            f'<blockquote><p>{quote}</p></blockquote>'
+            f'<figcaption><span>{by}</span>'
+            f'<a href="{source_url}" target="_blank" rel="noopener noreferrer">Public context</a>'
+            f'<a href="{material_url}">Resource discussed</a></figcaption>'
+            '</figure>'
+        )
+    return (
+        '<section class="section external-feedback" id="external-feedback" '
+        'aria-labelledby="external-feedback-title"><div class="wrap">'
+        '<div class="section-head"><div><h2 id="external-feedback-title">'
+        'Feedback on free learning resources</h2></div></div>'
+        '<div class="external-feedback-list">' + "".join(rendered) + '</div>'
+        '</div></section>'
+    )
+
+
 def load_release_data():
     """Curated, verified release milestones, not raw Git commits."""
     data = json.loads(read(ROOT / "data" / "releases.json"))
@@ -431,6 +508,10 @@ def render_page(layout, nav, footer, meta, content, ad_slot, topic_count, css_ve
         "See Privacy for separate third-party data practices and child-use guidance."
     )
     html = html.replace("{{FOOTER}}", footer.replace("{{DATA_USE_FOOTER_NOTE}}", data_use_notice))
+    if meta.get("path") == "/":
+        if content.count("{{PUBLIC_FEEDBACK_SECTION}}") != 1:
+            raise ValueError("Homepage must have exactly one feedback insertion point")
+        content = content.replace("{{PUBLIC_FEEDBACK_SECTION}}", render_public_feedback())
     html = html.replace("{{CONTENT}}", content + render_lesson_acknowledgments(meta.get("path", ""), load_lesson_acknowledgments()))
     tokens = {
         # Titles and meta values enter HTML text/quoted-attribute contexts.
