@@ -11,8 +11,9 @@ printable=handout.read_text(encoding='utf-8')
 # A curator may link directly to the offline handout rather than the interactive lesson.
 # Keep the teacher's return route visible on screen and absent from print.
 assert (root/'public/assets/handouts/earth-seasons-no-tilt.html').read_text(encoding='utf-8') == printable
-assert '<div class="no-print">' in printable and 'href="/earth/seasons/"' in printable
+assert '<div class="no-print">' in printable and 'href="https://spaceatlasedu.org/earth/seasons/"' in printable
 assert 'Open the interactive seasons model</a>' in printable
+assert printable.count('https://spaceatlasedu.org/earth/seasons/') == 1, 'Downloaded HTML needs canonical online lesson link'
 assert '.no-print{display:none}' in printable
 assert '@page{size:auto;margin:0}' in printable, 'Do not force US Letter when educators print A4'
 assert '@page{size:letter' not in printable, 'Fixed US Letter page size must not override A4 printing'
