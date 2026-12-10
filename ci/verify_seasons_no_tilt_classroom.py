@@ -15,6 +15,8 @@ assert '<div class="no-print">' in printable and 'href="/earth/seasons/"' in pri
 assert 'Open the interactive seasons model</a>' in printable
 assert '.no-print{display:none}' in printable
 assert '@page{size:auto;margin:0}' in printable, 'Do not force US Letter when educators print A4'
+assert '@page{size:letter' not in printable, 'Fixed US Letter page size must not override A4 printing'
+assert 'min-height:11in' in printable, 'Keep the existing two-page print geometry'
 # Both existing NASA source URLs remain visible in printed text but clickable online.
 for url in (
  'https://science.nasa.gov/earth/facts/',
