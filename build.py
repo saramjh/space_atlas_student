@@ -376,6 +376,16 @@ def analytics_head():
     if CLASSROOM_PREVIEW:
         return ""
     return (
+        '<script>\n'
+        '  window.dataLayer = window.dataLayer || [];\n'
+        '  function gtag(){dataLayer.push(arguments);}\n'
+        "  gtag('consent', 'default', {\n"
+        "    'ad_storage': 'denied',\n"
+        "    'ad_user_data': 'denied',\n"
+        "    'ad_personalization': 'denied',\n"
+        "    'analytics_storage': 'denied'\n"
+        "  });\n"
+        '</script>\n'
         '<!-- Google tag (gtag.js) -->\n'
         '<script async src="https://www.googletagmanager.com/gtag/js?id=G-DTCVV5XRD3"></script>\n'
         '<script>\n'

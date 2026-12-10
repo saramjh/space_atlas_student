@@ -110,6 +110,15 @@ css_sha = hashlib.sha256(Path("assets/css/style.css").read_bytes()).hexdigest()[
 for page in pages:
     text = page.read_text(encoding="utf-8")
     rel = page.relative_to(PUBLIC)
+    consent_pos = text.find("gtag('consent', 'default', {")
+    loader_pos = text.find('gtag/js?id=G-DTCVV5XRD3')
+    config_pos = text.find("gtag('config', 'G-DTCVV5XRD3'")
+    if consent_pos < 0 or not (consent_pos < loader_pos < config_pos):
+        errors.append(f"{rel}: default-denied consent must precede GA4 loader and config")
+    for consent_type in ('ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'):
+        if text.count(f"'{consent_type}': 'denied'") != 1:
+            errors.append(f"{rel}: {consent_type} must have one default-denied setting")
+
     if text.count('gtag/js?id=G-DTCVV5XRD3') != 1:
         errors.append(f"{rel}: expected the Space Atlas dedicated GA4 loader")
     if text.count("gtag('config', 'G-DTCVV5XRD3'") != 1:
