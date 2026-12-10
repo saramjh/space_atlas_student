@@ -1,111 +1,119 @@
 #!/usr/bin/env python3
-"""Regression test: both first-party Quick Checks explain their JS dependency.
+"""Fail-closed source/build no-JavaScript guard for every Quick Check.
 
-Run after `python build.py`: python ci/verify_quickcheck_noscript.py.
-The activity content remains from original source; this is not a privacy or
-production-release gate and grants no publication rights.
+All original quiz question/answer containers remain unchanged. JavaScript
+controls the interactive lesson normally; the first-party explanation appears
+only in a <noscript> paragraph when JavaScript is disabled.
 """
 from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 
-BASE = Path(__file__).resolve().parents[1]
-LESSONS = {
-    "black-holes": (
-        BASE / "pages/black-holes/content.html",
-        BASE / "public/black-holes/index.html",
-    ),
-    "milky-way": (
-        BASE / "pages/galaxies/milky-way/content.html",
-        BASE / "public/galaxies/milky-way/index.html",
-    ),
-}
-NOTE = ("Interactive questions need JavaScript. The labeled diagrams and "
-        "science references on this page remain available.")
-MARKER = '<noscript><p class="viz-noscript-note">' + NOTE + '</p></noscript>'
-TITLE = '<h2>Quick check.</h2>'
-GRID = '<div class="scale-grid">'
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "pages"
+PUBLIC = ROOT / "public"
+EXPECTED_MINIMUM = 28
+PREFIX = "Interactive questions need JavaScript."
+NOTE = re.compile(r'<noscript><p class="viz-noscript-note">Interactive questions need JavaScript\.[^<]*</p></noscript>')
+QUIZ = '<p id="quizQuestion"></p>'
+OPTIONS = '<div class="quiz-options" id="quizOptions"></div>'
+ORIGINAL_TWO = {"black-holes", "galaxies/milky-way"}
 
-class NoteElements(HTMLParser):
+class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.notes = 0
-        self.in_note = False
-        self.text = []
-        self.quiz_question = 0
-        self.quiz_options = 0
-
+        self.quiz = 0
+        self.options = 0
+        self.noscript = 0
+        self.content = ""
+        self.in_original_note = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "noscript":
+            self.noscript += 1
         if tag == "p" and "viz-noscript-note" in a.get("class", "").split():
             self.notes += 1
-            self.in_note = True
+            self.in_original_note = True
         if a.get("id") == "quizQuestion":
-            self.quiz_question += 1
+            self.quiz += 1
         if a.get("id") == "quizOptions":
-            self.quiz_options += 1
-
+            self.options += 1
     def handle_data(self, data):
-        if self.in_note:
-            self.text.append(data)
-
+        if self.in_original_note:
+            self.content += data
     def handle_endtag(self, tag):
-        if tag == "p" and self.in_note:
-            self.in_note = False
+        if tag == "p" and self.in_original_note:
+            self.in_original_note = False
 
-def errors(html: str) -> list[str]:
-    results = []
-    if html.count(MARKER) != 1:
-        results.append("exactly_one_note")
-    title_index = html.find(TITLE)
-    marker_index = html.find(MARKER)
-    grid_index = html.find(GRID, title_index)
-    if not (title_index >= 0 and title_index < marker_index < grid_index):
-        results.append("notice_between_quickcheck_heading_and_grid")
-    if '<p id="quizQuestion"></p>' not in html:
-        results.append("preserve_original_quiz_question")
-    if '<div class="quiz-options" id="quizOptions"></div>' not in html:
-        results.append("preserve_original_quiz_options")
-    if 'id="quizRetry" hidden' not in html:
-        results.append("preserve_hidden_retry")
-    parser = NoteElements()
-    parser.feed(html)
-    if parser.notes < 1 or NOTE not in "".join(parser.text):
-        results.append("noscript_readable_text")
-    if parser.quiz_question != 1 or parser.quiz_options != 1:
-        results.append("one_quiz_container")
-    return results
+def issues(html: str) -> list[str]:
+    errors = []
+    matches = list(NOTE.finditer(html))
+    if len(matches) != 1:
+        errors.append("exactly_one_approved_quiz_noscript_notice")
+    quiz_pos = html.find(QUIZ)
+    if quiz_pos < 0 or html.count(QUIZ) != 1:
+        errors.append("original_unmodified_empty_quiz_question")
+    if html.count(OPTIONS) != 1:
+        errors.append("original_unmodified_quiz_options")
+    if len(matches)==1 and (quiz_pos < 0 or not 0 < quiz_pos - matches[0].end() <= 1300):
+        errors.append("approved_notice_before_nearby_quiz")
+    p = Parser()
+    p.feed(html)
+    if p.quiz != 1 or p.options != 1 or p.notes < 1 or PREFIX not in p.content:
+        errors.append("parser_quiz_and_readable_notice")
+    if 'id="quizFeedback"' not in html or 'id="quizRetry"' not in html:
+        errors.append("original_feedback_and_retry_preserved")
+    return errors
 
-def main():
-    actual = 0
-    for name, (source, built) in LESSONS.items():
-        for label, file in (("source", source), ("built", built)):
-            if not file.exists():
-                raise SystemExit(f"Missing {label}: {file}")
-            html = file.read_text(encoding="utf-8")
-            issues = errors(html)
-            if issues:
-                raise SystemExit(f"{name}/{label}: {issues}")
-            actual += 1
-    original = next(iter(LESSONS.values()))[0].read_text(encoding="utf-8")
-    mutants = {
-        "remove_note": original.replace(MARKER, ""),
-        "duplicate_note": original.replace(MARKER, MARKER + MARKER),
-        "move_note_after_quiz": original.replace(MARKER, "").replace(
-            '<div class="quiz-options" id="quizOptions"></div>',
-            '<div class="quiz-options" id="quizOptions"></div>' + MARKER),
-        "invent_empty_answer": original.replace(
-            '<p id="quizQuestion"></p>', '<p id="quizQuestion">No question</p>'),
+def main() -> int:
+    pages = []
+    for src in sorted(SOURCE.rglob("content.html")):
+        text = src.read_text(encoding="utf-8")
+        if 'id="quizQuestion"' in text:
+            pages.append(src)
+    if len(pages) != EXPECTED_MINIMUM:
+        raise SystemExit(f"Expected exactly {EXPECTED_MINIMUM} original Quick Check lessons, got {len(pages)}.")
+    checked = 0
+    for src in pages:
+        rel = src.relative_to(SOURCE)
+        slug = rel.parent.as_posix()
+        public = (PUBLIC / ("index.html" if slug == "index" else slug+"/index.html"))
+        for label,path in (("source",src),("built",public)):
+            if not path.is_file():
+                raise SystemExit(f"Built target missing: {path}")
+            bad = issues(path.read_text(encoding="utf-8"))
+            if bad:
+                raise SystemExit(f"{slug} {label}: {bad}")
+            checked += 1
+    if len(pages)!=28 or checked != 56:
+        raise SystemExit("Unexpected source or build coverage.")
+    first = pages[0].read_text(encoding="utf-8")
+    note = NOTE.search(first)
+    assert note is not None
+    original = note.group(0)
+    quiz = first.find(QUIZ)
+    variants = {
+        "missing_notice":first.replace(original,"",1),
+        "duplicated_notice":first.replace(original,original+original,1),
+        "mutated_notice":first.replace(PREFIX,"Enable scripting now.",1),
+        "wrong_location":first.replace(original,"",1).replace(QUIZ,QUIZ+original,1),
+        "quiz_question_modified":first.replace(QUIZ,'<p id="quizQuestion">No quiz</p>',1),
+        "options_removed":first.replace(OPTIONS,"",1),
+        "feedback_removed":first.replace('id="quizFeedback"','id="otherFeedback"',1),
     }
-    missed = [name for name, html in mutants.items() if not errors(html)]
-    if missed:
-        raise SystemExit(f"Failed to catch mutants: {missed}")
-    css = (BASE / "assets/css/style.css").read_text(encoding="utf-8")
+    failures = [label for label,broken in variants.items() if not issues(broken)]
+    if failures:
+        raise SystemExit(f"Mutation detection failed: {failures}")
+    css=(ROOT/"assets/css/style.css").read_text(encoding="utf-8")
     if ".viz-noscript-note" not in css:
-        raise SystemExit("Existing accessible note style missing")
-    print(f"Quick Check no-JS guard: {actual}/4 source/build documents, "
-          f"{len(mutants)}/4 negative mutations, existing CSS PASS")
+        raise SystemExit("Existing no-JS notice style missing.")
+    print(f"All Quick Checks: {len(pages)}/28 original lessons, "
+          f"{checked}/56 source+built HTML documents, "
+          f"{len(variants)}/{len(variants)} invalid mutations detected, CSS PASS")
+    return 0
 
 if __name__ == "__main__":
-    sys.exit(main() or 0)
+    sys.exit(main())
