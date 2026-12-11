@@ -1,4 +1,4 @@
-name: Verify responsive AdSense changes
+name: Verify AdSense and classroom source changes
 
 on:
   pull_request:
@@ -6,7 +6,25 @@ on:
       - 'templates/ad-slot.html'
       - 'ci/verify_mobile_ad_slots.mjs'
       - 'ci/verify_build.py'
+      - 'ci/verify_privacy.py'
+      - 'ci/test_privacy_disclosure.py'
+      - '.github/workflows/gh-pages.yml'
+      - 'pages/privacy/**'
       - '.github/workflows/adsense-responsive-pr.yml'
+      # Reuse the existing read-only PR checks for owner-reviewed lesson changes.
+      - '.github/workflows/gh-pages.yml'
+      - 'pages/earth/seasons/**'
+      - 'assets/js/seasons.js'
+      - 'assets/js/season-beam.js'
+      - 'assets/handouts/earth-seasons-no-tilt.html'
+      - 'ci/verify_seasons_no_tilt_classroom.py'
+      - 'ci/verify_season_beam.mjs'
+      - 'ci/verify_seasons_quiz.mjs'
+      - 'assets/handouts/moon-phases-cer.html'
+      - 'ci/verify_moon_cer.mjs'
+      - 'pages/universe/scale/**'
+      - 'pages/black-holes/**'
+      - 'pages/galaxies/milky-way/**'
 
 permissions:
   contents: read
@@ -31,10 +49,16 @@ jobs:
       - name: Run all published-site regression checks without deploying
         run: |
           python3 ci/verify_build.py
+          python3 ci/verify_privacy.py
+          python3 ci/test_privacy_disclosure.py
           python3 ci/verify_seo_metadata.py
           python3 ci/verify_updates.py
           python3 ci/verify_lesson_acknowledgments.py
           python3 ci/verify_seasons_no_tilt_classroom.py
+          python3 ci/verify_teacher_share_canonical.py
+          python3 ci/verify_completed_google_controls.py
+          node ci/verify_seasons_quiz.mjs
+          if [ -f ci/verify_season_beam.mjs ]; then node --test ci/verify_season_beam.mjs; fi
           python3 ci/verify_footer.py
           python3 ci/verify_user_flows.py
           python3 ci/verify_classroom_preview.py
