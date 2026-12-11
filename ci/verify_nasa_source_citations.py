@@ -49,8 +49,6 @@ def verify(root: Path) -> list[str]:
                 failures.append(f"Missing original source or built page: {file}")
                 continue
             html = file.read_text(encoding="utf-8")
-            if retired in html:
-                failures.append(f"Deprecated NASA citation returned: {file}")
             if html.count(approved) != 1:
                 failures.append(f"Expected one source-owned NASA href, got {html.count(approved)}: {file}")
             # Verify the target belongs to the intended lesson's reference item,
@@ -65,6 +63,14 @@ def verify(root: Path) -> list[str]:
                 failures.append(f"NASA reference item missing or retitled: {file}")
             elif 'href="' + approved + '"' not in item.group(0):
                 failures.append(f"NASA target not attached to intended reference: {file}")
+    # Reject a retired URL introduced on any other page, in source or rendered HTML.
+    retired_urls = tuple(record[2] for record in CITATIONS)
+    for directory, filename in (("pages", "content.html"), ("public", "index.html")):
+        for page in (root / directory).rglob(filename):
+            html = page.read_text(encoding="utf-8")
+            for url in retired_urls:
+                if url in html:
+                    failures.append(f"Retired NASA citation in {page.relative_to(root)}: {url}")
     return failures
 
 
@@ -80,6 +86,8 @@ def self_test(root: Path) -> int:
         ("Hubble FAQ rendered old URL", "learn/read-space-images", False, 2),
         ("source link duplicate", "galaxies/types", True, 0),
         ("source link detached from item", "learn/read-space-images", True, 2),
+        ("retired URL in unrelated lesson source", "universe/scale", True, 0),
+        ("retired URL in unrelated built lesson", "universe/scale", False, 2),
     )
     rejected = 0
     with tempfile.TemporaryDirectory(prefix="orion-nasa-links-") as temp:
@@ -90,12 +98,19 @@ def self_test(root: Path) -> int:
                 dest = fixture / prefix / route / filename
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, dest)
+        for prefix, filename in (("pages", "content.html"), ("public", "index.html")):
+            extra = root / prefix / "universe" / "scale" / filename
+            dest = fixture / prefix / "universe" / "scale" / filename
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(extra, dest)
         for name, route, original_source, index in scenarios:
             prefix, filename = ("pages", "content.html") if original_source else ("public", "index.html")
             target = fixture / prefix / route / filename
             original = target.read_text(encoding="utf-8")
             _, title, retired, approved = CITATIONS[index]
-            if name == "source link duplicate":
+            if name.startswith("retired URL in unrelated"):
+                mutated = original + '\n<a href="' + retired + '">Retired NASA source</a>\n'
+            elif name == "source link duplicate":
                 mutated = original.replace(approved, approved + ' ' + approved, 1)
             elif name == "source link detached from item":
                 mutated = original.replace("<b>" + title + "</b>", "<b>Unrelated source item</b>", 1)
