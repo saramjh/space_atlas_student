@@ -294,6 +294,7 @@ activate?.addEventListener('click',async()=>{
     if(enabled){engine.resize();updateReadout();}
     return;
   }
+  const restoreActivationFocus=document.activeElement===activate;
   loading=true;
   shell.setAttribute('aria-busy','true');
   loadStatus.hidden=true;
@@ -323,7 +324,11 @@ activate?.addEventListener('click',async()=>{
     activate.disabled=false;
     readout.textContent='The labeled 2D diagram and scientific explanations remain available.';
     console.warn('Black-hole WebGL not available; static learning view preserved.',error);
-  }finally{loading=false;activate.disabled=false;shell.setAttribute('aria-busy','false');}
+  }finally{
+    loading=false;activate.disabled=false;shell.setAttribute('aria-busy','false');
+    if(restoreActivationFocus&&document.activeElement===document.body)
+      activate.focus({preventScroll:true});
+  }
 });
 elevationInput?.addEventListener('input',()=>{stopMotion();updateReadout();});
 massInput?.addEventListener('input',()=>{stopMotion();updateReadout();});
