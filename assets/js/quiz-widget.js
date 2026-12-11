@@ -184,6 +184,9 @@ export function initQuiz(bank, ids = {}) {
           index = 0; records = []; scoreEl.hidden = true; scoreEl.replaceChildren();
         } else index++;
         render();
+        // The Next button becomes hidden during render; return keyboard focus to the new question.
+        questionEl.tabIndex = -1;
+        questionEl.focus({preventScroll: true});
       } else if (attempts) reveal(false);
     };
   }
