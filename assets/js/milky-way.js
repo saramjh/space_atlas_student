@@ -64,6 +64,7 @@ function show3D(visible){
 mw3DActivate.addEventListener('click',async()=>{
  if(mw3DLoading)return;
  if(mw3DEngine){show3D(mw3DFrame.hidden);return;}
+ const restoreActivationFocus=document.activeElement===mw3DActivate;
  mw3DLoading=true;mw3DActivate.disabled=true;
  mw3DActivate.textContent='Loading local 3D galaxy…';
  mw3DReadout.textContent='Initializing WebGL. The radial ruler below remains usable.';
@@ -77,7 +78,11 @@ mw3DActivate.addEventListener('click',async()=>{
   mw3DActivate.textContent='Retry spatial model';
   mw3DReadout.textContent='3D is unavailable on this device. The 2D radial ruler and NASA explanations remain accessible.';
   console.warn('Milky Way 3D failed; retaining accessible source diagram',error);
- }finally{mw3DLoading=false;mw3DActivate.disabled=false;}
+ }finally{
+  mw3DLoading=false;mw3DActivate.disabled=false;
+  if(restoreActivationFocus&&document.activeElement===document.body)
+   mw3DActivate.focus({preventScroll:true});
+ }
 });
 // Pair every viewpoint action with a science-grounded verbal result.
 for(const [selector,handler,feedback] of [

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="152" viewBox="0 0 320 152" role="img" aria-labelledby="mwNeighborhoodTitle mwNeighborhoodDesc">
+  <style>.mw-neighborhood-arms{stroke:#cbc7bc}.mw-neighborhood-arms .mw-local-spur{stroke:#3e6f91}.mw-neighborhood-labels{fill:#101419;font-family:system-ui,sans-serif}.mw-neighborhood-sun{fill:#ad4327;stroke:#f4f2ec;stroke-width:1.5}</style>
+        <title id="mwNeighborhoodTitle">Our local spiral-arm neighborhood</title>
+        <desc id="mwNeighborhoodDesc">Conceptual local view: Sagittarius Arm lies toward the galactic center, the Sun is in the Orion Spur, and the Perseus Arm is farther outward. This shows relative order only, not actual distances or arm shapes.</desc>
+        <g class="mw-neighborhood-arms" fill="none" stroke-width="12" stroke-linecap="round">
+          <path d="M59 47 Q37 80 59 111"/>
+          <path class="mw-local-spur" d="M157 57 Q137 80 157 104"/>
+          <path d="M257 47 Q235 80 257 111"/>
+        </g>
+        <g class="mw-neighborhood-labels" text-anchor="middle" font-size="14">
+          <text x="53" y="19">Sagittarius</text><text x="53" y="40">Arm</text>
+          <text x="151" y="40">Orion Spur</text>
+          <text x="251" y="19">Perseus</text><text x="251" y="40">Arm</text>
+          <text x="169" y="84" text-anchor="start" font-weight="700">Sun</text>
+          <text x="16" y="140" text-anchor="start">← Toward center</text>
+          <text x="304" y="140" text-anchor="end">Outward →</text>
+        </g>
+        <circle class="mw-neighborhood-sun" cx="147" cy="80" r="5"/>
+      </svg>
