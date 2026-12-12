@@ -40,6 +40,8 @@ The curated source is data/releases.json, not an automated dump of Git commits.
 Past milestones use verified change dates; **no old software version numbers
 were invented retroactively**.
 
+**Published article:** Jihun Oh's [“The Missing Five Degrees: Why a Full Moon Isn't a Monthly Eclipse”](https://liverpoolas.org/newsletters/2026/December) appears on page 7 of the Liverpool Astronomical Society's December 2026 *LAS News Circular*.
+
 The site contains **27 astronomy learning pages and one public updates page**.
 The latter is a CollectionPage, not another astronomy topic; topic search
 and its count remain focused on the 27 lessons.
