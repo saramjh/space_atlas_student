@@ -55,6 +55,24 @@ export function initTeacherDistribution(pageKey) {
     });
   });
 
+  // Count navigation from adult educator callouts without storing visitor data.
+  document.querySelectorAll('.educator-kit-callout a.educator-kit-link').forEach((link) => {
+    let destination;
+    try {
+      destination = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (destination.origin !== 'https://shop.spaceatlasedu.org'
+        || !destination.pathname.startsWith('/teaching-resources/')) return;
+    link.addEventListener('click', () => {
+      sendEvent('educator_kit_cta_click', {
+        page_key: pageKey,
+        placement: 'educator_callout',
+      });
+    });
+  });
+
   document.querySelectorAll('[data-evidence-open], .source-panel a').forEach((link) => {
     link.addEventListener('click', () => {
       let destination = '';
