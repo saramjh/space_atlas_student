@@ -74,7 +74,10 @@ if parse.jsonld:
 require("ad-slot" not in html and "adsbygoogle.js" not in html, "release page must be ad-free")
 require(len(search) == 29 and all(x["path"] != "/updates/" for x in search),
         "release page incorrectly included in lesson search")
-require("29 topics" in index or 'Search <kbd>/</kbd>' in index, "learning search placeholder changed")
+require('placeholder="Search 28 space topics' in index,
+        "search placeholder must count 28 lessons, excluding home")
+require('title="Search all 28 topics (/)"' in index,
+        "search shortcut tooltip must count 28 lessons")
 require('class="home-update-note"' in index and '/updates/' in index, "home release entry missing")
 require("id=\"for-learners\"" in html and "id=\"for-educators\"" in html and
         "id=\"for-builders\"" in html, "reader pathways missing")
@@ -114,4 +117,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"Release history gate PASS: {len(records)} verified milestones, 29 learning pages, 1 updates CollectionPage")
+print(f"Release history gate PASS: {len(records)} verified milestones, 28 lesson pages plus a searchable homepage, 1 updates CollectionPage")

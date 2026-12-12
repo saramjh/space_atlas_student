@@ -40,6 +40,7 @@ jobs:
 
       - name: Verify generated site
         run: |
+          python3 ci/test_public_feedback_consent.py
           python3 ci/verify_build.py
           python3 ci/verify_seo_metadata.py
           python3 ci/verify_updates.py
@@ -52,6 +53,8 @@ jobs:
           python3 ci/verify_quiz_lesson_alignment.py
           python3 ci/verify_completed_google_controls.py
           python3 ci/test_completed_google_controls.py
+          python3 ci/verify_privacy.py
+          python3 ci/test_privacy_disclosure.py
           python3 ci/test_quiz_lesson_alignment.py
           node services/quiz-insights/generate-catalog.mjs --check
           python3 ci/verify_quiz_insights.py

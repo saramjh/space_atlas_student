@@ -1,0 +1,45 @@
+name: Verify public feedback consent gate
+
+on:
+  pull_request:
+    paths:
+      - 'build.py'
+      - 'pages/index/content.html'
+      - 'assets/css/style.css'
+      - 'data/public-feedback.json'
+      - 'ci/test_public_feedback_consent.py'
+      - 'docs/PUBLIC_FEEDBACK_CONSENT_GATE.md'
+      - '.github/workflows/public-feedback-consent-pr.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  feedback-consent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout proposed source
+        uses: actions/checkout@v4
+      - name: Reject unapproved and altered review samples
+        run: python3 ci/test_public_feedback_consent.py
+      - name: Build public site without deploying
+        env:
+          SITE_BASE: ''
+          ADSENSE_ENABLED: '1'
+        run: python3 build.py
+      - name: Check public page integrity
+        run: |
+          python3 ci/verify_build.py
+          python3 ci/verify_user_flows.py
+          python3 ci/verify_seo_metadata.py
+      - name: Check empty-manifest behavior
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/public-feedback.json").read_text(encoding="utf8"))
+          output = Path("public/index.html").read_text(encoding="utf8")
+          if not manifest["entries"]:
+              assert 'id="external-feedback"' not in output
+              assert "Feedback on free learning resources" not in output
+          PY
