@@ -19,7 +19,7 @@ The live atlas requires no knowledge of Git or software versions.
 | Audience | Start here | What to expect |
 | --- | --- | --- |
 | **Students and general visitors** | [Explore Space Atlas](https://spaceatlasedu.org/) · [What's New](https://spaceatlasedu.org/updates/) | Try updated interactive lessons and review what the model simplifies. |
-| **Teachers and families** | [Classroom learning](https://spaceatlasedu.org/moon/phases/) · [Update notes for educators](https://spaceatlasedu.org/updates/#for-educators) | Look for teaching relevance, scientific sources and limitations of demonstrations. |
+| **Teachers and families** | [Classroom learning](https://spaceatlasedu.org/moon/phases/) · [Free lesson samples and teaching kits](https://shop.spaceatlasedu.org/teaching-resources/) · [Update notes for educators](https://spaceatlasedu.org/updates/#for-educators) | Preview printable Moon phases or Earth seasons activities before choosing an optional paid kit. For adult-led lesson planning. |
 | **Developers and contributors** | [Architecture](#structure) · [Release process](#release-process) · [Technical history](https://spaceatlasedu.org/updates/#for-builders) | Review implementation, tests, verified commit links and static SEO contracts. |
 
 ## See the interactive lessons
