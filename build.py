@@ -500,7 +500,21 @@ def render_page(layout, nav, footer, meta, content, ad_slot, topic_count, css_ve
         }
         else ""
     )
-    html = html.replace("{{SCRIPT}}", script_tag + feedback_tag)
+    # Other adult kit callouts also need attribution; the model pages already
+    # attach this event in teacher-distribution.js, so exclude them here.
+    educator_kit_tag = (
+        f'<script type="module" src="{SITE_BASE}/assets/js/educator-kit-cta.js"></script>'
+        if (
+            not CLASSROOM_PREVIEW
+            and 'educator-kit-callout' in content
+            and 'educator-kit-link' in content
+            and meta.get("path") not in {
+                "/earth/seasons/", "/moon/phases/", "/universe/scale/",
+            }
+        )
+        else ""
+    )
+    html = html.replace("{{SCRIPT}}", script_tag + feedback_tag + educator_kit_tag)
     if CLASSROOM_PREVIEW:
         # Do not index or accidentally present a classroom build as production.
         html = html.replace(
