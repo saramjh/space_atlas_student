@@ -176,3 +176,33 @@ initQuiz([
     wrong: "Gravity depends on both mass and size. Jupiter's radius is so much bigger than Earth's that its non-rotating g = GM/R² model works out to about 2.53× Earth's; effective equatorial gravity including rotation is closer to 2.36×, not hundreds of times more.",
   },
 ], {});
+
+// Aggregate-only click attribution for the original adult educator resource links.
+const gravityTeacherSection = document.querySelector('.adult-educator-sample-section');
+if (gravityTeacherSection) {
+  const allowedEducatorDestinations = new Map([
+    ['/assets/teaching-resources/gravity-orbits-launch-sample.pdf', 'educator_sample_open'],
+    ['/teaching-resources/gravity-orbits/', 'educator_kit_cta_click'],
+  ]);
+  gravityTeacherSection.querySelectorAll('a[href]').forEach((link) => {
+    let target;
+    try {
+      target = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (target.origin !== 'https://shop.spaceatlasedu.org') return;
+    const eventName = allowedEducatorDestinations.get(target.pathname);
+    if (!eventName) return;
+    link.addEventListener('click', () => {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', eventName, {
+        event_category: 'growth_experiment',
+        experiment: 'space_atlas_teacher_test',
+        page_key: 'solar_system_gravity_comparison',
+        placement: 'gravity_teacher_section',
+        resource_key: 'gravity-orbits',
+      });
+    });
+  });
+}
