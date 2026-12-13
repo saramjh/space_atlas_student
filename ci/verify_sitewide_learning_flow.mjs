@@ -150,7 +150,7 @@ const cases=[
     "result": "#cosmicJump"
   }
 ];
-assert.equal(metas.length,31);
+assert.equal(metas.length,32);
 assert.equal(cases.length,28);
 assert.equal(new Set(cases.map(x=>x.route)).size,28);
 for(const flow of cases){
@@ -160,7 +160,7 @@ for(const flow of cases){
  assert.ok(html.includes('id="'+flow.action+'"'),'missing action '+flow.action);
  assert.ok(html.includes('id="'+flow.result.slice(1)+'"'),'missing result '+flow.result);
 }
-for(const route of ['/learn/read-space-images/','/privacy/','/updates/']){
+for(const route of ['/learn/read-space-images/','/privacy/','/updates/','/for-educators/astronomy-worksheets/']){
  const html=readFileSync('public'+route+'index.html','utf8');
  assert.match(html,/<h1[\s>]/);
  assert.ok(!cases.some(x=>x.route===route));
@@ -195,4 +195,4 @@ assert.match(css,/\.atlas-feedback-main:has\(#lyPhotonSlider\)/);
 const flowEvidence=JSON.parse(readFileSync('docs/evidence/sitewide-ux-task-flows-20261101.json','utf8'));
 assert.equal(flowEvidence.cases.length,28);
 assert.ok(flowEvidence.cases.every(x=>x.changed));
-console.log('SITEWIDE_UX_FLOW_31_PAGES_28_INTERACTIVE_PASS');
+console.log('SITEWIDE_UX_FLOW_32_PAGES_28_INTERACTIVE_PASS');

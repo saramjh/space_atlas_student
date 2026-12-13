@@ -51,7 +51,7 @@ class Header(HTMLParser):
 
 def check():
     pages = sorted(PUBLIC.rglob("index.html"))
-    assert len(pages) == 31, f"Expected all 31 public pages; got {len(pages)}"
+    assert len(pages) == 32, f"Expected all 32 public pages; got {len(pages)}"
     commerce = __import__("os").environ.get("COMMERCE_PREVIEW") == "1"
     learning = "https://spaceatlasedu.org" if commerce else ""
     kits = "/teaching-resources/" if commerce else "https://shop.spaceatlasedu.org/teaching-resources/"

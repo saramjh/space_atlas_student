@@ -1,6 +1,6 @@
 """Require every actual learning page (27), plus the home model, to have a quiz.
 
-Three reference/administrative pages are intentionally exempt. Verify markup,
+Four reference/administrative pages are intentionally exempt. Verify markup,
 module connection, answer-key catalog, and ad/analytics-free default build.
 """
 import json
@@ -8,10 +8,10 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=ROOT/'pages'
-ADMIN={"/privacy/","/updates/","/sources/space-resources-for-students/"}
+ADMIN={"/privacy/","/updates/","/sources/space-resources-for-students/","/for-educators/astronomy-worksheets/"}
 meta={json.loads(p.read_text())['path']:(p,json.loads(p.read_text())) for p in PAGES.rglob('meta.json')}
-assert len(meta)==31, f'Unexpected route inventory: {len(meta)}'
-assert len(ADMIN.intersection(meta))==3
+assert len(meta)==32, f'Unexpected route inventory: {len(meta)}'
+assert len(ADMIN.intersection(meta))==4
 learning=set(meta)-ADMIN
 assert len(learning)==28 and '/' in learning
 assert len(learning-{'/'})==27

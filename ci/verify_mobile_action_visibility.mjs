@@ -12,7 +12,7 @@ function dirs(root){
  });
 }
 const metas=dirs('pages').map(x=>JSON.parse(readFileSync(x,'utf8')));
-assert.equal(metas.length,31);
+assert.equal(metas.length,32);
 const plans={
  '/black-holes/':['bhCanvas','bhAnimate','bhFlowSpeed'],
  '/earth/seasons/':['seasonCanvas','tiltReal'],
@@ -83,4 +83,4 @@ const lab=readFileSync('pages/solar-system/gravity-lab/content.html','utf8');
 assert.ok(lab.indexOf('id="gravityLabSelector"')<lab.indexOf('id="gravityLabModeFlight"'));
 assert.ok(lab.indexOf('id="gravityLabModeFlight"')<lab.indexOf('id="gravityLabView"'));
 assert.ok(lab.indexOf('id="gravityLabView"')<lab.indexOf('id="gravityLabFlightInfo"'));
-console.log('MOBILE_ACTION_FEEDBACK_31_ROUTES_20_DOCKS_PASS');
+console.log('MOBILE_ACTION_FEEDBACK_32_ROUTES_20_DOCKS_PASS');
