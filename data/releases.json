@@ -3,6 +3,34 @@
   "notes": "Verified milestones, newest first. Software releases cite their source commits and original change dates; independently verified external directory listings cite the publisher and date of verification, not an assumed date of acceptance. Entries retain lesson links and scientific/teacher-use limitations.",
   "releases": [
     {
+      "id": "2026-12-13-free-astronomy-worksheets-for-educators",
+      "date": "2026-12-13",
+      "category": "Free science activities · adult-led",
+      "title": "Four free astronomy activities, one guide for educators",
+      "summary": "A new free resource guide brings together an Earth-seasons prediction worksheet, a Moon-phases Claim–Evidence–Reasoning activity, a Gravity & Orbits student sample with teacher key, and a Solar System scale sample. The existing interactive models remain unchanged.",
+      "students": "With a teacher or parent, choose one question about seasons, Moon phases, planetary weight, or planet diameters. The linked worksheets and samples can be opened without a new account.",
+      "teachers": "Review the printable samples and teacher guidance before using an optional interactive model or choosing a paid kit. The public Space Atlas site uses Google Analytics 4 and AdSense; do not assign unsupervised browsing to children under 13. These resources have not been independently classroom-tested.",
+      "developers": "The new guide was introduced in commit 30120ecd6f388cf7b278435aa918f70355e88857 and released in commit 0306b8100be0d48f8057558c56fead80597ea4f7 after the original static-site CI rules were updated to include 32 pages. GitHub Pages build and deployment succeeded on 13 December 2026. Public HTTP 200, homepage link, sitemap, canonical and search index were verified; these are technical checks, not proof of teacher adoption or paid sales.",
+      "links": [
+        {
+          "label": "Free astronomy worksheets for educators",
+          "path": "/for-educators/astronomy-worksheets/"
+        },
+        {
+          "label": "Earth seasons model",
+          "path": "/earth/seasons/"
+        },
+        {
+          "label": "Moon phases model",
+          "path": "/moon/phases/"
+        }
+      ],
+      "commits": [
+        "30120ecd6f388cf7b278435aa918f70355e88857",
+        "0306b8100be0d48f8057558c56fead80597ea4f7"
+      ]
+    },
+    {
       "id": "2026-11-04-ncase-program-directory-verified",
       "date": "2026-11-04",
       "category": "External directory listing · verified 4 Nov 2026",

@@ -6,7 +6,7 @@ The shared owners are `templates/nav.html`, `templates/footer.html`, `assets/js/
 - Home and the brand lead to the main learning homepage. Teaching kits follows Home in desktop and mobile navigation. All topics and the four existing subject groups remain available on mobile.
 - On the store, topic links and search results lead to the main site. Store root redirects to the existing catalog; mirrored learning routes redirect to their main-site equivalents. Assets and commerce APIs stay on the store.
 - Only the store marks Teaching kits as the current location and uses the teaching-kit brand subtitle. Store footer identifies educator materials and provides support and purchase recovery. Existing privacy notices remain visible.
-- Commerce build metadata uses the store host for teaching-resource pages and previews. The main site's 31 indexed paths and sitemap are preserved.
+- Commerce build metadata uses the store host for teaching-resource pages and previews. The main site's 32 indexed paths and sitemap are preserved.
 
 Do use links for destinations, buttons for dropdown/search actions, and the existing horizontal mobile rail. Do use semantic current-location state and visible keyboard focus. Do not inject another copy of Teaching kits, duplicate a header per product, route learners into a second shop-hosted learning site, or attach tracking to the store.
 
