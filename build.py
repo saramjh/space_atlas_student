@@ -553,6 +553,16 @@ def write_sitemap(pages):
             lines.append(f"    <lastmod>{lastmod}</lastmod>")
         lines.append("  </url>")
         urls.append("\n".join(lines))
+    # Standalone, publicly indexed teacher handout is not a pages/** entry.
+    if not CLASSROOM_PREVIEW:
+        handout = ROOT / "assets" / "handouts" / "star-life-cycle-two-paths.html"
+        if not handout.is_file():
+            raise FileNotFoundError(f"Published teacher handout missing: {handout}")
+        urls.append(
+            "  <url>\n"
+            "    <loc>https://spaceatlasedu.org/assets/handouts/star-life-cycle-two-paths.html</loc>\n"
+            "  </url>"
+        )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
