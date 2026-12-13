@@ -19,7 +19,7 @@ The live atlas requires no knowledge of Git or software versions.
 | Audience | Start here | What to expect |
 | --- | --- | --- |
 | **Students and general visitors** | [Explore Space Atlas](https://spaceatlasedu.org/) · [What's New](https://spaceatlasedu.org/updates/) | Try updated interactive lessons and review what the model simplifies. |
-| **Teachers and families** | [Free astronomy worksheets & teacher guide](https://spaceatlasedu.org/for-educators/astronomy-worksheets/) · [Moon phases model](https://spaceatlasedu.org/moon/phases/) · [Optional teaching kits](https://shop.spaceatlasedu.org/teaching-resources/) · [Updates for educators](https://spaceatlasedu.org/updates/#for-educators) | Start with four free no-login activities before opening a model or choosing a kit. Adult review is recommended for public pages that use GA4 and AdSense. |
+| **Teachers and families** | [Free astronomy worksheets & teacher guide](https://spaceatlasedu.org/for-educators/astronomy-worksheets/) · [Classroom learning](https://spaceatlasedu.org/moon/phases/) · [Optional teaching kits](https://shop.spaceatlasedu.org/teaching-resources/) · [Update notes for educators](https://spaceatlasedu.org/updates/#for-educators) | Start with four free no-login activities before opening a model or choosing a kit. Adult review is recommended for public pages that use GA4 and AdSense. |
 | **Developers and contributors** | [Architecture](#structure) · [Release process](#release-process) · [Technical history](https://spaceatlasedu.org/updates/#for-builders) | Review implementation, tests, verified commit links and static SEO contracts. |
 
 ## See the interactive lessons
