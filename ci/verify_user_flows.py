@@ -174,6 +174,10 @@ def main():
     listed = [el.text for el in sitemap.findall(
         "{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     expected = {DOMAIN + BASE + route for route in documents}
+    # Standalone original teacher printable is deliberately not a route in pages/**.
+    teacher_handout = "https://spaceatlasedu.org/assets/handouts/star-life-cycle-two-paths.html"
+    assert (PUBLIC / "assets/handouts/star-life-cycle-two-paths.html").is_file(), "Published teacher handout missing"
+    expected.add(teacher_handout)
     assert set(listed) == expected and len(listed) == len(expected), (
         f"sitemap/canonical mismatch: {set(listed)^expected}"
     )
