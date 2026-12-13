@@ -25,6 +25,9 @@ assert 'rel="canonical"' in built and 'application/ld+json' in built
 assert 'adsbygoogle' in built
 assert '<meta name="robots" content="noindex"' in printable
 assert '<style>' in printable and '@media print' in printable and '@page' in printable
+assert '@page{size:auto;margin:0}' in printable
+assert '@page{size:letter' not in printable
+assert '@page{size:auto;margin:0}' in (root/'public/assets/handouts/earth-seasons-no-tilt.html').read_text(encoding='utf8')
 for val in ('Teacher guide','Student worksheet','Claim','Evidence','Reasoning','23.5','zero tilt','LED lamp','June','December','not classroom-tested'):
  assert val.lower() in printable.lower(),val
 for bad in ('<script','<iframe','google-analytics','googletagmanager','adsbygoogle','src="https:','href="https://saramjh.github.io'):
