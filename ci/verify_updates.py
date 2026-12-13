@@ -100,7 +100,9 @@ for href in parse.hrefs:
         require((PUBLIC / clean / "index.html").is_file() or (PUBLIC / clean).is_file(),
                 f"broken local link {href}")
 sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
-require(sitemap.count("<url>") == 32, "32 public sitemap pages required")
+require(sitemap.count("<url>") == 33, "32 public site pages and 1 teacher printable required")
+require("<loc>https://spaceatlasedu.org/assets/handouts/star-life-cycle-two-paths.html</loc>" in sitemap,
+        "sitemap missing standalone teacher printable")
 require("<loc>https://spaceatlasedu.org/updates/</loc>" in sitemap,
         "sitemap missing release page")
 for entry in PUBLIC.rglob("index.html"):
