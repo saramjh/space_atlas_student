@@ -88,6 +88,7 @@ teacher_experiment_pages = {
     "moon/phases/index.html",
     "universe/scale/index.html",
 }
+teacher_static_share_pages = {"earth/seasons/index.html", "moon/phases/index.html"}
 teacher_helper = PUBLIC / "assets" / "js" / "teacher-distribution.js"
 if not teacher_helper.exists():
     errors.append("missing teacher-distribution.js experiment helper")
@@ -130,8 +131,9 @@ for page in pages:
             errors.append(f"{rel}: expected one teacher-use experiment section")
         if text.count('data-growth-model') != 1:
             errors.append(f"{rel}: expected one tracked model")
-        if text.count('data-teacher-share') != 1:
-            errors.append(f"{rel}: expected one Classroom share control")
+        expected_static_shares = int(rel.as_posix() in teacher_static_share_pages)
+        if text.count('data-teacher-share') != expected_static_shares:
+            errors.append(f"{rel}: expected {expected_static_shares} safe printable Classroom share control(s)")
         if text.count('id="evidence"') != 1:
             errors.append(f"{rel}: expected one evidence anchor")
     elif 'teacher-use-section' in text or 'data-teacher-share' in text:

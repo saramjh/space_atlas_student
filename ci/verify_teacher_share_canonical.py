@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Contract: no legacy-host Classroom links in static source or rendered pages.
+"""Contract: Classroom sharing points only to static offline teaching materials.
 
-The static anchor must work with JavaScript disabled. Decode the Classroom url
-parameter exactly once, then verify canonical lesson path and preserved UTMs.
+Earth Seasons and Moon Phases use first-party printable materials without page
+analytics or ads. Universe Scale has no approved static handout, so it exposes
+no direct Classroom sharing control. Verify source and built HTML strictly.
 No network requests or provider-account changes are required.
 """
 from html.parser import HTMLParser
@@ -12,13 +13,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSONS = ("earth/seasons", "moon/phases", "universe/scale")
+SHARE_TARGETS = {
+    "earth/seasons": "/assets/handouts/earth-seasons-two-models.pdf",
+    "moon/phases": "/assets/handouts/moon-phases-cer.html",
+    "universe/scale": None,
+}
 OLD = "https://saramjh.github.io/space_atlas_student/"
 NEW = "https://spaceatlasedu.org/"
-UTMS = {
-    "utm_source": ["google_classroom"],
-    "utm_medium": ["share"],
-    "utm_campaign": ["space_atlas_teacher_test"],
-}
 
 
 class ClassroomLinks(HTMLParser):
@@ -38,7 +39,15 @@ def check_lesson(lesson, filename):
     html = filename.read_text(encoding="utf-8")
     parser = ClassroomLinks()
     parser.feed(html)
-    assert len(parser.hrefs) == 1, (filename, "expected one static Classroom link", parser.hrefs)
+    expected_path = SHARE_TARGETS[lesson]
+
+    if expected_path is None:
+        assert len(parser.hrefs) == 0, (filename, "unready model has direct Classroom share", parser.hrefs)
+        assert "classroom.google.com/share?" not in html, (filename, "unapproved alternate Classroom share")
+        print("CLASSROOM_STATIC_SHARE_HELD", filename.relative_to(ROOT))
+        return
+
+    assert len(parser.hrefs) == 1, (filename, "expected one static-material Classroom link", parser.hrefs)
     href = parser.hrefs[0]
     assert href and OLD not in href, (filename, "legacy share href")
     outer = urlsplit(href)
@@ -52,13 +61,19 @@ def check_lesson(lesson, filename):
     assert not once_decoded.startswith("https%3A"), (filename, "double encoded url")
     target = urlsplit(once_decoded)
     assert (target.scheme, target.netloc, target.path) == (
-        "https", "spaceatlasedu.org", "/" + lesson + "/"
-    ), (filename, "decoded share points to wrong origin/path", once_decoded)
-    assert target.query and parse_qs(target.query, strict_parsing=True) == UTMS, (
-        filename, "UTMs changed", once_decoded
-    )
-    assert not target.fragment, (filename, "unexpected fragment")
-    print("CLASSROOM_SHARE_CANONICAL_PASS", filename.relative_to(ROOT), once_decoded)
+        "https", "spaceatlasedu.org", expected_path
+    ), (filename, "Classroom must share the static teaching material", once_decoded)
+    assert not target.query and not target.fragment, (filename, "tracking parameters or fragments on student material", once_decoded)
+
+    source = ROOT / expected_path.lstrip("/")
+    assert source.is_file(), (filename, "static teaching material is missing", expected_path)
+    if source.suffix == ".pdf":
+        assert source.read_bytes().startswith(b"%PDF-"), (filename, "teaching PDF is invalid")
+    else:
+        source_html = source.read_text(encoding="utf-8").lower()
+        for forbidden in ("<script", "adsbygoogle", "googletagmanager", "gtag(", "<form"):
+            assert forbidden not in source_html, (filename, "static handout contains active tracking or forms", forbidden)
+    print("CLASSROOM_STATIC_SHARE_PASS", filename.relative_to(ROOT), once_decoded)
 
 
 def main():
@@ -84,7 +99,7 @@ def main():
         generated = ROOT / "public" / lesson / "index.html"
         assert generated.is_file(), f"Build output missing: {generated}"
         check_lesson(lesson, generated)
-    print("CANONICAL_SHARE_RELEASE_READY", "3 source + 3 built static anchors; README 6 original canonical audience/update links; child-privacy gate separate")
+    print("CANONICAL_STATIC_SHARE_RELEASE_READY", "2 static printable Classroom shares + 1 held teacher page, checked in source and generated HTML; README canonical links intact; child-direct site privacy still separately gated")
 
 
 if __name__ == "__main__":
