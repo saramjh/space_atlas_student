@@ -110,8 +110,22 @@ for path in source_pages:
 sitemap = ET.parse(PUBLIC / "sitemap.xml")
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locations = [element.text for element in sitemap.findall(".//s:loc", ns)]
-assert len(locations) == len(set(locations)) == len(canonical_urls) == 32, "Sitemap duplicates or missing pages"
-assert set(locations) == canonical_urls, "Sitemap URLs disagree with canonical pages"
+# This published, separately printable adult-teacher handout is intentionally
+# not a rendered pages/** page. Verify its on-disk content and its exact URL.
+teacher_handout_url = PREFIX + "assets/handouts/star-life-cycle-two-paths.html"
+teacher_handout_file = PUBLIC / "assets/handouts/star-life-cycle-two-paths.html"
+assert teacher_handout_file.is_file(), "Sitemap teacher handout must be deployed"
+teacher_handout_html = teacher_handout_file.read_text(encoding="utf-8")
+teacher_handout_head = Head()
+teacher_handout_head.feed(teacher_handout_html)
+assert teacher_handout_head.canonical == [teacher_handout_url], "Standalone teacher handout canonical mismatch"
+assert teacher_handout_head.h1 == 2, "Standalone student sheet and teacher key headings missing"
+assert teacher_handout_head.metas.get("description", ("",))[0], "Standalone handout description missing"
+assert "noindex" not in (teacher_handout_head.metas.get("robots", ("",))[0] or ""), "Standalone handout noindex"
+assert "googletagmanager" not in teacher_handout_html and "adsbygoogle" not in teacher_handout_html, "Standalone printable must remain free of tracker/ads"
+expected_sitemap_urls = canonical_urls | {teacher_handout_url}
+assert len(locations) == len(set(locations)) == len(expected_sitemap_urls), "Sitemap duplicates or missing pages"
+assert set(locations) == expected_sitemap_urls, "Sitemap URLs disagree with canonical pages and the verified teacher handout"
 robots = (PUBLIC / "robots.txt").read_text(encoding="utf-8")
 assert f"Sitemap: {PREFIX}sitemap.xml" in robots, "Project robots copy must reference correct sitemap"
 assert "Disallow: /" not in robots, "Project robots disallows all"
