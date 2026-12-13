@@ -54,3 +54,27 @@ if (window.location.pathname === '/for-educators/astronomy-worksheets/') {
     });
   });
 }
+
+
+// An adult-guide-only, topic-matched upgrade path next to the free worksheet.
+// The other classroom callout retains its original separate event.
+if (window.location.pathname === '/for-educators/astronomy-worksheets/') {
+  document.querySelectorAll('a[data-educator-paid-kit="earth_seasons"]').forEach((link) => {
+    let destination;
+    try {
+      destination = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (destination.origin !== 'https://shop.spaceatlasedu.org'
+        || destination.pathname !== '/teaching-resources/earth-seasons/') return;
+    link.addEventListener('click', () => {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'educator_earth_seasons_kit_click', {
+        event_category: 'growth_experiment',
+        experiment: CAMPAIGN,
+        placement: 'adult_earth_worksheet_card',
+      });
+    });
+  });
+}
