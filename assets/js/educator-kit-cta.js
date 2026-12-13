@@ -22,7 +22,7 @@ document.querySelectorAll('.educator-kit-callout a.educator-kit-link').forEach((
   });
 });
 
-// Measure clicks on six free teacher-reviewed samples only. GA4 stays on its
+// Measure clicks on seven free teacher-reviewed samples only. GA4 stays on its
 // existing settings: no new storage, personal identifiers, or pupil records.
 const FREE_RESOURCE_EVENTS = Object.freeze({
   earth_worksheet: 'educator_earth_worksheet_click',
@@ -31,6 +31,7 @@ const FREE_RESOURCE_EVENTS = Object.freeze({
   gravity_key: 'educator_gravity_key_click',
   scale_sample: 'educator_scale_sample_click',
   cosmic_worksheet: 'educator_cosmic_worksheet_click',
+  star_worksheet: 'educator_star_worksheet_click',
 });
 if (window.location.pathname === '/for-educators/astronomy-worksheets/') {
   document.querySelectorAll('a[data-educator-resource]').forEach((link) => {
