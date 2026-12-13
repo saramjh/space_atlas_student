@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Contract: Classroom sharing points only to static offline teaching materials.
 
-Earth Seasons and Moon Phases use first-party printable materials without page
-analytics or ads. Universe Scale has no approved static handout, so it exposes
-no direct Classroom sharing control. Verify source and built HTML strictly.
+All three teacher pages share only first-party printable materials without page
+analytics or ads. Verify exact canonical targets, source files, copied public
+handouts, and source plus built share links. Unapproved model links remain held.
 No network requests or provider-account changes are required.
 """
 from html.parser import HTMLParser
@@ -16,7 +16,7 @@ LESSONS = ("earth/seasons", "moon/phases", "universe/scale")
 SHARE_TARGETS = {
     "earth/seasons": "/assets/handouts/earth-seasons-two-models.pdf",
     "moon/phases": "/assets/handouts/moon-phases-cer.html",
-    "universe/scale": None,
+    "universe/scale": "/assets/handouts/universe-scale-compare.html",
 }
 OLD = "https://saramjh.github.io/space_atlas_student/"
 NEW = "https://spaceatlasedu.org/"
@@ -66,13 +66,16 @@ def check_lesson(lesson, filename):
     assert not target.query and not target.fragment, (filename, "tracking parameters or fragments on student material", once_decoded)
 
     source = ROOT / expected_path.lstrip("/")
+    published = ROOT / "public" / expected_path.lstrip("/")
     assert source.is_file(), (filename, "static teaching material is missing", expected_path)
-    if source.suffix == ".pdf":
-        assert source.read_bytes().startswith(b"%PDF-"), (filename, "teaching PDF is invalid")
-    else:
-        source_html = source.read_text(encoding="utf-8").lower()
-        for forbidden in ("<script", "adsbygoogle", "googletagmanager", "gtag(", "<form"):
-            assert forbidden not in source_html, (filename, "static handout contains active tracking or forms", forbidden)
+    assert published.is_file(), (filename, "generated static teaching material is missing", expected_path)
+    for asset in (source, published):
+        if asset.suffix == ".pdf":
+            assert asset.read_bytes().startswith(b"%PDF-"), (filename, "teaching PDF is invalid", asset)
+        else:
+            asset_html = asset.read_text(encoding="utf-8").lower()
+            for forbidden in ("<script", "adsbygoogle", "googletagmanager", "gtag(", "<form", "<iframe"):
+                assert forbidden not in asset_html, (filename, "static handout contains active code, ads, tracking or forms", asset, forbidden)
     print("CLASSROOM_STATIC_SHARE_PASS", filename.relative_to(ROOT), once_decoded)
 
 
@@ -99,7 +102,7 @@ def main():
         generated = ROOT / "public" / lesson / "index.html"
         assert generated.is_file(), f"Build output missing: {generated}"
         check_lesson(lesson, generated)
-    print("CANONICAL_STATIC_SHARE_RELEASE_READY", "2 static printable Classroom shares + 1 held teacher page, checked in source and generated HTML; README canonical links intact; child-direct site privacy still separately gated")
+    print("CANONICAL_STATIC_SHARE_RELEASE_READY", "3 static printable Classroom shares with source/public asset checks; README canonical links intact; child-direct site privacy remains separately gated")
 
 
 if __name__ == "__main__":

@@ -88,7 +88,7 @@ teacher_experiment_pages = {
     "moon/phases/index.html",
     "universe/scale/index.html",
 }
-teacher_static_share_pages = {"earth/seasons/index.html", "moon/phases/index.html"}
+teacher_static_share_pages = teacher_experiment_pages.copy()
 teacher_helper = PUBLIC / "assets" / "js" / "teacher-distribution.js"
 if not teacher_helper.exists():
     errors.append("missing teacher-distribution.js experiment helper")
