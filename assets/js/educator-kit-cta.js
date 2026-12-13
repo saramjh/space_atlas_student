@@ -21,3 +21,34 @@ document.querySelectorAll('.educator-kit-callout a.educator-kit-link').forEach((
     });
   });
 });
+
+// Measure clicks on five free teacher-reviewed samples only. GA4 stays on its
+// existing settings: no new storage, personal identifiers, or pupil records.
+const FREE_RESOURCE_EVENTS = Object.freeze({
+  earth_worksheet: 'educator_earth_worksheet_click',
+  moon_printable: 'educator_moon_printable_click',
+  gravity_sample: 'educator_gravity_sample_click',
+  gravity_key: 'educator_gravity_key_click',
+  scale_sample: 'educator_scale_sample_click',
+});
+if (window.location.pathname === '/for-educators/astronomy-worksheets/') {
+  document.querySelectorAll('a[data-educator-resource]').forEach((link) => {
+    const eventName = FREE_RESOURCE_EVENTS[link.dataset.educatorResource];
+    if (!eventName) return;
+    let destination;
+    try {
+      destination = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (!['https://spaceatlasedu.org', 'https://shop.spaceatlasedu.org'].includes(destination.origin)) return;
+    link.addEventListener('click', () => {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', eventName, {
+        event_category: 'growth_experiment',
+        experiment: CAMPAIGN,
+        placement: 'adult_free_resource_guide',
+      });
+    });
+  });
+}
