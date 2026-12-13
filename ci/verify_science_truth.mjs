@@ -4,6 +4,42 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const source=(p)=>readFileSync(p,'utf8');
+
+// Guard the three approved original NASA citations in issue #8.
+// This is an offline contract on generated HTML, not a remote availability check.
+const nasaCitations=[
+  {path:'public/galaxies/types/index.html',label:'Types of Galaxies',
+   url:'https://spaceplace.nasa.gov/galactic-explorer/en/',
+   deprecated:'https://spaceplace.nasa.gov/galaxies/en/'},
+  {path:'public/galaxies/milky-way/index.html',label:'Where Is Earth in the Milky Way?',
+   url:'https://science.nasa.gov/asset/webb/milky-way-and-our-location/',
+   deprecated:'https://science.nasa.gov/resource/where-is-earth-in-the-milky-way/'},
+  {path:'public/learn/read-space-images/index.html',label:'Why do some NASA images look fake?',
+   url:'https://science.nasa.gov/mission/hubble/overview/faqs/',
+   deprecated:'https://science.nasa.gov/mission/hubble/science/behind-the-pictures/'}
+];
+const checkNasaCitation=(html,citation)=>{
+  assert.equal(html.split('href="'+citation.url+'"').length-1,1,
+    'NASA citation must appear once: '+citation.path);
+  assert.ok(!html.includes(citation.deprecated),
+    'NASA deprecated citation must stay removed: '+citation.path);
+  assert.ok(html.includes('<b>'+citation.label+'</b>'),
+    'NASA citation question or label changed: '+citation.path);
+};
+for(const citation of nasaCitations){
+  const html=source(citation.path);
+  checkNasaCitation(html,citation);
+  assert.throws(
+    ()=>checkNasaCitation(html.replace(citation.url,citation.deprecated),citation),
+    /NASA/,
+    'NASA regression test must reject restored broken links');
+  assert.throws(
+    ()=>checkNasaCitation(html.replace('href="'+citation.url+'"',
+      'href="'+citation.url+'" href="'+citation.url+'"'),citation),
+    /NASA/,
+    'NASA regression test must reject duplicate citations');
+}
+
 const home=source('public/index.html');
 const scale=source('public/learn/not-to-scale/index.html');
 const names=['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'];
