@@ -883,6 +883,9 @@ h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--font-display);letter-spacing:-.03e
 .mw-address-readout,.galaxy-view-readout{font:600 13px/1.6 var(--font-display);color:var(--ink);margin:18px 0 14px}
 .mw-address-tools button,.galaxy-view-presets button{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer;padding:10px 12px;font:600 11px var(--font-data)}
 .mw-address-tools button:hover,.galaxy-view-presets button:hover{background:var(--ink);color:#fff}
+.mw-address-tools input[type=range]:disabled,.mw-address-tools button:disabled{cursor:not-allowed}
+.mw-address-tools button:disabled{border-style:dashed}
+.mw-address-tools button:disabled:hover{background:transparent;color:var(--ink)}
 .mw-address-tools button:focus-visible,.galaxy-view-presets button:focus-visible,.galaxy-example summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .mw-address-caveat,.galaxy-view-note,.mw-address-source,.galaxy-view-evidence{font-size:11px;color:var(--muted);line-height:1.65;margin:14px 0 0}
 .mw-address-source,.galaxy-view-evidence{border-top:1px solid var(--rule);padding-top:13px;margin-top:20px}

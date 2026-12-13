@@ -137,8 +137,13 @@ function setExploreDistance(distanceLy) {
   mwReadout.textContent = `Hypothetical distance: ${bounded.toLocaleString('en-US')} light-years · ${Math.round(bounded / MW_RADIUS_LY * 100)}% of a nominal galactic disk radius. The Sun remains at ≈ 26,000 light-years.`;
 }
 mwSlider?.addEventListener('input', () => setExploreDistance(mwSlider.value));
-document.querySelector('#mwShowSun')?.addEventListener('click', () => setExploreDistance(26000));
-if (mwSlider && mwMarker) setExploreDistance(0);
+const mwShowSunButton = document.querySelector('#mwShowSun');
+mwShowSunButton?.addEventListener('click', () => setExploreDistance(26000));
+if (mwSlider && mwMarker && mwReadout) {
+ setExploreDistance(0);
+ mwSlider.disabled = false;
+ if (mwShowSunButton) mwShowSunButton.disabled = false;
+}
 
 initQuiz([
   {
