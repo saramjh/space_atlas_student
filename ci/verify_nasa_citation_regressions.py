@@ -2,6 +2,7 @@
 """Keep repaired NASA citations from regressing. Offline, dependency-free check."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,24 @@ def problems(html, old, replacement):
     return found
 
 
+EVIDENCE_LABELS = {
+    "galaxies/types": "Types of Galaxies",
+    "galaxies/milky-way": "Where Is Earth in the Milky Way?",
+    "learn/read-space-images": "Why do some NASA images look fake?",
+}
+
+
+def citation_in_named_evidence_item(html, lesson, target):
+    label = EVIDENCE_LABELS[lesson]
+    rows = [item for item in re.findall(r"<li\b[^>]*>.*?</li>", html, re.DOTALL)
+            if f"<b>{label}</b>" in item]
+    if len(rows) != 1:
+        return False
+    links = Links()
+    links.feed(rows[0])
+    return target in links.hrefs
+
+
 def main():
     failures = []
     for lesson, (old, replacement) in CASES.items():
@@ -55,6 +74,10 @@ def main():
                 continue
             for reason in problems(file.read_text(encoding="utf-8"), old, replacement):
                 failures.append(f"{file.relative_to(ROOT)}: {reason}")
+            if not citation_in_named_evidence_item(
+                file.read_text(encoding="utf-8"), lesson, replacement
+            ):
+                failures.append(f"{file.relative_to(ROOT)}: citation attached to wrong source item")
         # Ensure this guard detects both common classes of citation regression.
         good = f'<a href="{replacement}">NASA</a>'
         if problems(good, old, replacement):
@@ -62,6 +85,13 @@ def main():
         broken = f'<a href="{old}">NASA</a>'
         if len(problems(broken, old, replacement)) != 2:
             failures.append(f"{lesson}: regression fixture was not rejected")
+        # A matching URL on a different evidence item must not validate this one.
+        misplaced = (
+            f'<li><b>{EVIDENCE_LABELS[lesson]}</b><a href="https://nasa.gov/">Wrong</a></li>'
+            f'<li><b>Other evidence</b><a href="{replacement}">NASA</a></li>'
+        )
+        if citation_in_named_evidence_item(misplaced, lesson, replacement):
+            failures.append(f"{lesson}: unrelated source-item fixture passed")
     for failure in failures:
         print("NASA_CITATION_REGRESSION " + failure, file=sys.stderr)
     if failures:
