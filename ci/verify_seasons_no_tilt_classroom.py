@@ -13,6 +13,7 @@ printable=handout.read_text(encoding='utf-8')
 assert (root/'public/assets/handouts/earth-seasons-no-tilt.html').read_text(encoding='utf-8') == printable
 assert '<div class="no-print">' in printable and 'href="/earth/seasons/"' in printable
 assert 'Open the interactive seasons model</a>' in printable
+assert 'href="/for-educators/astronomy-worksheets/"' in printable, 'screen-only adult educator return path required'
 assert '.no-print{display:none}' in printable
 assert '@page{size:auto;margin:0}' in printable, 'Do not force US Letter when educators print A4'
 assert '@page{size:letter' not in printable, 'Fixed US Letter page size must not override A4 printing'
@@ -29,7 +30,7 @@ assert 'An adult controls a cool LED lamp' in printable
 assert 'Ask learners to record two observations' in printable
 assert 'Teacher guide · Grades 5–8' not in printable
 assert 'Student worksheet · Grades 5–8' not in printable
-assert printable.count('<a href=') == 3
+assert printable.count('<a href=') == 4
 assert 'id="noTiltTeacherTest"' in page
 assert '<details' in page[page.index('id="noTiltTeacherTest"')-150:page.index('id="noTiltTeacherTest"')+100]
 assert '<summary>' in page[page.index('id="noTiltTeacherTest"'):page.index('id="noTiltTeacherTest"')+310]
