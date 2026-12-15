@@ -16,7 +16,7 @@ CASES = {
     ),
     "learn/read-space-images": (
         "https://science.nasa.gov/mission/hubble/science/behind-the-pictures/",
-        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-are-webbs-full-color-images-made/",
+        "https://science.nasa.gov/mission/hubble/overview/faqs/",
     ),
 }
 
