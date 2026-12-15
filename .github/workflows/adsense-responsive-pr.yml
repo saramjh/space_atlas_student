@@ -6,6 +6,7 @@ on:
       - 'templates/ad-slot.html'
       - 'ci/verify_mobile_ad_slots.mjs'
       - 'ci/verify_build.py'
+      - 'ci/verify_nasa_citation_regressions.py'
       - '.github/workflows/adsense-responsive-pr.yml'
 
 permissions:
@@ -31,6 +32,7 @@ jobs:
       - name: Run all published-site regression checks without deploying
         run: |
           python3 ci/verify_build.py
+          python3 ci/verify_nasa_citation_regressions.py
           python3 ci/verify_seo_metadata.py
           python3 ci/verify_updates.py
           python3 ci/verify_lesson_acknowledgments.py
