@@ -22,11 +22,12 @@ document.querySelectorAll('.educator-kit-callout a.educator-kit-link').forEach((
   });
 });
 
-// Measure clicks on seven free teacher-reviewed samples only. GA4 stays on its
+// Measure clicks on the listed free teacher-reviewed samples only. GA4 stays on its
 // existing settings: no new storage, personal identifiers, or pupil records.
 const FREE_RESOURCE_EVENTS = Object.freeze({
   earth_worksheet: 'educator_earth_worksheet_click',
   moon_printable: 'educator_moon_printable_click',
+  moon_shadow_check: 'educator_moon_shadow_check_click',
   gravity_sample: 'educator_gravity_sample_click',
   gravity_key: 'educator_gravity_key_click',
   scale_sample: 'educator_scale_sample_click',
