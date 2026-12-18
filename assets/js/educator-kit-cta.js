@@ -79,3 +79,21 @@ if (window.location.pathname === '/for-educators/astronomy-worksheets/') {
     });
   });
 }
+
+// Topic-matched paid continuation from the existing free teacher resource.
+if (window.location.pathname === '/for-educators/astronomy-worksheets/') {
+  document.querySelectorAll('a[data-educator-paid-kit="moon_phases"]').forEach((link) => {
+    let destination;
+    try { destination = new URL(link.href, window.location.href); } catch { return; }
+    if (destination.origin !== 'https://shop.spaceatlasedu.org'
+        || destination.pathname !== '/teaching-resources/moon-phases/') return;
+    link.addEventListener('click', () => {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'educator_moon_phases_kit_click', {
+        event_category: 'growth_experiment',
+        experiment: 'moon_kit_first_order',
+        placement: 'adult_moon_worksheet_card',
+      });
+    });
+  });
+}
