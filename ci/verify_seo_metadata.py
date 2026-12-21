@@ -67,7 +67,9 @@ for path in source_pages:
     parsed = Head()
     parsed.feed(file.read_text(encoding="utf-8"))
     canonical = meta["canonical"]
-    assert parsed.title == meta["title"], f"{rel}: title altered"
+    expected_title = meta.get("documentTitle", meta["title"])
+    assert isinstance(expected_title, str) and expected_title.strip(), f"{rel}: invalid document title"
+    assert parsed.title == expected_title, f"{rel}: title altered"
     assert parsed.h1 == 1, f"{rel}: H1 count {parsed.h1}"
     assert parsed.canonical == [canonical], f"{rel}: canonical mismatch"
     assert parsed.metas["description"][0] == meta["description"], f"{rel}: truncated/malformed description {parsed.metas['description']}"

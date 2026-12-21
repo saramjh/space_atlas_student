@@ -435,7 +435,7 @@ def render_page(layout, nav, footer, meta, content, ad_slot, topic_count, css_ve
     tokens = {
         # Titles and meta values enter HTML text/quoted-attribute contexts.
         # Keep literal quotation marks in authored copy without corrupting meta tags.
-        "{{TITLE}}": escape_html(meta.get("title", ""), quote=True),
+        "{{TITLE}}": escape_html(meta.get("documentTitle", meta.get("title", "")), quote=True),
         "{{DESCRIPTION}}": escape_html(meta.get("description", ""), quote=True),
         "{{CANONICAL}}": escape_html(meta.get("canonical", ""), quote=True),
         "{{OG_TITLE}}": escape_html(meta.get("ogTitle", meta.get("title", "")), quote=True),
